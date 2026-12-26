@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>《基础工程（第5版）》期末刷题与知识点复习站</title>
+<style>
+:root{
+  --bg:#f5efe2;--bg-2:#ece3d0;--card:#fdf9f0;--line:#dccfb6;
+  --ink:#2b241d;--muted:#6d5f4e;--accent:#9c5619;--accent-soft:#f3e1cc;
+  --accent-2:#284d63;--accent-2-soft:#d9e5ed;
+  --danger:#b33b2e;--danger-soft:#f7dfdb;--ok:#2b6c48;--ok-soft:#d9eee1;
+  --warn:#a16b08;--warn-soft:#f8eccd;
+  --svg-fill:#cbbca2;--svg-fill-2:#b6a485;
+  --shadow:0 2px 10px rgba(43,36,29,.07);
+  --radius:14px;--fs:15px;--side-w:236px;
+}
+html[data-theme="dark"]{
+  --bg:#12151a;--bg-2:#191e26;--card:#1c212b;--line:#2d3544;
+  --ink:#e7e1d5;--muted:#9ba3b0;--accent:#e3a259;--accent-soft:#35291a;
+  --accent-2:#7db2d3;--accent-2-soft:#1e2f3d;
+  --danger:#eb7266;--danger-soft:#3b201e;--ok:#61be88;--ok-soft:#1a3326;
+  --warn:#e3b652;--warn-soft:#362d17;
+  --svg-fill:#475264;--svg-fill-2:#353e4e;
+  --shadow:0 3px 14px rgba(0,0,0,.35);
+}
+html[data-theme="light"]{
+  --bg:#f2f5f8;--bg-2:#e7ecf2;--card:#ffffff;--line:#d5dde6;
+  --ink:#1d242c;--muted:#5a6675;--accent:#9d4d12;--accent-soft:#f6e4d5;
+  --accent-2:#1f4f72;--accent-2-soft:#deebf4;
+  --danger:#bc3427;--danger-soft:#fae2df;--ok:#226e44;--ok-soft:#def2e6;
+  --warn:#9a6507;--warn-soft:#faf0d2;
+  --svg-fill:#cad5e0;--svg-fill-2:#aebdca;
+  --shadow:0 2px 10px rgba(20,30,45,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei UI","Hiragino Sans GB","Noto Sans SC","Segoe UI",sans-serif;
+  font-size:var(--fs);line-height:1.68;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--accent-2);text-decoration:none}
+
+/* Layout */
+.app{display:flex;min-height:100vh}
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--side-w);
+  background:var(--card);border-right:1px solid var(--line);
+  padding:16px 12px 18px;display:flex;flex-direction:column;gap:8px;z-index:40;overflow-y:auto;
+}
+.brand{padding:8px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.brand-kicker{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.brand-title{font-size:16px;font-weight:800;margin-top:2px;line-height:1.3}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.nav-item{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;
+  border:none;background:transparent;cursor:pointer;text-align:left;width:100%;
+  font-size:13.5px;font-weight:600;color:var(--ink);transition:background .12s;
+}
+.nav-item:hover{background:var(--bg-2)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent)}
+.nav-item .nav-badge{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--bg-2);color:var(--muted);font-weight:600}
+.nav-item.active .nav-badge{background:var(--accent);color:#fff}
+.side-prog{margin-top:auto;padding:10px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:12px}
+.bar{height:7px;background:var(--bg-2);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px;transition:width .3s}
+
+.main{margin-left:var(--side-w);flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
+  padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);
+  box-shadow:0 1px 6px rgba(0,0,0,.03);flex-wrap:nowrap;
+}
+.search-wrap{position:relative;flex:1;min-width:120px}
+.search-wrap input{
+  width:100%;padding:7px 12px 7px 32px;border-radius:99px;border:1px solid var(--line);
+  background:var(--bg);outline:none;font-size:13.5px;
+}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6;pointer-events:none}
+.tbtn{
+  border:1px solid var(--line);background:var(--bg);border-radius:99px;
+  padding:6px 11px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.content{padding:20px 24px 64px;max-width:980px;width:100%;margin:0 auto}
+
+/* Bottom bar for mobile */
+.bottom-nav{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;
+  background:var(--card);border-top:1px solid var(--line);
+  padding:4px 4px calc(4px + env(safe-area-inset-bottom));
+  overflow-x:auto;gap:2px;
+}
+.bnav-btn{
+  flex:1 0 58px;border:none;background:transparent;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;padding:5px 4px;border-radius:9px;
+  font-size:10.5px;font-weight:600;color:var(--muted);gap:2px;
+}
+.bnav-btn .bi{font-size:16px;line-height:1.1}
+.bnav-btn.active{color:var(--accent);background:var(--accent-soft)}
+
+/* Cards & Typography */
+.hero{
+  background:linear-gradient(135deg,var(--card) 0%,var(--accent-soft) 100%);
+  border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px;
+}
+.hero h1{margin:0 0 6px;font-size:22px;line-height:1.3}
+.hero p{margin:0;color:var(--muted);font-size:13.5px}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);
+}
+.chip.hot{background:var(--danger-soft);color:var(--danger);border-color:transparent}
+.chip.ch34{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.chip.calc{background:var(--accent-2-soft);color:var(--accent-2);border-color:transparent}
+.chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.chip.skip{background:var(--bg-2);color:var(--muted);border-color:transparent}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+.card h2,.card h3{margin:0 0 8px}
+.stat-card{
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:14px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;text-align:left;width:100%;
+}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.stat-num{font-size:22px;font-weight:800;color:var(--accent);line-height:1.15}
+.stat-label{font-size:12.5px;font-weight:700;margin-top:3px}
+.stat-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:19px}
+
+.filter-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;align-items:center}
+.fbtn{
+  border:1px solid var(--line);background:var(--card);border-radius:99px;
+  padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;
+}
+.fbtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;
+  padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:background .12s,border-color .12s;
+}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-2{background:var(--accent-2);color:#fff;border-color:var(--accent-2)}
+.btn-ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.btn-warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.btn-bad{background:var(--danger-soft);color:var(--danger);border-color:transparent}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:8px}
+
+/* Chapter list cards */
+.ch-row{
+  display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);cursor:pointer;margin-bottom:10px;
+  transition:.15s;text-align:left;width:100%;
+}
+.ch-row:hover{border-color:var(--accent)}
+.ch-num{
+  min-width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;background:var(--accent-2-soft);color:var(--accent-2);
+}
+.ch-row.w3 .ch-num{background:var(--accent-soft);color:var(--accent)}
+.ch-meta{flex:1;min-width:0}
+.ch-title{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ch-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.k-sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.k-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.k-sec-title{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.k-list{margin:0;padding-left:18px}
+.k-list li{margin:7px 0;font-size:14.2px}
+.mnem{
+  margin-top:10px;padding:8px 12px;border-radius:9px;background:var(--warn-soft);
+  color:var(--warn);font-size:13px;font-weight:600;border-left:3px solid var(--warn);
+}
+.note-skip{display:block;font-size:12.5px;color:var(--muted);background:var(--bg);padding:6px 10px;border-radius:8px;border:1px dashed var(--line)}
+
+/* Blur memorization mask */
+.kw{font-weight:700;color:var(--accent);transition:filter .15s,background .15s;border-radius:4px;padding:0 2px}
+body.mask-on .kw{
+  color:transparent;background:var(--accent-soft);cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--line);user-select:none;
+}
+body.mask-on .kw.reveal{color:var(--accent);background:transparent;box-shadow:none;user-select:auto}
+.pg{font-size:11px;color:var(--muted);background:var(--bg-2);padding:1px 7px;border-radius:6px;font-weight:600}
+
+/* SVG container */
+.svg-box{margin:12px 0;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow-x:auto}
+.eng-svg{width:100%;max-width:580px;height:auto;display:block;margin:0 auto;color:var(--ink)}
+
+/* Weight bars */
+.w-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.8px}
+.w-name{width:146px;font-weight:700;flex-shrink:0}
+.w-track{flex:1;height:10px;background:var(--bg-2);border-radius:99px;overflow:hidden}
+.w-fill{height:100%;border-radius:99px;background:var(--accent-2)}
+.w-fill.hot{background:linear-gradient(90deg,var(--accent),var(--danger))}
+.w-val{width:64px;text-align:right;font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* Quiz items */
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:13px;box-shadow:var(--shadow)}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.q-stem{font-size:14.8px;font-weight:600;line-height:1.7;margin:6px 0 10px}
+.blank-inp{
+  display:inline-block;min-width:96px;max-width:170px;width:auto;
+  border:none;border-bottom:2px solid var(--accent);background:var(--bg);
+  padding:2px 8px;margin:0 3px;border-radius:5px 5px 0 0;outline:none;font-weight:700;color:var(--accent-2);
+}
+.blank-inp.good{border-bottom-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.blank-inp.bad{border-bottom-color:var(--danger);background:var(--danger-soft);color:var(--danger)}
+.ans-box{
+  margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);
+  border-left:3px solid var(--accent-2);font-size:13.3px;line-height:1.65;
+}
+.ans-box.good{border-left-color:var(--ok);background:var(--ok-soft)}
+.ans-box.bad{border-left-color:var(--danger);background:var(--danger-soft)}
+.ta{width:100%;min-height:66px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);resize:vertical;font-size:13.5px}
+.hit-kw{background:var(--ok-soft);color:var(--ok);padding:0 4px;border-radius:4px;font-weight:700}
+.miss-kw{background:var(--danger-soft);color:var(--danger);padding:0 4px;border-radius:4px;font-weight:700}
+.chk-pt{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:8px;background:var(--bg);margin:5px 0;cursor:pointer;font-size:13.5px}
+.chk-pt input{margin-top:4px;accent-color:var(--ok);transform:scale(1.1)}
+
+/* Calculation steps */
+.step-row{
+  display:grid;grid-template-columns:1fr 145px 68px;gap:8px;align-items:center;
+  padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin:7px 0;
+}
+.step-lbl{font-size:13.5px;font-weight:600}
+.step-inp{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.step-inp.good{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.step-inp.bad{border-color:var(--danger);background:var(--danger-soft);color:var(--danger)}
+.step-exp{grid-column:1 / -1;font-size:12.5px;color:var(--muted);padding-top:4px;border-top:1px dashed var(--line)}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.lab-field{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}
+.lab-field input,.lab-field select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13.5px}
+.lab-out{padding:12px 14px;border-radius:12px;background:var(--accent-2-soft);border:1px solid var(--line);font-size:13.5px;line-height:1.75}
+
+/* Tables */
+table.nice{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+table.nice th,table.nice td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.nice th{background:var(--bg-2);font-weight:700}
+
+/* Mock Exam */
+.exam-bar{
+  position:sticky;top:54px;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:10px 14px;border-radius:12px;background:var(--accent-2);color:#fff;margin-bottom:14px;flex-wrap:wrap;
+}
+.timer{font-variant-numeric:tabular-nums;font-size:18px;font-weight:800}
+
+/* Search highlight */
+mark.hl{background:#ffe066;color:#222;padding:0 2px;border-radius:3px}
+
+/* Star button */
+.star-btn{border:none;background:transparent;cursor:pointer;font-size:16px;padding:2px 5px;line-height:1;opacity:.5}
+.star-btn.on{opacity:1;color:#e09a00}
+
+/* Notice banner */
+.notice{
+  padding:11px 14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);
+  font-size:13px;margin-bottom:14px;line-height:1.65;
+}
+.hidden{display:none!important}
+.toast{
+  position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#222;color:#fff;
+  padding:8px 16px;border-radius:99px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:.2s;
+}
+.toast.show{opacity:.95}
+
+/* Responsive */
+@media(max-width:959px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .bottom-nav{display:flex}
+  .content{padding:14px 12px 92px}
+  .topbar{padding:8px 10px;gap:6px}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-2{grid-template-columns:1fr}
+  .lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step-row{grid-template-columns:1fr 110px 58px}
+  .w-name{width:96px}
+  .exam-bar{top:48px}
+}
+@media print{
+  .sidebar,.topbar,.bottom-nav,.no-print{display:none!important}
+  .main{margin:0!important}
+  .content{max-width:100%!important;padding:0!important}
+  html,body{background:#fff!important;color:#000!important;font-size:11.5px!important}
+  .card,.k-sec{box-shadow:none!important;border-color:#999!important;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-kicker">期末冲刺 · 离线版</div>
+      <div class="brand-title">《基础工程》第5版<br>刷题与知识点复习站</div>
+      <div class="brand-sub">黑笔必考 + 第3/4章加重 + 三大计算题</div>
+    </div>
+    <button class="nav-item active" data-view="home">🏠 总览看板 <span class="nav-badge" id="nb-home">100%</span></button>
+    <button class="nav-item" data-view="know">📚 知识点速记 <span class="nav-badge" id="nb-know">7章</span></button>
+    <button class="nav-item" data-view="terms">🧠 名词解释 <span class="nav-badge" id="nb-terms"></span></button>
+    <button class="nav-item" data-view="fills">✏️ 填空刷题 <span class="nav-badge" id="nb-fills"></span></button>
+    <button class="nav-item" data-view="judges">✅ 判断刷题 <span class="nav-badge" id="nb-judges"></span></button>
+    <button class="nav-item" data-view="shorts">💬 简答背诵 <span class="nav-badge" id="nb-shorts"></span></button>
+    <button class="nav-item" data-view="calc">🧮 计算三大专攻 <span class="nav-badge" id="nb-calc"></span></button>
+    <button class="nav-item" data-view="exam">🎯 全真模拟考 <span class="nav-badge">100分</span></button>
+    <button class="nav-item" data-view="wrong">🗂️ 错题与收藏 <span class="nav-badge" id="nb-wrong">0</span></button>
+    <button class="nav-item" data-view="sheet">🖨️ 速查打印卡</button>
+    <div class="side-prog">
+      <div style="display:flex;justify-content:space-between;font-weight:700"><span>复习总进度</span><span id="prog-pct">0%</span></div>
+      <div class="bar"><i id="prog-bar" style="width:0%"></i></div>
+      <div style="margin-top:6px;color:var(--muted)" id="prog-desc">已自动保存至本机浏览器</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input id="search-input" type="search" placeholder="全站搜索：刚性角 / 护筒 / m法 / αh / 刃脚 / 软土…" />
+      </div>
+      <button class="tbtn" id="btn-mask" title="开启后黑笔关键词自动遮罩，点击单项掀开">👁 背诵</button>
+      <button class="tbtn" id="btn-fdown" title="缩小字体">A-</button>
+      <button class="tbtn" id="btn-fup" title="放大字体">A+</button>
+      <button class="tbtn" id="btn-theme" title="切换护眼主题">📜 纸感</button>
+    </header>
+
+    <main class="content" id="main-content"></main>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-view="home"><span class="bi">🏠</span>总览</button>
+  <button class="bnav-btn" data-view="know"><span class="bi">📚</span>知识</button>
+  <button class="bnav-btn" data-view="terms"><span class="bi">🧠</span>名词</button>
+  <button class="bnav-btn" data-view="fills"><span class="bi">✏️</span>填空</button>
+  <button class="bnav-btn" data-view="judges"><span class="bi">✅</span>判断</button>
+  <button class="bnav-btn" data-view="shorts"><span class="bi">💬</span>简答</button>
+  <button class="bnav-btn" data-view="calc"><span class="bi">🧮</span>计算</button>
+  <button class="bnav-btn" data-view="exam"><span class="bi">🎯</span>模拟</button>
+  <button class="bnav-btn" data-view="wrong"><span class="bi">🗂️</span>错题</button>
+  <button class="bnav-btn" data-view="sheet"><span class="bi">🖨️</span>速查</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"chapters": [{"id": "ch1", "num": "第一章", "title": "绪论", "pages": "p.2–3, p.13", "weight": 1, "weight_label": "基础必背", "summary": "把握地基/基础分类、桥位地形图资料与基础工程设计计算四大基本原则，常出名词解释与填空/简答。", "sections": [{"id": "ch1-1", "title": "1.1 地基与基础的分类", "page": "p.2", "tag": "black", "items": ["<b>地基分类</b>：分为<span class='kw'>天然地基</span>（未经人工处理即可满足设计要求）与<span class='kw'>人工地基</span>（软弱或有不良工程地质问题，需经人工加固或处理）。", "<b>常见基础形式</b>：按埋深与水深分为<span class='kw'>浅基础</span>、<span class='kw'>深基础</span>和<span class='kw'>深水基础</span>。", "<b>浅基础 vs 深基础</b>：浅基础埋深较浅（数米内），计算中<span class='kw'>可忽略基础侧面土体的摩阻力和侧向抗力</span>（如刚性扩大基础、柔性扩大基础）；深基础不能忽略侧面摩阻力和侧向抗力（如桩基础、沉井基础、地下连续墙）。", "<b>深水基础界定</b>：一般将水深超过 <span class='kw'>5 m</span> 以上，且不能采用一般土围堰、木板桩围堰等防水技术施工的桥梁基础暂定义为深水基础。"], "mnemonic": "记忆口诀：地基“天人”，基础“浅深深”（浅可忽略侧阻，深不忽略，深水>5m）。"}, {"id": "ch1-2", "title": "1.2 桥位平面图资料内容（表1-2）", "page": "p.3", "tag": "black", "items": ["黑笔圈画 5 项主要内容：① <span class='kw'>桥位地形</span>；② <span class='kw'>桥位附近地貌、地物</span>；③ <span class='kw'>不良工程地质现象的分布位置</span>；④ <span class='kw'>桥位与两端路线的平面关系</span>；⑤ <span class='kw'>桥位与河道的平面关系</span>。"], "mnemonic": "口诀：地形、地貌、不良地质、路线关系、河道关系。"}, {"id": "ch1-3", "title": "1.3 基础工程设计计算的基本原则", "page": "p.13", "tag": "black", "items": ["① <span class='kw'>基础底面的压应力</span>小于地基承载力特征值（强度要求）；", "② <span class='kw'>地基及基础的变形值</span>小于建筑物要求的变形值（变形要求）；", "③ <span class='kw'>地基及基础的整体稳定性</span>有足够保证（稳定性要求）；", "④ <span class='kw'>基础本身的强度、刚度和耐久性</span>满足要求（结构本身要求，教材第4条，一并记全！）。"], "mnemonic": "口诀：压应力<承载力，变形<容许，整体稳定，自身强刚耐。"}]}, {"id": "ch2", "num": "第二章", "title": "天然地基上的浅基础", "pages": "p.22–32, p.44–59", "weight": 2, "weight_label": "重要 + 含2类计算题", "summary": "重点掌握埋深因素、刚性角、软弱下卧层、基坑围护/排水，以及【悬臂式板桩墙】和【分层总和法沉降计算】两大必考计算题！", "sections": [{"id": "ch2-1", "title": "2.1 刚性基础与钢筋混凝土扩展基础（定义）", "page": "p.22–23", "tag": "black", "items": ["<b>刚性基础</b>：基础砌体有足够截面使材料容许应力大于地基反力产生的弯曲拉应力和剪应力，<span class='kw'>不会出现裂缝，不需配置受力钢筋</span>的基础（常用混凝土 ≥C15、粗料石 ≥MU25、片石 ≥MU25）。", "<b>钢筋混凝土扩展基础（手写「定义」）</b>：在地基反力作用下，若在 a-a 断面产生的弯曲拉应力和剪应力<span class='kw'>超过了基础圬工的强度极限值</span>，为防止开裂甚至断裂，将刚性基础尺寸重新设计并<span class='kw'>配置足够数量钢筋</span>的基础（常见有柱下扩展、条形、十字形、筏板和箱形基础）。"], "mnemonic": "关键词：弯拉/剪超限 → 重设尺寸 + 配受力钢筋。"}, {"id": "ch2-2", "title": "2.2 旱地基坑围护方法与基坑排水", "page": "p.25–29", "tag": "black", "items": ["<b>基坑围护方法（手写「围护方法有哪些」）</b>：分为<b>无围护基坑</b>（坑壁竖直或放坡开挖，一般适用于深度 ≤5m）和<b>有围护基坑</b>：① <span class='kw'>板桩墙支护</span>（★，含悬臂、单支、多支、锚撑式）；② <span class='kw'>喷射混凝土护壁</span>（★，宜用于深度 &lt;10m、直径 6~12m 圆形基坑，喷射顺序<span class='kw'>由上向下</span>，一般区段长度 ≤6m）；③ <span class='kw'>混凝土围圈护壁</span>（★，深度可达 15~20m，壁厚 15~30cm，一般 C15 早强混凝土）。", "<b>基坑排水方法（手写「方法有哪些」）</b>：① <span class='kw'>表面排水法</span>（集水沟+集水坑，饱和粉细砂易引发流砂不宜采用）；② <span class='kw'>井点法降低地下水</span>（适用于渗透系数 <span class='kw'>0.1~80 m/d</span> 的砂土，常见轻型、喷射、电渗、深井泵井点，避开流砂且有压密作用）。", "<b>水中围堰</b>：土围堰和草袋围堰（水深 ≤2m、流速缓）、钢板桩/双壁钢围堰、地下连续墙围堰法。"], "mnemonic": "围护口诀：无围放坡；有围“板桩、喷砼、砼围圈”。排水：表面排 + 井点降。"}, {"id": "ch2-3", "title": "2.3 板桩墙与悬臂式板桩墙计算 ★", "page": "p.30–32", "tag": "calc", "svg": "ch2_sheet_pile", "items": ["<b>朗金土压力系数</b>：<span class='kw'>Kₐ = tan²(45° − φ/2)</span>，<span class='kw'>Kₚ = tan²(45° + φ/2)</span>；黏性土采用<span class='kw'>等代内摩擦角 φₑ</span>（表2-2：稍湿 40°~45°、很湿 30°~35°、饱和 20°~25°）。", "<b>悬臂式板桩墙假定</b>：绕桩底 b 以上 O 点转动，墙前被动土压力除以安全系数 <span class='kw'>K（一般取 2）</span>，底部 Eₚ₂ 假定作用于桩端 b 点。", "<b>入土深度与总长度</b>：对 b 点取矩平衡 ∑M_b = 0 ⇒ <span class='kw'>(1/6)γt³Kₚ/K = (1/6)γ(h+t)³Kₐ</span>，求出 t 后增加 <span class='kw'>10%~20%</span>（例题取 <span class='kw'>L = h + 1.2t</span>）。", "<b>最大弯矩 Mₘₐₓ</b>：由剪力为零 Q = 0 求零剪力深度 t₀：<span class='kw'>(1/2)γ(Kₚ/K)t₀² = (1/2)γKₐ(h+t₀)²</span>，再代回弯矩公式。"], "mnemonic": "板桩三步：求 Kₐ/Kₚ → 对 b 点力矩平衡求 t（乘 1.2 加 h 得 L）→ 剪力为零求 t₀ 代入求 Mₘₐₓ！"}, {"id": "ch2-4", "title": "2.4 地基承载力确定方法与岩石分级", "page": "p.44–45", "tag": "black", "items": ["<b>确定地基承载力的 3 种方法（黑笔大圈）</b>：① 根据<span class='kw'>现场荷载试验的 p-s 曲线</span>确定；② 按<span class='kw'>地基承载力理论公式</span>计算；③ 按<span class='kw'>现行规范提供的经验公式</span>计算。", "<b>岩石坚硬程度分级（表2-4，f_rk）</b>：坚硬岩（&gt;60 MPa）、较硬岩（30~60）、较软岩（15~30）、软岩（5~15）、极软岩（≤5 MPa）。"]}, {"id": "ch2-5", "title": "2.5 基础埋置深度的确定（6 大考虑因素）", "page": "p.48–50", "tag": "black", "items": ["① <span class='kw'>地基的地质条件</span>（覆盖薄应建在新鲜岩面，严禁一半放岩上一半放土上）；", "② <span class='kw'>河流的冲刷深度</span>（包括<span class='kw'>一般冲刷</span>与<span class='kw'>局部冲刷</span>）；", "③ <span class='kw'>当地的冻结深度</span>（超静定结构位于冻胀土层时，基底应埋于天然最大冻结线以下 ≥ <span class='kw'>0.25 m</span>）；", "④ <span class='kw'>上部结构形式</span>（超静定如连续梁/拱桥对不均匀沉降敏感）；", "⑤ <span class='kw'>当地的地形条件</span>（陡坡上做成台阶形并保证安全距离 l）；", "⑥ <span class='kw'>保证持力层稳定所需的最小埋置深度</span>（除岩石地基外，一般在天然地面或无冲刷河底以下 ≥ <span class='kw'>1 m</span>）。"], "mnemonic": "6因素口诀：地质、冲刷、冻深、上部结构、地形、最小埋深（1m / 冻下0.25m）。"}, {"id": "ch2-6", "title": "2.6 刚性角、软弱下卧层与基础稳定性", "page": "p.52–57", "tag": "black", "svg": "ch2_rigid_angle", "items": ["<b>刚性角的概念（手写）</b>：自墩、台身边缘处的垂线与基底边缘连线间的最大夹角 <span class='kw'>αₘₐₓ</span>。满足 αᵢ ≤ αₘₐₓ 时可不必验算弯拉和剪应力，不配受力筋。限值：M5 以下砂浆砌体 <span class='kw'>≤30°</span>；M5 以上 <span class='kw'>≤35°</span>；混凝土 <span class='kw'>≤40°</span>。", "<b>软弱下卧层验算（手写「定义」）</b>：当受压层范围内为多层土，且持力层以下有承载力特征值<span class='kw'>小于持力层</span>的软弱下卧层时，顶面 A 点应力不得大于该处修正承载力：<span class='kw'>p_z = γ₁(h+z) + α(p − γ₂h) ≤ γ_R fₐ</span>（式 2-16）。", "<b>基础稳定性验算</b>：含<b>倾覆稳定性</b> <span class='kw'>k₀ = s / e₀</span>（式 2-20）与<b>滑动稳定性</b> <span class='kw'>k_c = (μ∑Pᵢ + ∑Hᵢₚ) / ∑Hᵢₐ</span>（式 2-21）。表 2-28 限值：永久+汽/人（倾覆 <span class='kw'>1.5</span>、滑动 <span class='kw'>1.3</span>）；各种作用不含地震（倾覆 <span class='kw'>1.3</span>、滑动 <span class='kw'>1.2</span>）；施工阶段（均为 <span class='kw'>1.2</span>）。"], "svg2": "ch2_soft_layer", "mnemonic": "刚性角：30 / 35 / 40°。稳定性：1.5/1.3，1.3/1.2，施工1.2。"}, {"id": "ch2-7", "title": "2.7 基础沉降验算（分层总和法 ★）", "page": "p.58–59", "tag": "calc", "svg": "ch2_settlement", "items": ["<b>必须验算沉降的 4 种情况</b>：① 复杂地质、软黏土及湿陷性黄土；② 非岩石地基上的拱桥、连续梁桥等超静定结构；③ 相邻基础强度显著不同或跨度悬殊；④ 跨线桥/渡槽需保证净空。", "<b>分层总和法公式（式 2-22 / 2-23）</b>：<span class='kw'>s = ψₛ s₀ = ψₛ ∑ (p₀ / Eₛᵢ)(zᵢ ᾱᵢ − zᵢ₋₁ ᾱᵢ₋₁)</span>，其中基底附加压力 <span class='kw'>p₀ = p − γh</span>。", "<b>超级易错单位</b>：p₀ 用 <span class='kw'>kPa</span>，Eₛᵢ 用 <span class='kw'>MPa</span>，zᵢ 用 <span class='kw'>m</span>，则 (kPa / MPa) × m = 10⁻³ m = <span class='kw'>mm</span>！算出来直接就是毫米，千万别再乘 1000！"], "mnemonic": "记住：kPa÷MPa×m 直接出 mm！p₀ = p − γh，有地下水时 γ 取浮重度。"}]}, {"id": "ch3", "num": "第三章", "title": "桩基础的基本知识及施工", "pages": "p.76–80, p.89–95", "weight": 3, "weight_label": "高权重重点", "summary": "期末权重明显加重！重点拿下桩基适用条件、各类分类、护筒与泥浆作用、正循环成孔、清孔 3 方法及钻孔质量通病。", "sections": [{"id": "ch3-1", "title": "3.1 桩基础组成、特点与适用条件", "page": "p.76–77", "tag": "ch34", "items": ["<b>组成</b>：由<span class='kw'>承台</span>（将外力传递给各桩并连成整体）和<span class='kw'>基桩</span>（穿过软弱层/水，将荷载传至深层密实持力层）组成。", "<b>适用条件（6 条，p.77）</b>：① 荷载大、上部土软弱、持力层深，浅基础不合理；② 河床冲刷大、河道不稳定；③ 沉降过大或对不均匀沉降敏感；④ 水平荷载大、需减小水平位移和倾斜；⑤ 施工水位/地下水位高；⑥ 地震区可液化地基中穿越液化层进入密实稳定层。", "<b>不宜采用的情况</b>：软土很厚桩底未达坚实层，或覆盖层很薄桩入土深度不满足稳定性要求。"], "mnemonic": "6条口诀：载大土软、冲刷大、控沉降、抗水平、高水位、防液化。"}, {"id": "ch3-2", "title": "3.2 桩与桩基础的分类", "page": "p.77–80", "tag": "ch34", "items": ["<b>按承台位置</b>：<span class='kw'>高桩承台</span>（承台底高于地面/冲刷线，有自由长度，施工方便但水平受力与稳定性较差）与<span class='kw'>低桩承台</span>（承台底位于地面/冲刷线以下，自由长度为 0，稳定性好）。", "<b>按施工方法分类（黑笔大圈）</b>：① <span class='kw'>沉桩（预制桩）</span>：打入桩（锤击）、振动下沉桩、静力压桩；② <span class='kw'>灌注桩</span>：钻（挖）孔灌注桩、<span class='kw'>沉管灌注桩</span>；③ <span class='kw'>钻埋空心桩</span>（适用于大跨径桥梁 D≥1.5m）。", "<b>按桩的设置效应分类（p.80）</b>：<span class='kw'>挤土型桩</span>（实心预制、闭口管桩、沉管灌注）、<span class='kw'>部分挤土型桩</span>、<span class='kw'>非挤土型桩</span>（钻挖孔灌注桩）。"], "mnemonic": "三大分类：承台位置（高低）、施工方法（沉/灌/钻埋空心）、设置效应（挤/半挤/非挤）。"}, {"id": "ch3-3", "title": "3.3 护筒与泥浆的作用（必背简答/填空！）", "page": "p.89–90", "tag": "ch34", "items": ["<b>护筒的作用（3 条）</b>：① <span class='kw'>固定桩位</span>，并作钻孔导向；② <span class='kw'>保护孔口</span>，防止孔口土层坍塌；③ <span class='kw'>隔离孔内孔外表层水</span>，并保持钻孔内水位高出施工水位以稳固孔壁。", "<b>护筒埋设参数（填空高频）</b>：平面偏差不宜大于 <span class='kw'>50 mm</span>；顶面高出地下水位和施工最高水位 <span class='kw'>1.5~2.0 m</span>（无水地层高出地面 0.2~0.3m）；内径比钻头大：旋转钻大 0.1~0.2m、冲击/冲抓钻大 0.2~0.3m。", "<b>泥浆的作用</b>：① 在孔内产生较大<span class='kw'>静水压力</span>，防止塌孔；② 向孔外渗漏并在孔壁形成<span class='kw'>胶泥护壁</span>，切断内外水流、稳定水位；③ <span class='kw'>悬浮并排出钻渣</span>；④ <span class='kw'>冷却与润滑</span>钻具，减少磨损。", "<b>泥浆指标（p.90 / p.95）</b>：相对密度 <span class='kw'>1.1~1.3</span>（冲击大卵石层可用 1.4 以上）、相对黏度 <span class='kw'>10~25 s</span>（p.90 写一般 20s）、含砂率 <span class='kw'>≤6%</span>；孔内外水头差 <span class='kw'>1~1.5 m</span>。"], "mnemonic": "护筒三作用：定位导向、护口防塌、隔水稳壁。泥浆四作用：静压、护壁、排渣、冷润。"}, {"id": "ch3-4", "title": "3.4 钻孔成孔方法（正循环 / 冲抓 / 旋挖）", "page": "p.90, p.93–94", "tag": "ch34", "items": ["<b>正循环成孔（黑笔圈）</b>：泥浆泵将泥浆压进泥浆笼头 → 通过<span class='kw'>钻杆中心</span>从钻头喷入孔内 → 挟带钻渣沿孔壁环形空间上升 → 从护筒顶部排浆孔排至<span class='kw'>沉淀池</span>，泥浆再回泥浆池循环使用。特点：设备简单、操作方便，但当孔径 &gt;800mm、较深时返流速度低、排渣能力弱。", "<b>冲击钻 vs 冲抓钻</b>：冲击钻适用于含漂卵石、大块石土层及岩层（深度一般 ≤50m）；冲抓钻适用于黏性土、砂性土及夹碎卵石砂砾层（深度宜 <span class='kw'>≤30 m</span>）。", "<b>旋挖钻优点（p.94）</b>：孔径孔深满足要求、速度快（其他钻机 3~5 倍）、地层适应广、泥浆少环保、智能化高、不需大泥浆池、可扩底。<b>缺点</b>：不能在淤泥/大漂石/大于 60MPa 岩层/富自由水大厚度松散层施工；黏土小直径易糊钻；提放钻杆易引起液面波动塌孔。"]}, {"id": "ch3-5", "title": "3.5 钻孔质量通病与清孔 3 种方法 ★", "page": "p.95", "tag": "ch34", "items": ["<b>三大常见质量问题</b>：① <span class='kw'>塌孔</span>（冒气泡、水位突降；回填砂与黏土至塌孔以上 1~2m 重钻）；② <span class='kw'>缩孔</span>（塑性土膨胀，反复扫孔扩孔）；③ <span class='kw'>斜孔</span>（护筒倾斜、钻杆不直、土软硬不一或遇孤石；扫孔或回填重钻）。", "<b>清孔目的</b>：除去孔底沉淀的钻渣和泥浆，保证灌注混凝土质量、确保桩的承载力。", "<b>清孔的 3 种方法（黑笔圈）</b>：① <span class='kw'>抽浆清孔</span>（最彻底，用空气吸泥机，适用于孔壁不易坍塌的端承型和摩擦型桩）；② <span class='kw'>掏渣清孔</span>（用掏渣筒，适用于冲抓、冲击成孔的摩擦型桩）；③ <span class='kw'>换浆清孔</span>（正/反循环钻机钻完后不停钻、不进尺，继续循环换浆）。"], "mnemonic": "清孔三法：抽浆（彻底）、掏渣（冲抓/击摩擦）、换浆（不停钻不进尺）。"}]}, {"id": "ch4", "num": "第四章", "title": "桩基础的设计计算", "pages": "p.119–127, p.143–151, p.182–183, p.192–196", "weight": 3, "weight_label": "最重核心 + 必考计算题", "summary": "整张试卷分值最高章！名词、简答、填空、判断密集出题，且直接对应长安大学 PPT 难度计算题（弹性/刚性桩判断 + 单桩轴向受压承载力验算）。", "sections": [{"id": "ch4-1", "title": "4.1 单桩承载力特征值与传力机理", "page": "p.119–122", "tag": "ch34", "items": ["<b>单桩承载力特征值（黑笔定义）</b>：指单桩在荷载作用下，<span class='kw'>地基土和桩本身的强度和稳定性均能得到保证</span>，<span class='kw'>变形也在容许范围内</span>，以保证建筑物正常使用所能承受的最大荷载。", "<b>侧摩阻力与端阻力发挥顺序</b>：桩侧摩阻力<span class='kw'>先发挥</span>（只需相对位移：黏性土 <span class='kw'>4~6 mm</span>、砂土 <span class='kw'>6~10 mm</span>）；桩端阻力<span class='kw'>后发挥</span>（需较大位移：黏性土为桩底直径的 <span class='kw'>25%</span>、砂性土为 <span class='kw'>8%~10%</span>）。", "<b>桩侧摩阻力的影响因素（黑笔）</b>：桩土相对位移、土的性质（剪强、状态）、桩的刚度、时间因素（休止/固结恢复）、土中应力状态、施工方法。", "<b>桩端阻力影响因素与深度效应（黑笔）</b>：土的性质、持力层上覆荷载、桩径、作用时间、进入持力层深度。<b>深度效应</b>：端阻力随入土深度（特别是进入持力层深度）而变化，达到<span class='kw'>临界深度 h_c</span> 后趋于稳定；软弱下卧层上方存在<span class='kw'>硬层临界厚度 t_c</span>。"], "mnemonic": "先侧后端！侧阻mm级(黏4~6/砂6~10)，端阻%D级(黏25%/砂8~10%)。"}, {"id": "ch4-2", "title": "4.2 单桩轴向受压的 3 种破坏模式 ★", "page": "p.122", "tag": "ch34", "svg": "ch4_failure_modes", "items": ["① <span class='kw'>桩身挠曲破坏</span>：支承在很硬地层、侧土很软时，类似受压杆纵向弯曲，P-S 曲线有明显破坏荷载，取决于<span class='kw'>桩身材料强度</span>；", "② <span class='kw'>桩底土剪切破坏</span>：持力层强度高、上部土不能阻止滑动土楔形成，发生整体剪切破坏，P-S 曲线有明显破坏荷载，取决于<span class='kw'>桩底土支承力</span>；", "③ <span class='kw'>刺入式破坏</span>：入土较深或桩周土抗剪强度较均匀，P-S 曲线<span class='kw'>无明显转折点</span>，由<span class='kw'>桩顶容许沉降量</span>控制（一般摩擦型/纯摩擦型桩）。"]}, {"id": "ch4-3", "title": "4.3 确定单桩轴向受压承载力的 3 方法与经验公式 ★", "page": "p.123, 125, 127", "tag": "calc", "items": ["<b>三种方法</b>：① <span class='kw'>静载试验法</span>（堆载法/锚桩法；试桩 ≥ 总数 2% 且 ≥2 根）；② <span class='kw'>自平衡法</span>（荷载箱置于桩身平衡点，式 4-3 <span class='kw'>Qᵤ = (Qᵤ上 − Gₚ)/γ + Qᵤ下</span>，黏/粉土 γ=0.8、砂土 0.7、岩石 1.0；节约费用 30%~40%）；③ <span class='kw'>经验公式法</span>（JTG 3363—2019）。", "<b>钻（挖）孔灌注桩经验公式（式 4-4、4-5）</b>：<br><span class='kw'>Rₐ = ½ u ∑ qᵢₖ lᵢ + Aₚ qᵣ</span><br><span class='kw'>qᵣ = m₀ λ [ fₐ₀ + k₂ γ₂ (h − 3) ]</span>", "<b>封顶限值（必背防坑！）</b>：当持力层为砂土、碎石土时，若 qᵣ 计算值超过下列值应按限值取：粉砂 <span class='kw'>1000 kPa</span>、细砂 <span class='kw'>1150 kPa</span>、中砂/粗砂/砾砂 <span class='kw'>1450 kPa</span>、碎石土 <span class='kw'>2750 kPa</span>！", "<b>关键细节</b>：扩孔及变截面以上 <span class='kw'>2d</span> 范围内不计侧摩阻力；桩身自重与置换土重（若计浮力两者均计浮力）的差值计入作用效应（外荷载）。"], "mnemonic": "qᵣ封顶口诀：粉1000、细1150、中粗砾1450、碎石2750！自平衡γ：黏粉0.8、砂0.7、岩1.0。"}, {"id": "ch4-4", "title": "4.4 文克尔模型、弹性地基梁解法与地基系数 4 类", "page": "p.143–145", "tag": "ch34", "svg": "ch4_coeff_dist", "items": ["<b>文克尔地基模型（手写「什么是？」）</b>：1867 年 E. Winkler 提出，假定地基表面任一点变形 sᵢ 只与该点承受的压力强度 pᵢ 成正比，与其他点压力无关：<span class='kw'>pᵢ = C sᵢ</span>（把地基视为刚性基座上互不干扰、侧面无摩擦的独立弹簧）。置于文克尔地基上的梁称<b>弹性地基梁</b>。", "<b>桩的弹性地基梁解法（手写「什么叫？」）</b>：将桩视为竖置弹性地基梁（略去轴向力影响），求解方法有 3 种：① 微分方程解析法（如 m、K、C、常数法）；② 有限差分法；③ 有限元法。", "<b>土的弹性抗力（手写「什么是？」）</b>：在深度 z 处横向位移 x_z 引起的横向弹性抗力 <span class='kw'>p_zx = C x_z</span>，C 为横向地基系数（kN/m³）。", "<b>地基系数 4 类分布规律（手写「哪几类」）</b>：① <span class='kw'>C = mz</span>（m 法，线性增）；② <span class='kw'>C = K</span>（K 法，常数）；③ <span class='kw'>C = cz⁰·⁵</span>（C 法，抛物线）；④ <span class='kw'>常数法</span>（4.0/α 以上增长、以下常数 K₀）。"]}, {"id": "ch4-5", "title": "4.5 桩的计算宽度 b₁ 与刚性桩/弹性桩判别 ★★★", "page": "p.149–150", "tag": "calc", "items": ["<b>桩的计算宽度 b₁（手写「什么叫？」）</b>：为将空间受力简化为平面受力，综合考虑截面形状与多排桩相互遮蔽作用，换算成的相当实际工作条件的<span class='kw'>矩形截面桩宽度</span>，要求 <span class='kw'>b₁ ≤ 2d</span>。", "<b>b₁ 计算公式</b>：当 <span class='kw'>d ≥ 1.0 m</span> 时，<span class='kw'>b₁ = k · k_f (d + 1)</span>；当 <span class='kw'>d &lt; 1.0 m</span> 时，<span class='kw'>b₁ = k · k_f (1.5d + 0.5)</span>。<br>形状系数 k_f：圆形/圆端形 <span class='kw'>0.9</span>，矩形 <span class='kw'>1.0</span>。<br>桩间影响系数 k：单排桩或净距 L₁ ≥ 0.6h₁ 多排桩取 <span class='kw'>1.0</span>；L₁ &lt; 0.6h₁ 取 b₂ + (1−b₂)L₁/(0.6h₁)。", "<b>刚性桩与弹性桩（黑笔★★★「重要！」）</b>：变形系数 <span class='kw'>α = ⁵√(m b₁ / EI)</span>（注意是<b>五次方根</b>！E = 0.8 E_h）。<br>判断准则：入土深度 <span class='kw'>h &gt; 2.5/α（即 αh &gt; 2.5）→ 弹性桩</span>；<span class='kw'>h ≤ 2.5/α（即 αh ≤ 2.5）→ 刚性桩</span>。桥梁桩基多为弹性桩，沉井基础可看作刚性桩构件。"], "mnemonic": "绝对必背！圆形 k_f=0.9、单排 k=1.0；α 是【五次方根】；αh > 2.5 弹性桩，≤ 2.5 刚性桩！"}, {"id": "ch4-6", "title": "4.6 “m”法五个基本假定 ★★★", "page": "p.151", "tag": "ch34", "items": ["① 将土视作<span class='kw'>弹性变形介质</span>，具有随深度成比例增长的地基系数（<span class='kw'>C = mz</span>）；", "② 土的应力应变关系符合<span class='kw'>文克尔假定</span>（p_zx = C x_z）；", "③ 推导时不考虑<span class='kw'>桩与土之间的摩擦力和黏结力</span>；", "④ 桩与桩侧土在受力前后<span class='kw'>始终密贴</span>；", "⑤ <span class='kw'>桩为弹性构件</span>。", "<span class='note-skip'>ℹ️ 教材 p.151「桩的挠曲微分方程建立及其解」旁画大 ×，无需背诵推导过程。</span>"], "mnemonic": "口诀：弹土C=mz、符文克尔、无摩无黏、始终密贴、桩是弹性。"}, {"id": "ch4-7", "title": "4.7 群桩效应及其影响因素", "page": "p.182–183", "tag": "ch34", "svg": "ch4_group_pile", "items": ["<b>群桩效应（手写「什么是？」）</b>：摩擦型群桩受竖向荷载后，由于<span class='kw'>承台、桩、土的相互作用</span>（应力扩散与叠加），使其桩侧摩阻力、桩端阻力、沉降等性状发生明显不同于单桩变化的效应。", "<b>端承型群桩 vs 摩擦型群桩</b>：端承型群桩压力叠加小、承台底分担小，承载力 ≈ 各单桩之和、沉降 ≈ 单桩沉降；摩擦型群桩压力强烈叠加，承载力<span class='kw'>不等于</span>（常小于，有时可大于）各单桩之和，沉降和影响深度均<span class='kw'>大于单桩</span>。", "<b>影响因素（手写）</b>：土的性质、桩长、<span class='kw'>桩距（最主要）</span>、<span class='kw'>桩数（其次）</span>、群桩平面排列、承台尺寸大小。", "<b>破坏形态</b>：桩距小且土较硬时呈<span class='kw'>整体破坏</span>；桩距大且土较软时桩土间产生剪切变形。", "<span class='note-skip'>ℹ️ p.192–196（桩径桩长拟定、桩距数值等）大多为二手书蓝笔勾画，作为补充了解：摩擦桩锤击中心距 ≥3d（钻孔 ≥2.5d）；端承桩 ≥2.0d；嵌岩最小深度 ≥0.5m。</span>"]}]}, {"id": "ch5", "num": "第五章", "title": "沉井基础及地下连续墙", "pages": "p.201–205, p.208, p.212", "weight": 2, "weight_label": "重要考点", "summary": "牢记沉井选用条件（黑笔提问）、刃脚作用、浮运沉井两种构造、水中施工两方法，以及“很关键”的偏斜原因与纠偏/助沉措施！", "sections": [{"id": "ch5-1", "title": "5.1 沉井适用条件与分类", "page": "p.201–202", "tag": "black", "items": ["<b>什么情况下选择沉井基础（黑笔手写提问！）</b>：① <span class='kw'>上部荷载较大</span>，表层承载力不足或水平承载力要求高，扩大基础开挖量大且支护困难，而一定深度下有较好持力层；② <span class='kw'>山区河流中</span>虽土质较好，但冲刷大或有较大卵石不便桩基施工；③ <span class='kw'>岩层表面较平坦且覆盖层薄</span>，但河水较深，扩大基础围堰困难。", "<b>分类</b>：按施工方法（<span class='kw'>一般沉井</span>、<span class='kw'>浮运沉井</span>）；按材料（混凝土、钢筋混凝土、钢沉井）；按平面形状（圆形、矩形、圆端形）；按立面形状（柱形、阶梯形、锥形）。"], "mnemonic": "3适用：荷大支护难、山区冲大卵石多、水深覆薄岩平坦。"}, {"id": "ch5-2", "title": "5.2 沉井构造（刃脚、浮运沉井）", "page": "p.204–205", "tag": "black", "svg": "ch5_caisson", "items": ["<b>刃脚的作用（黑笔「作用，填空」）</b>：主要功用是<span class='kw'>减小下沉阻力</span>！踏面宽一般 <span class='kw'>10~20 cm</span>，斜面夹角 <span class='kw'>&gt;45°</span>（一般 45°~60°），高度 ≥1.0m，防损坏用角钢或槽钢加固。", "<b>浮运沉井两种形式（黑笔★）</b>：分为<span class='kw'>不带气筒的浮运沉井</span>（适用于水较浅、流速小）和<span class='kw'>带钢气筒的浮运沉井</span>（适用于水深流急的巨型沉井）。", "<b>构造要点</b>：内隔墙高出刃脚踏面 0.5m 以上；封底混凝土 ≥C15；井孔填充混凝土 ≥C10；排水封底条件为渗水上升速度 <span class='kw'>≤6 mm/min</span>（否则用水下混凝土封底）。"]}, {"id": "ch5-3", "title": "5.3 水中沉井施工两方法与常见工序", "page": "p.208", "tag": "black", "items": ["<b>水中沉井施工的两种方法（黑笔★「两种方法」）</b>：<span class='kw'>筑岛法</span> 和 <span class='kw'>浮运法</span>。", "<b>施工工序（4~9）</b>：挖土下沉（宜采用不排水挖土，对称除土）→ 接高沉井（井顶露地面 ≥0.5m 或水面 ≥1.5m）→ 设置井顶（防水）围堰（水深流急高 &gt;5m 用钢板桩围堰）→ 基底检验和处理 → 沉井封底 → 井孔填充和顶板浇筑。"]}, {"id": "ch5-4", "title": "5.4 沉井偏斜与下沉困难（★「很关键！」）", "page": "p.212", "tag": "black", "items": ["<b>偏斜的 6 大原因</b>：① 土表面松软、场地或河底高低不平软硬不均；② 刃脚制作质量差、井壁与刃脚中线不重合；③ 抽垫方法欠妥、回填不及时；④ 除土不均匀对称，有突沉/停沉；⑤ 刃脚遇障碍物顶住未及时发现；⑥ 排土堆放不合理或单侧水流冲击掏空。", "<b>纠偏方法</b>：① <b>若沉井倾斜</b>：偏高侧集中除土、加重物或高压射水松土，偏低侧回填砂石，必要时井顶施水平力；② <b>若中心偏移</b>：先除土使井底中心向设计中心倾斜，再在对侧除土扶直，反复逼近；③ <b>刃脚遇障碍物</b>：先清除再下沉（必要时少量炸药 &lt;200g）。", "<b>下沉困难原因</b>：① 开挖面深度不够、正面阻力大；② 偏斜或遇障碍物/硬岩层；③ 井壁摩阻力大于沉井自重；④ 减阻装置破坏失效。", "<b>助沉两类措施</b>：<b>增加压重</b>（提前接高、顶压砂袋钢轨、不排水时井内抽水减浮力但防流砂）；<b>减小井壁摩阻力</b>（设阶梯/钟形或光滑外壁、埋高压射水管组、泥浆套或空气幕辅助、扩大开挖或少量 0.1~0.2kg 炸药）。"], "mnemonic": "偏斜纠偏：高除低填施水平力；中心偏移先偏后扶。助沉：增压重 + 减摩阻！"}]}, {"id": "ch6", "num": "第六章", "title": "地基处理", "pages": "p.258–259, p.262, p.295–296", "weight": 2, "weight_label": "★★★ 必背简答", "summary": "软土的 6 大工程特性（三个大五角星！）几乎必出简答或填空；记住沉降 3 组成、复合地基定义与 5 大作用机理。", "sections": [{"id": "ch6-1", "title": "6.1 软土的 6 大工程特性 ★★★", "page": "p.258–259", "tag": "black", "items": ["① <span class='kw'>含水率较高，孔隙比较大</span>：w = <span class='kw'>35%~80%</span>，e = <span class='kw'>1.0~2.0</span>；", "② <span class='kw'>抗剪强度低</span>：天然不排水 c_u = <span class='kw'>5~25 kPa</span>（随深度每米增 1~2 kPa）；", "③ <span class='kw'>压缩性较高</span>：a₀.₁₋₀.₂ = <span class='kw'>0.5~1.5 MPa⁻¹</span>（高者达 4.5），压缩指数 C_c = 0.35~0.75；", "④ <span class='kw'>渗透性很小</span>：k = <span class='kw'>10⁻⁶~10⁻⁸ cm/s</span>，各向异性显著（水平 kₕ &gt; 垂直 k_v）；", "⑤ <span class='kw'>结构性明显</span>：絮凝结构，高灵敏度 <span class='kw'>S_t = 4~8</span>，扰动后强度骤降（触变恢复极慢）；", "⑥ <span class='kw'>流变性显著</span>：黏滞蠕变引起可观的次固结沉降（表层经风干常形成 0.5~3.0m “<span class='kw'>硬壳层</span>”）。"], "mnemonic": "6点口诀：高水大孔、低强高压缩、小渗、强结构、显流变！（水大孔大、强低缩高、渗小、结明、流显）"}, {"id": "ch6-2", "title": "6.2 软土地基沉降的 3 大组成", "page": "p.262", "tag": "black", "svg": "ch6_soft_settlement", "items": ["<b>手写「包括哪些」</b>：软土地基总沉降量 <span class='kw'>s = s_d + s_c + s_s</span>，包括：① <span class='kw'>瞬时沉降 s_d</span>（侧向剪切变形）；② <span class='kw'>主固结沉降 s_c</span>（主要部分，缓慢排水渗透固结产生，分层总和法计算）；③ <span class='kw'>次固结沉降 s_s</span>（主固结完成后土骨架黏滞蠕变产生）。", "<span class='note-skip'>ℹ️ 教材 p.262 旁小叉提示只需记清组成，不必死磕 e-p / e-lg p 推导。</span>"]}, {"id": "ch6-3", "title": "6.3 复合地基概念与 5 大作用机理", "page": "p.295–296", "tag": "black", "items": ["<b>复合地基定义（手写「去解释，什么是」）</b>：广义指在天然地基处理中，<span class='kw'>部分土体得到增强或被置换，或在天然地基中设置加筋材料</span>，加固区由<span class='kw'>基体和增强体两部分组成</span>的人工地基；在荷载作用下，<span class='kw'>基体和增强体共同承担荷载</span>。分类：竖向增强体（散体材料桩、柔性桩、刚性桩）和水平增强体（土工合成材料加筋垫层）。", "<b>5 大作用机理（黑笔划）</b>：① <span class='kw'>桩体作用</span>（应力集中，传至深层）；② <span class='kw'>排水作用</span>（散体桩加速固结）；③ <span class='kw'>挤密作用</span>（振冲、生石灰吸水膨胀等）；④ <span class='kw'>加筋作用</span>（土工合成材料提高抗拉强度）；⑤ <span class='kw'>垫层作用</span>（加固区宏观作力学更优的复合土体）。"], "mnemonic": "5作用口诀：桩、排、挤、筋、垫。"}]}, {"id": "ch7", "num": "第七章", "title": "特殊土地基（膨胀土）", "pages": "p.307–308", "weight": 1, "weight_label": "名词 / 简答", "summary": "掌握膨胀土定义与影响胀缩特性的内在机制（蒙脱石+叠聚体）与外界因素（水分迁移与含水率变化）。", "sections": [{"id": "ch7-1", "title": "7.1 膨胀土定义与影响胀缩特性的主要因素", "page": "p.307–308", "tag": "black", "items": ["<b>膨胀土定义</b>：黏粒成分主要由<span class='kw'>亲水性矿物</span>（蒙脱石、伊利石等）组成，同时具有显著的<span class='kw'>吸水膨胀和失水收缩</span>两种周期性变形特性的黏性土。", "<b>影响胀缩特性的主要因素（黑笔圈）</b>：<br>① <b>内在机制</b>：矿物成分（<span class='kw'>蒙脱石含量</span>直接决定胀缩性大小）与微观结构（<span class='kw'>面-面联结的叠聚体</span>比团粒结构胀缩能力更大）；<br>② <b>外界因素</b>：最大外界因素是<span class='kw'>水的作用</span>（水分的迁移梯度与进出途径，含水率只要变化 <span class='kw'>1%~2%</span> 就足以引起有害膨胀）。"], "mnemonic": "内因“蒙脱石+面面叠聚”，外因“水分迁移+含水率变化”。"}]}], "terms": [{"id": "t01", "ch": "ch1", "star": 2, "page": "p.2", "term": "天然地基与人工地基", "def": "未经人工处理就可以满足设计要求的地基称为天然地基；如果天然地层土质过于软弱或存在不良工程地质问题，需要经过人工加固或处理后才能修筑基础的，称为人工地基。", "kws": ["未经人工处理", "满足设计要求", "软弱", "人工加固或处理"]}, {"id": "t02", "ch": "ch1", "star": 2, "page": "p.2", "term": "浅基础与深基础", "def": "通常将埋置深度较浅（数米以内）、施工相对简单，设计计算中可忽略基础侧面土体的摩阻力和侧向抗力的基础称为浅基础（如刚性/柔性扩大基础）；需置于较深良好土层、计算中不能忽略基础侧面土体摩阻力和侧向抗力的基础称为深基础（如桩基础、沉井基础、地下连续墙）。", "kws": ["忽略基础侧面", "摩阻力", "侧向抗力", "不能忽略"]}, {"id": "t03", "ch": "ch1", "star": 2, "page": "p.2", "term": "深水基础", "def": "与基础埋置深度无直接关系，一般指水深超过 5m 以上，且不能采用一般的土围堰、木板桩围堰等防水技术施工，需重点考虑水深影响的桥梁基础。", "kws": ["5m", "土围堰", "防水技术", "水深"]}, {"id": "t04", "ch": "ch2", "star": 3, "page": "p.23", "term": "钢筋混凝土扩展基础", "def": "在地基反力作用下，若在 a-a 断面产生的弯曲拉应力和剪应力超过了基础圬工的强度极限值，为防止基础开裂甚至断裂，将刚性基础尺寸重新设计并在基础中配置足够数量钢筋的基础。", "kws": ["弯曲拉应力", "剪应力", "超过", "配置足够数量钢筋"]}, {"id": "t05", "ch": "ch2", "star": 2, "page": "p.22", "term": "刚性基础", "def": "基础圬工具有足够截面使材料容许应力大于地基反力产生的弯曲拉应力和剪应力，基础内不会出现裂缝、不需配置受力钢筋的基础。", "kws": ["不会出现裂缝", "不需配置受力钢筋", "容许应力"]}, {"id": "t06", "ch": "ch2", "star": 3, "page": "p.52", "term": "刚性角", "def": "在刚性扩大基础中，自墩、台身边缘处的垂线与基底边缘连线间的最大夹角 α_max。各台阶连线夹角不大于刚性角时，不必对基础进行弯拉和剪应力验算，也不需配置受力钢筋。", "kws": ["墩、台身边缘", "垂线", "基底边缘连线", "最大夹角"]}, {"id": "t07", "ch": "ch2", "star": 3, "page": "p.54", "term": "软弱下卧层", "def": "当基底受压层范围内地基为多层土组成时，位于持力层以下、其地基承载力特征值小于持力层承载力特征值的土层。验算时须保证顶面中心 A 点自重应力与附加应力之和不大于该处修正承载力。", "kws": ["多层土", "持力层以下", "承载力特征值小于持力层"]}, {"id": "t08", "ch": "ch2", "star": 2, "page": "p.48", "term": "一般冲刷与局部冲刷", "def": "洪水期间整个河床断面被冲刷后降低的深度称为一般冲刷深度；由于桥墩台阻水作用，使水流在墩台四周冲出深坑的深度称为局部冲刷深度。", "kws": ["整个河床", "阻水作用", "墩台四周", "深坑"]}, {"id": "t09", "ch": "ch2", "star": 2, "page": "p.31", "term": "等代内摩擦角 φₑ", "def": "在板桩墙土压力简化计算中，对于黏性土，将黏聚力 c 折算并代入朗金无黏性土压力公式计算时所采用的等效内摩擦角（与土的饱和度有关）。", "kws": ["黏性土", "等效", "内摩擦角", "饱和度"]}, {"id": "t10", "ch": "ch3", "star": 3, "page": "p.78", "term": "高桩承台与低桩承台", "def": "承台底面位于地面（或冲刷线）以上，基桩部分露出地面（存在自由长度）的称为高桩承台基础；承台底面位于地面（或冲刷线）以下，基桩全部埋入土中（自由长度为零）的称为低桩承台基础。", "kws": ["地面（或冲刷线）以上", "自由长度", "以下", "自由长度为零"]}, {"id": "t11", "ch": "ch3", "star": 2, "page": "p.80", "term": "挤土型桩与非挤土型桩", "def": "在锤击或振入过程中将桩位处土大量排挤开（如实心预制桩、闭口管桩、沉管灌注桩），使土体受强烈扰动/挤密的称为挤土型桩；成孔时先取土成孔再灌注混凝土（如钻孔、挖孔灌注桩），对周围土体挤密作用很小的称为非挤土型桩。", "kws": ["排挤开", "强烈扰动", "钻孔", "挖孔"]}, {"id": "t12", "ch": "ch3", "star": 3, "page": "p.90", "term": "正循环旋转钻孔", "def": "钻进时泥浆泵将泥浆压入泥浆笼头，通过钻杆中心从钻头喷入孔内，泥浆挟带钻渣沿孔壁环形空间上升，从护筒顶部排浆孔排至沉淀池，净化后回流循环使用的成孔工艺。", "kws": ["钻杆中心", "钻头喷入", "环形空间上升", "沉淀池"]}, {"id": "t13", "ch": "ch3", "star": 2, "page": "p.95", "term": "清孔", "def": "钻孔达到设计高程后，在装吊钢筋骨架和灌注水下混凝土前，除去孔底沉淀的钻渣和较稠泥浆，以保证灌注混凝土质量及桩的承载力的工序。常用抽浆、掏渣和换浆三种方法。", "kws": ["孔底沉淀", "钻渣", "抽浆", "掏渣", "换浆"]}, {"id": "t14", "ch": "ch4", "star": 3, "page": "p.119", "term": "单桩承载力特征值", "def": "指单桩在荷载作用下，地基土和桩本身的强度和稳定性均能得到保证，变形也在容许范围内，以保证建筑物正常使用所能承受的最大荷载。", "kws": ["强度和稳定性", "变形", "容许范围", "最大荷载"]}, {"id": "t15", "ch": "ch4", "star": 3, "page": "p.121", "term": "桩端阻力深度效应", "def": "桩的承载力（主要是桩端阻力）随着桩的入土深度、特别是进入持力层的深度而变化的特性；入土达到临界深度 h_c 后，极限桩端阻力趋于稳定。", "kws": ["进入持力层", "深度", "临界深度"]}, {"id": "t16", "ch": "ch4", "star": 3, "page": "p.122", "term": "刺入式破坏", "def": "当具有足够强度的桩入土深度较大或桩周土抗剪强度较均匀时，受轴向荷载作用下出现桩身整体向下刺入的破坏；其 P-S 曲线通常无明显转折点，承载力由桩顶容许沉降量控制。", "kws": ["无明显转折点", "容许沉降量控制", "侧阻力和端阻力共同承担"]}, {"id": "t17", "ch": "ch4", "star": 3, "page": "p.125", "term": "自平衡试桩法", "def": "在桩身平衡点安设荷载箱，沿竖直方向加载，同时利用上、下段桩相互提供反力测得桩侧摩阻力与桩端阻力极限承载力的原位静载试验方法（无需笨重反力架）。", "kws": ["平衡点", "荷载箱", "相互提供反力", "侧摩阻力", "端阻力"]}, {"id": "t18", "ch": "ch4", "star": 3, "page": "p.143", "term": "文克尔地基模型", "def": "由 E. Winkler 于 1867 年提出，假定地基表面上任一点的变形 sᵢ 只与该点所承受的压力强度 pᵢ 成正比，而与其他点上的压力无关，即 pᵢ = C sᵢ。相当于由刚性基座上一系列独立无摩擦弹簧模拟地基。", "kws": ["1867", "只与该点", "成正比", "与其他点无关", "pᵢ = C sᵢ"]}, {"id": "t19", "ch": "ch4", "star": 3, "page": "p.144", "term": "弹性地基梁（及桩的弹性地基梁解法）", "def": "设置在文克尔地基上的梁称为弹性地基梁。桩的弹性地基梁解法是略去轴向力影响，将受横向力与弯矩的桩视为竖置在弹性地基中的梁，通过微分方程解析法、有限差分法或有限元法求解内力与位移。", "kws": ["文克尔地基", "竖置", "微分方程", "有限差分", "有限元"]}, {"id": "t20", "ch": "ch4", "star": 3, "page": "p.145", "term": "土的弹性抗力", "def": "桩在横向外力作用下发生横向位移 x_z 时，桩侧土对桩产生的抵抗反力，假定其与位移成正比：p_zx = C x_z，其中 C 为横向地基系数（kN/m³）。", "kws": ["横向位移", "成正比", "p_zx = C x_z", "地基系数"]}, {"id": "t21", "ch": "ch4", "star": 3, "page": "p.149", "term": "桩的计算宽度 b₁", "def": "为了将水平力下桩周土的空间受力简化为平面受力，综合考虑桩的截面形状（k_f）及多排桩间相互遮蔽影响（k），将桩设计宽度（直径）换算成相当实际工作条件的矩形截面桩宽度，称为桩的计算宽度 b₁（要求 b₁ ≤ 2d）。", "kws": ["空间受力简化为平面受力", "截面形状", "相互遮蔽", "矩形截面", "≤2d"]}, {"id": "t22", "ch": "ch4", "star": 3, "page": "p.150", "term": "刚性桩与弹性桩", "def": "按桩与土的相对刚度（以桩的变形系数 α 与入土深度 h 的乘积 αh）划分：当 h > 2.5/α（即 αh > 2.5）时相对刚度小，须按弹性桩计算；当 h ≤ 2.5/α（即 αh ≤ 2.5）时相对刚度较大，可按刚性桩计算。", "kws": ["相对刚度", "αh > 2.5", "弹性桩", "≤ 2.5", "刚性桩"]}, {"id": "t23", "ch": "ch4", "star": 3, "page": "p.183", "term": "群桩效应", "def": "摩擦型群桩基础在竖向荷载作用下，由于承台、桩、土之间的相互作用（应力扩散与叠加），使群桩的桩侧摩阻力、桩端阻力、沉降等工作性状明显不同于独立单桩的效应。", "kws": ["摩擦型群桩", "承台、桩、土相互作用", "不同于单桩", "沉降"]}, {"id": "t24", "ch": "ch5", "star": 2, "page": "p.204", "term": "刃脚", "def": "沉井井壁最下端做成的刀刃状构件，主要功用是减小下沉阻力，同时也需具有足够强度避免下沉受损，通常用角钢或槽钢加固。", "kws": ["井壁最下端", "减小下沉阻力", "角钢或槽钢"]}, {"id": "t25", "ch": "ch6", "star": 3, "page": "p.295", "term": "复合地基", "def": "广义上指在天然地基处理过程中，部分土体得到增强或被置换，或在天然地基中设置加筋材料，加固区由基体（天然地基土）和增强体两部分组成，在荷载作用下两者共同承担荷载的人工地基。", "kws": ["部分土体增强或置换", "加筋材料", "基体和增强体", "共同承担荷载"]}, {"id": "t26", "ch": "ch7", "star": 2, "page": "p.307", "term": "膨胀土", "def": "土中黏粒成分主要由亲水性矿物（蒙脱石、伊利石等）组成，同时具有显著的吸水膨胀和失水收缩两种周期性变形特性的特殊黏性土。", "kws": ["亲水性矿物", "蒙脱石", "吸水膨胀", "失水收缩"]}], "fills": [{"id": "f01", "ch": "ch1", "star": 2, "page": "p.2", "q": "根据地基是否经人工处理，地基可分为____和____。", "ans": [["天然地基"], ["人工地基"]], "unordered": true, "exp": "教材 p.2 黑笔首句：未经人工处理满足要求为天然地基，需人工加固处理为人工地基。"}, {"id": "f02", "ch": "ch1", "star": 2, "page": "p.2", "q": "公路及桥梁工程常用的三种基础形式是浅基础、____和____。", "ans": [["深基础"], ["深水基础"]], "unordered": true, "exp": "教材 p.2 黑笔圈画：浅基础、深基础和深水基础（深水一般指水深超过 5m）。"}, {"id": "f03", "ch": "ch1", "star": 2, "page": "p.2", "q": "一般将水深超过____m 以上，且不能采用土围堰、木板桩围堰施工的桥梁基础称为深水基础。", "ans": [["5", "5m"]], "exp": "教材 p.2：水深超过 5m。"}, {"id": "f04", "ch": "ch2", "star": 2, "page": "p.26", "q": "喷射混凝土护壁宜用于深度小于____m、直径 6~12m 的圆形基坑，喷射顺序一般____进行。", "ans": [["10", "10m"], ["由上向下", "自上而下"]], "exp": "教材 p.26：防止新喷混凝土被水冲流，由上向下一环一环喷护。"}, {"id": "f05", "ch": "ch2", "star": 2, "page": "p.27", "q": "基坑排水常用的两种方法是____和____。", "ans": [["表面排水法", "表面排水"], ["井点法降低地下水位", "井点法", "井点降水"]], "unordered": true, "exp": "教材 p.27 黑笔手写“方法有哪些”：表面排水法与井点法降低地下水位。"}, {"id": "f06", "ch": "ch2", "star": 2, "page": "p.28", "q": "井点法降低地下水位适用于渗透系数为____m/d 的砂土。", "ans": [["0.1~80", "0.1-80", "0.1～80"]], "exp": "教材 p.28：小于 0.1m/d 的淤泥软黏土需采用电渗井点等方法。"}, {"id": "f07", "ch": "ch2", "star": 2, "page": "p.31", "q": "悬臂式板桩墙计算时，被动土压力安全系数 K 一般取____；求出入土深度 t 后，实际入土深度一般增加____。", "ans": [["2", "2.0"], ["10%~20%", "10%-20%", "10%～20%"]], "exp": "教材 p.31：例题 2-1 取 K=2，增加 20% 即 L = h + 1.2t。"}, {"id": "f08", "ch": "ch2", "star": 2, "page": "p.45", "q": "按岩石饱和单轴抗压强度标准值 f_rk，岩石分为坚硬岩、较硬岩、较软岩、软岩和极软岩 5 级，其中坚硬岩 f_rk 大于____MPa，极软岩不超过____MPa。", "ans": [["60", "60MPa"], ["5", "5MPa"]], "exp": "教材表 2-4：>60 坚硬岩，30~60 较硬岩，15~30 较软岩，5~15 软岩，≤5 极软岩。"}, {"id": "f09", "ch": "ch2", "star": 2, "page": "p.49", "q": "在寒冷地区，上部为超静定结构的桥涵基础位于冻胀土层时，基底应埋入天然最大冻结线以下不小于____m。", "ans": [["0.25", "0.25m"]], "exp": "教材 p.49：《公路桥涵地基与基础设计规范》JTG 3363—2019 规定。"}, {"id": "f10", "ch": "ch2", "star": 2, "page": "p.50", "q": "除岩石地基外，一般基础最小埋置深度在天然地面或无冲刷河底以下不小于____m。", "ans": [["1", "1.0", "1m"]], "exp": "教材 p.50：防止地表风化、动植物及人类活动影响持力层稳定。"}, {"id": "f11", "ch": "ch2", "star": 3, "page": "p.52", "q": "刚性角限值：M5 以下砂浆砌体 αₘₐₓ ≤ ____°；M5 以上砂浆砌体 ≤ ____°；混凝土浇筑时 ≤ ____°。", "ans": [["30", "30°"], ["35", "35°"], ["40", "40°"]], "exp": "教材 p.52：30°、35°、40° 逐级递增 5°！"}, {"id": "f12", "ch": "ch2", "star": 2, "page": "p.57", "q": "使用阶段永久作用（不计收缩徐变浮力）与汽/人标准值效应组合下，墩台基础抗倾覆稳定系数限值为____，抗滑动限值为____。", "ans": [["1.5"], ["1.3"]], "exp": "教材表 2-28：永久+汽/人为 1.5 和 1.3；各种作用不含地震为 1.3 和 1.2；施工阶段均为 1.2。"}, {"id": "f13", "ch": "ch2", "star": 2, "page": "p.59", "q": "分层总和法计算基础沉降量时，基底附加压力公式为 p₀ = ____。", "ans": [["p-γh", "p−γh", "p - γh", "p-rh"]], "exp": "式 (2-23)：p₀ = p − γh，γ 为基底以上土重度（地下水位以下取浮重度）。"}, {"id": "f14", "ch": "ch2", "star": 2, "page": "p.44", "q": "地基承载力的确定一般有 3 种方法：现场荷载试验的____曲线确定、理论公式计算和____计算。", "ans": [["p-s", "P-S", "ps"], ["经验公式", "现行规范提供的经验公式", "规范经验公式"]], "exp": "教材 p.44 黑笔大圈。"}, {"id": "f15", "ch": "ch3", "star": 3, "page": "p.78", "q": "按施工方法分类，基桩基本形式为____（预制桩）、____和钻埋空心桩。", "ans": [["沉桩"], ["灌注桩"]], "unordered": true, "exp": "教材 p.78–80 黑笔分类。"}, {"id": "f16", "ch": "ch3", "star": 3, "page": "p.80", "q": "按桩的设置效应分类，可将桩分为挤土型桩、____和____ 3 类。", "ans": [["部分挤土型桩", "部分挤土桩"], ["非挤土型桩", "非挤土桩"]], "unordered": true, "exp": "教材 p.80：打入/沉管为挤土型，钻挖孔灌注为非挤土型。"}, {"id": "f17", "ch": "ch3", "star": 3, "page": "p.89", "q": "埋设护筒时，平面位置偏差不宜大于____mm；护筒顶高程应高出地下水位和施工最高水位____m。", "ans": [["50", "50mm"], ["1.5~2.0", "1.5-2.0", "1.5~2", "1.5～2.0"]], "exp": "教材 p.89：无水地层高出地面 0.2~0.3m。"}, {"id": "f18", "ch": "ch3", "star": 3, "page": "p.95", "q": "钻孔过程中要保证护筒内外有____m 水位差；泥浆相对密度为____，含砂率 ≤ ____%。", "ans": [["1~1.5", "1-1.5", "1～1.5"], ["1.1~1.3", "1.1-1.3", "1.1～1.3"], ["6", "6%"]], "exp": "教材 p.95：相对黏度为 10~25s。"}, {"id": "f19", "ch": "ch3", "star": 3, "page": "p.93", "q": "冲击钻成孔深度一般不宜大于____m；冲抓钻成孔深度宜小于____m。", "ans": [["50", "50m"], ["30", "30m"]], "exp": "教材 p.93：冲抓钻适用于黏性土、砂性土及夹碎卵石砂砾层。"}, {"id": "f20", "ch": "ch3", "star": 3, "page": "p.95", "q": "钻孔灌注桩常见的三大成孔质量问题是塌孔、____和____。", "ans": [["缩孔"], ["斜孔"]], "unordered": true, "exp": "教材 p.95：缩孔因塑性土膨胀引起，斜孔因护筒倾斜/钻杆不直/软硬不均等。"}, {"id": "f21", "ch": "ch3", "star": 3, "page": "p.95", "q": "钻孔清孔的三种方法分别是____、掏渣清孔和____。", "ans": [["抽浆清孔", "抽浆"], ["换浆清孔", "换浆"]], "unordered": true, "exp": "教材 p.95 黑笔圈画：抽浆、掏渣、换浆。"}, {"id": "f22", "ch": "ch3", "star": 2, "page": "p.94", "q": "旋挖钻机不能在单轴抗压强度大于____MPa 的岩层中施工，但在土层中施工速度可达其他钻机的____倍。", "ans": [["60", "60MPa"], ["3~5", "3-5", "3～5"]], "exp": "教材 p.94 旋挖钻优缺点。"}, {"id": "f23", "ch": "ch3", "star": 2, "page": "p.89", "q": "旋挖/旋转钻机护筒内径应比钻头大____m，冲击钻或冲抓钻应增大____m。", "ans": [["0.1~0.2", "0.1-0.2", "0.1～0.2"], ["0.2~0.3", "0.2-0.3", "0.2～0.3"]], "exp": "教材 p.89。"}, {"id": "f24", "ch": "ch4", "star": 3, "page": "p.120", "q": "桩侧摩阻力充分发挥只需较小相对位移：黏性土为____mm，砂土为____mm。", "ans": [["4~6", "4-6", "4～6"], ["6~10", "6-10", "6～10"]], "exp": "教材 p.120：远小于端阻力所需位移！"}, {"id": "f25", "ch": "ch4", "star": 3, "page": "p.120", "q": "桩端阻力充分发挥需较大位移：在黏性土中约为桩底直径的____%，在砂性土中为____%。", "ans": [["25", "25%"], ["8~10", "8-10", "8%～10%", "8%~10%", "8%-10%"]], "exp": "教材 p.120：正因为端阻需大位移，故常先侧阻后发挥端阻。"}, {"id": "f26", "ch": "ch4", "star": 3, "page": "p.122", "q": "单桩在轴向受压荷载作用下的三种破坏模式是桩身挠曲破坏、____和____。", "ans": [["桩底土剪切破坏"], ["刺入式破坏"]], "unordered": true, "exp": "教材 p.122 图 4-3 黑笔全圈。"}, {"id": "f27", "ch": "ch4", "star": 3, "page": "p.123", "q": "静载试验法试桩数不应少于基桩总数的____%，且不应少于____根。", "ans": [["2", "2%"], ["2", "两"]], "exp": "教材 p.123（自平衡法则为 ≥1%，50根以内 ≥2根，其他 ≥3根）。"}, {"id": "f28", "ch": "ch4", "star": 3, "page": "p.127", "q": "自平衡法计算公式 Qᵤ = (Qᵤ上 − Gₚ)/γ + Qᵤ下 中，黏土和粉土 γ = ____，砂土 γ = ____，岩石 γ = ____。", "ans": [["0.8"], ["0.7"], ["1.0", "1"]], "exp": "教材 p.127 式 (4-3) 下方说明！"}, {"id": "f29", "ch": "ch4", "star": 3, "page": "p.127", "q": "按 JTG 3363—2019 计算钻孔灌注桩单桩轴向受压承载力时，扩孔及变截面以上____长度范围内不计摩阻力。", "ans": [["2d", "2D"]], "exp": "教材 p.127 式 (4-4) 参数说明。"}, {"id": "f30", "ch": "ch4", "star": 3, "page": "p.127", "q": "钻孔桩桩端持力层为砂土、碎石土时，修正承载力 qᵣ 上限值为：粉砂____kPa、细砂____kPa、中粗砾砂____kPa、碎石土____kPa。", "ans": [["1000"], ["1150"], ["1450"], ["2750"]], "exp": "计算题核心防坑限值！务必背熟 1000 / 1150 / 1450 / 2750！"}, {"id": "f31", "ch": "ch4", "star": 3, "page": "p.145", "q": "国内采用的 4 类横向地基系数分布规律为：m法（C = ____）、K法（C = ____）、C法（C = ____）和常数法。", "ans": [["mz"], ["K", "k"], ["cz0.5", "cz^0.5", "cz⁰·⁵"]], "exp": "教材 p.145 图 4-19 黑笔提问“哪几类”。"}, {"id": "f32", "ch": "ch4", "star": 3, "page": "p.149", "q": "桩的计算宽度 b₁ 必须满足 b₁ ≤ ____；圆形/圆端形桩形状系数 k_f = ____，矩形截面 k_f = ____。", "ans": [["2d", "2D"], ["0.9"], ["1.0", "1"]], "exp": "教材 p.149 黑笔圈出。"}, {"id": "f33", "ch": "ch4", "star": 3, "page": "p.149", "q": "当 d ≥ 1.0m 时，b₁ = ____；对单排桩或 L₁ ≥ 0.6h₁ 的多排桩，桩间相互影响系数 k = ____。", "ans": [["kkf(d+1)", "kk_f(d+1)", "k*kf*(d+1)", "k·kf(d+1)", "k·k_f(d+1)"], ["1.0", "1"]], "exp": "教材 p.149 式 (4-38)、(4-40) 黑笔圆圈！"}, {"id": "f34", "ch": "ch4", "star": 3, "page": "p.150", "q": "桩的变形系数 α = (mb₁ / EI) 的____次方根；当 αh > ____ 时为弹性桩，αh ≤ ____ 时为刚性桩。", "ans": [["5", "五", "1/5"], ["2.5"], ["2.5"]], "exp": "教材 p.150 黑笔三颗五角星「重要」！牢记是【五次方根】不是四次！"}, {"id": "f35", "ch": "ch4", "star": 3, "page": "p.151", "q": "“m”法假定地基系数 C 随深度成比例增长，即 C = mz，推导时不考虑桩与土之间的____和____。", "ans": [["摩擦力"], ["黏结力", "粘结力"]], "unordered": true, "exp": "教材 p.151 m 法第 3 条假定。"}, {"id": "f36", "ch": "ch4", "star": 3, "page": "p.183", "q": "影响摩擦型群桩承载力和沉降的诸多因素中，____大小的影响是主要的，其次是____。", "ans": [["桩距"], ["桩数"]], "exp": "教材 p.183 黑笔「影响因素」。"}, {"id": "f37", "ch": "ch4", "star": 2, "page": "p.194", "q": "（补充）对于摩擦型钻孔灌注桩，桩中心距不应小于桩径的____倍；端承型桩不应小于____倍。", "ans": [["2.5"], ["2.0", "2"]], "exp": "教材 p.194（锤击摩擦桩为 3 倍，扩底桩取 1.5 倍扩底直径或扩底直径加 1.0m 较大者）。"}, {"id": "f38", "ch": "ch5", "star": 3, "page": "p.204", "q": "沉井刃脚的主要功用是____；其踏面宽度一般为____cm，斜面与水平面夹角一般为____°。", "ans": [["减小下沉阻力", "减少下沉阻力", "减小阻力"], ["10~20", "10-20", "10～20"], ["45~60", "45-60", "45～60"]], "exp": "教材 p.204 黑笔手写“作用，填空”！"}, {"id": "f39", "ch": "ch5", "star": 3, "page": "p.205", "q": "浮运沉井分为____的浮运沉井和____的浮运沉井两种。", "ans": [["不带气筒"], ["带钢气筒", "带气筒"]], "unordered": true, "exp": "教材 p.205 黑笔划线加五角星！"}, {"id": "f40", "ch": "ch5", "star": 3, "page": "p.208", "q": "水中沉井施工的两种主要方法是____和____。", "ans": [["筑岛法"], ["浮运法"]], "unordered": true, "exp": "教材 p.208 黑笔大五角星“两种方法”！"}, {"id": "f41", "ch": "ch5", "star": 2, "page": "p.208", "q": "沉井排水下沉封底时，若渗水量上升速度 ≤ ____ mm/min 可采用干封底，否则应采用____封底。", "ans": [["6"], ["水下混凝土", "水下砼"]], "exp": "教材 p.208 第 8 步：一般素混凝土封底，强度等级不低于 C15。"}, {"id": "f42", "ch": "ch6", "star": 3, "page": "p.258", "q": "我国软土含水率在____%，孔隙比在____，渗透系数 k = ____ cm/s。", "ans": [["35~80", "35-80", "35～80"], ["1.0~2.0", "1.0-2.0", "1~2", "1.0～2.0"], ["10^-6~10^-8", "10-6~10-8", "10⁻⁶~10⁻⁸", "10^-6-10^-8"]], "exp": "教材 p.258–259 软土 6 大特性必背数值！"}, {"id": "f43", "ch": "ch6", "star": 3, "page": "p.262", "q": "软土地基总沉降量 s 由三部分组成：瞬时沉降 s_d、____ s_c 和____ s_s。", "ans": [["主固结沉降", "主固结"], ["次固结沉降", "次固结"]], "exp": "教材 p.262 黑笔提问“包括哪些”。"}, {"id": "f44", "ch": "ch7", "star": 2, "page": "p.308", "q": "膨胀土中黏粒主要含____、伊利石等亲水性矿物，含水率哪怕变化____% 就足以引起有害膨胀。", "ans": [["蒙脱石"], ["1~2", "1-2", "1～2"]], "exp": "教材 p.308：水分迁移和含水率变化是控制胀缩性的关键外在因素。"}], "judges": [{"id": "j01", "ch": "ch1", "star": 2, "page": "p.2", "q": "浅基础设计计算时，通常需要计入基础侧面土体的摩阻力和侧向抗力。", "ans": false, "exp": "错！浅基础埋深浅，可忽略侧面摩阻力和侧向抗力；深基础则不能忽略。"}, {"id": "j02", "ch": "ch1", "star": 2, "page": "p.2", "q": "深水基础的定义只取决于水深是否超过 5m 及防水施工难度，与基础埋置深度无直接关系。", "ans": true, "exp": "对！教材 p.2 原话：深水基础与基础埋置深度无直接关系。"}, {"id": "j03", "ch": "ch1", "star": 2, "page": "p.13", "q": "地基及基础设计计算时，只要满足基底压应力小于地基承载力特征值，就无需再考虑变形和稳定性。", "ans": false, "exp": "错！基础设计须同时满足压应力、变形、整体稳定性及基础自身强度刚度耐久性 4 项基本原则。"}, {"id": "j04", "ch": "ch2", "star": 2, "page": "p.22", "q": "刚性基础内不需要配置受力钢筋，是因为它通过足够截面保证不会产生弯拉裂缝。", "ans": true, "exp": "对！若弯拉/剪应力超限则须改为钢筋混凝土扩展基础并配受力筋。"}, {"id": "j05", "ch": "ch2", "star": 2, "page": "p.26", "q": "喷射混凝土护壁在无水或少量渗水坑壁施工时，应由下向上逐层喷护。", "ans": false, "exp": "错！应由上向下一环一环喷护，以防新喷混凝土被水冲流。"}, {"id": "j06", "ch": "ch2", "star": 2, "page": "p.27", "q": "当基坑土层为饱和粉细砂时，最适宜采用经济简便的表面排水法（集水坑排水）。", "ans": false, "exp": "错！饱和粉细砂用表面排水极易产生流砂和坍塌，应改用井点法降低地下水位。"}, {"id": "j07", "ch": "ch2", "star": 2, "page": "p.31", "q": "悬臂式板桩墙求得的理论入土深度 t，工程实际设计时应直接采用 L = h + t。", "ans": false, "exp": "错！由于底部被动反力 Eₚ₂ 实际作用点在 b 点上方一段距离，求得 t 后应增加 10%~20%（如 L = h + 1.2t）。"}, {"id": "j08", "ch": "ch2", "star": 2, "page": "p.31", "q": "悬臂式板桩墙最大弯矩 Mₘₐₓ 出现在基坑底面以下弯矩为零的截面上。", "ans": false, "exp": "错！出现在基坑底面以下【剪力为零】的截面（t₀ 处）。"}, {"id": "j09", "ch": "ch2", "star": 2, "page": "p.48", "q": "当岩层表面倾斜时，为了节省挖方，可以将基础一部分置于岩层上、另一部分置于土层上。", "ans": false, "exp": "错！教材 p.48 严禁！否则会因不均匀沉降导致基础倾斜甚至断裂。"}, {"id": "j10", "ch": "ch2", "star": 2, "page": "p.49", "q": "在冻胀土层地区，超静定结构桥涵的基底应埋于天然最大冻结线以下不少于 0.25m。", "ans": true, "exp": "对！教材 p.49 JTG 3363—2019 规定。"}, {"id": "j11", "ch": "ch2", "star": 2, "page": "p.52", "q": "混凝土刚性扩大基础的允许最大刚性角 αₘₐₓ 比 M5 以下砂浆砌体基础更大。", "ans": true, "exp": "对！混凝土 ≤40° > M5以上 ≤35° > M5以下 ≤30°。"}, {"id": "j12", "ch": "ch2", "star": 2, "page": "p.54", "q": "软弱下卧层验算时，只需比较附加应力是否小于软弱下卧层的承载力特征值即可。", "ans": false, "exp": "错！必须是顶面处的【自重应力与附加应力之和】p_z = γ₁(h+z) + α(p − γ₂h) ≤ γ_R fₐ。"}, {"id": "j13", "ch": "ch2", "star": 2, "page": "p.59", "q": "用分层总和法公式 (2-22) 计算沉降时，若 p₀ 用 kPa、Eₛᵢ 用 MPa、zᵢ 用 m，算得结果单位为 m。", "ans": false, "exp": "错！kPa ÷ MPa = 10⁻³，乘以 m 后直接得到【mm（毫米）】！"}, {"id": "j14", "ch": "ch2", "star": 2, "page": "p.59", "q": "在一般土质条件的中、小跨径简支桥梁，只要满足地基强度要求，可不单独验算沉降。", "ans": true, "exp": "对！教材 p.59，只有软黏土/湿陷黄土、超静定结构、地基强度悬殊或需控净空 4 种情况必须验算。"}, {"id": "j15", "ch": "ch3", "star": 3, "page": "p.78", "q": "高桩承台因承台露出地面，施工方便且其横向抗力和稳定性优于低桩承台。", "ans": false, "exp": "错！高桩承台存在自由长度，水平受力不利，桩身内力、位移更大，稳定性比低桩承台差。"}, {"id": "j16", "ch": "ch3", "star": 3, "page": "p.79", "q": "钻孔灌注桩属于非挤土型桩，而实心预制打入桩和沉管灌注桩属于挤土型桩。", "ans": true, "exp": "对！教材 p.79–80。"}, {"id": "j17", "ch": "ch3", "star": 3, "page": "p.89", "q": "护筒在钻孔桩施工中只起到定位导向作用，与防止孔口坍塌无关。", "ans": false, "exp": "错！护筒三大作用：固定桩位并导向、保护孔口防坍塌、隔离表层水并维持高水头稳固孔壁。"}, {"id": "j18", "ch": "ch3", "star": 3, "page": "p.90", "q": "正循环旋转钻孔时，泥浆是由钻杆外部环形空间压入孔底，再从钻杆中心挟渣抽出。", "ans": false, "exp": "错！那描述的是反循环！正循环是【从钻杆中心喷入孔内，沿孔壁环形空间上升排出】。"}, {"id": "j19", "ch": "ch3", "star": 3, "page": "p.90", "q": "当桩径大于 800mm 且孔较深时，正循环钻孔的排渣能力会显著变弱。", "ans": true, "exp": "对！因为环形断面较大，泥浆返流速度低。"}, {"id": "j20", "ch": "ch3", "star": 3, "page": "p.94", "q": "旋挖钻机地层适应性强，可在深厚淤泥层、大漂石层及抗压强度大于 60MPa 的硬岩中高效施工。", "ans": false, "exp": "错！教材 p.94 明确列出上述地层是旋挖钻的缺点/禁用场景。"}, {"id": "j21", "ch": "ch3", "star": 3, "page": "p.95", "q": "钻孔施工中若排出的泥浆不断出现气泡且护筒水位突然下降，通常是发生了缩孔。", "ans": false, "exp": "错！这是【塌孔】的典型征兆！缩孔是孔径小于设计值（塑性土膨胀所致）。"}, {"id": "j22", "ch": "ch3", "star": 3, "page": "p.95", "q": "换浆清孔适用于正、反循环旋转钻机，做法是钻孔完成后不停钻、不进尺，继续循环换浆。", "ans": true, "exp": "对！教材 p.95 原话。"}, {"id": "j23", "ch": "ch3", "star": 2, "page": "p.95", "q": "钻孔灌注桩施工中，为加快工期可随时停钻休息几小时后再接着钻进。", "ans": false, "exp": "错！钻孔宜一气呵成，不宜中途停钻以免塌孔。"}, {"id": "j24", "ch": "ch4", "star": 3, "page": "p.120", "q": "轴向受压单桩在荷载作用下，桩端阻力和桩侧摩阻力是同时达到极限值的。", "ans": false, "exp": "错！侧阻只需 4~10mm 位移先发挥到极限；端阻需 8%~25%D 较大位移，后发挥！"}, {"id": "j25", "ch": "ch4", "star": 3, "page": "p.121", "q": "桩端阻力会随着桩进入持力层深度的增加而无限线性增大，不存在临界深度。", "ans": false, "exp": "错！达到临界深度 h_c 后，桩端阻力极限值趋于稳定。"}, {"id": "j26", "ch": "ch4", "star": 3, "page": "p.122", "q": "发生刺入式破坏的单桩，其 P-S 曲线上有非常明显的破坏转折点。", "ans": false, "exp": "错！无明显转折点，故按桩顶容许沉降量控制承载力。"}, {"id": "j27", "ch": "ch4", "star": 3, "page": "p.122", "q": "桩身挠曲破坏的极限承载力主要取决于桩底持力层土的支承力，而与桩身材料无关。", "ans": false, "exp": "错！取决于【桩身材料强度】！"}, {"id": "j28", "ch": "ch4", "star": 3, "page": "p.127", "q": "自平衡试桩法试验后，试桩一般报废不能再作为工程桩使用。", "ans": false, "exp": "错！教材 p.127 第(5)条优势：试验后试桩仍可作为工程桩使用（必要时压浆灌注）。"}, {"id": "j29", "ch": "ch4", "star": 3, "page": "p.127", "q": "钻孔桩桩端持力层为中砂时，若公式 (4-5) 算出 qᵣ = 1600 kPa，应取 1600 kPa 代入 Rₐ 计算。", "ans": false, "exp": "错！中砂、粗砂、砾砂 qᵣ 上限值为 1450 kPa，故只能取 1450 kPa！"}, {"id": "j30", "ch": "ch4", "star": 3, "page": "p.144", "q": "文克尔地基模型假定地基表面某一点的沉降不仅与该点压力有关，还与相邻各点的压力有关。", "ans": false, "exp": "错！假定【与其他点压力无关】，即独立无摩擦弹簧模型 pᵢ = C sᵢ。"}, {"id": "j31", "ch": "ch4", "star": 3, "page": "p.145", "q": "“m”法假定横向地基系数 C 沿入土深度保持为常数，不随深度变化。", "ans": false, "exp": "错！m 法是 C = mz 随深度线性增长；K 法才是 C = K 为常数。"}, {"id": "j32", "ch": "ch4", "star": 3, "page": "p.149", "q": "桩的计算宽度 b₁ 计算结果若超过 2d，应仍按原计算值取值。", "ans": false, "exp": "错！规范强制要求 b₁ ≤ 2d。"}, {"id": "j33", "ch": "ch4", "star": 3, "page": "p.150", "q": "当 αh = 4.87 > 2.5 时，该桩应按弹性桩计算；桥梁桩基础大多属于弹性桩。", "ans": true, "exp": "对！这就是长安大学 PPT 算例原话和结论。"}, {"id": "j34", "ch": "ch4", "star": 3, "page": "p.151", "q": "“m”法推求弹性单排桩内力与位移时，考虑了桩与土之间的摩擦力和黏结力。", "ans": false, "exp": "错！m 法第 3 条假定明确：不考虑桩与土之间的摩擦力和黏结力。"}, {"id": "j35", "ch": "ch4", "star": 3, "page": "p.183", "q": "摩擦型群桩基础的竖向承载力必然严格等于各单桩承载力之和，且沉降量等于单桩沉降量。", "ans": false, "exp": "错！那是端承型群桩！摩擦型群桩由于应力叠加，承载力不等于各单桩之和，沉降大于单桩。"}, {"id": "j36", "ch": "ch4", "star": 3, "page": "p.183", "q": "在影响摩擦型群桩承载力和沉降的因素中，桩数的影响最主要，其次是桩距。", "ans": false, "exp": "错！说反了！教材 p.183：【桩距】最主要，其次才是【桩数】。"}, {"id": "j37", "ch": "ch5", "star": 2, "page": "p.204", "q": "沉井内隔墙底面应与刃脚踏面齐平，以最大化增加沉井刚度。", "ans": false, "exp": "错！内隔墙底面应高出刃脚踏面 0.5m 以上，避免基底土体搁住而妨碍下沉。"}, {"id": "j38", "ch": "ch5", "star": 2, "page": "p.205", "q": "带钢气筒的浮运沉井适用于水深流急的巨型沉井，不带气筒的适用于水浅流速小条件。", "ans": true, "exp": "对！教材 p.205。"}, {"id": "j39", "ch": "ch5", "star": 3, "page": "p.212", "q": "沉井发生倾斜偏斜时，应在偏低侧集中除土、偏高侧回填砂石纠偏。", "ans": false, "exp": "错！恰恰相反！应在【偏高侧】集中除土/加重物/射水松土，【偏低侧】回填砂石。"}, {"id": "j40", "ch": "ch6", "star": 3, "page": "p.259", "q": "软土的渗透性具有显著各向异性，通常是水平渗透系数 kₕ 高于垂直渗透系数 k_v。", "ans": true, "exp": "对！尤其存在水平粉砂夹层时 kₕ >> k_v，有利于排水预压固结。"}, {"id": "j41", "ch": "ch6", "star": 3, "page": "p.259", "q": "软土具有高灵敏度（S_t = 4~8），扰动后强度骤降，但静置一段时间后能迅速完全恢复原强度。", "ans": false, "exp": "错！触变恢复极为缓慢，且一般【不能恢复】到原有结构的强度。"}, {"id": "j42", "ch": "ch7", "star": 2, "page": "p.308", "q": "某黏土即使蒙脱石含量较高，只要其含水率保持绝对不变，就不会产生有害的体积膨胀或收缩。", "ans": true, "exp": "对！教材 p.308 原话：水分迁移和含水率变化是触发胀缩的关键外界因素。"}], "shorts": [{"id": "s01", "ch": "ch1", "star": 2, "page": "p.3", "q": "简述基础工程有关设计和施工所需的桥位平面图（或桥址地形图）包含哪些主要内容？", "points": ["桥位地形", "桥位附近地貌、地物", "不良工程地质现象的分布位置", "桥位与两端路线的平面关系", "桥位与河道的平面关系"], "mnemonic": "地形、地貌、不良地质、路线关系、河道关系。"}, {"id": "s02", "ch": "ch1", "star": 2, "page": "p.13", "q": "简述基础工程设计计算应遵循的四项基本原则。", "points": ["基础底面的压应力小于地基承载力特征值", "地基及基础的变形值小于建筑物要求的变形值", "地基及基础的整体稳定性有足够保证", "基础本身的强度、刚度和耐久性满足要求"], "mnemonic": "压应力、变形、整体稳定、自身强刚耐。"}, {"id": "s03", "ch": "ch2", "star": 2, "page": "p.25–27", "q": "旱地上基坑开挖的围护方法主要有哪些？并简要说明各自特点。", "points": ["无围护基坑：竖直坑壁或放坡开挖，适用于深度较浅（≤5m）、水位低条件", "有围护—板桩墙支护（★）：悬臂、单撑、多撑、锚撑式，适用较深或水下/近水基坑", "有围护—喷射混凝土护壁（★）：适用深度<10m、直径6~12m圆形基坑，自上而下喷射", "有围护—混凝土围圈护壁（★）：适用深度15~20m，壁厚15~30cm，现场现浇C15早强混凝土"], "mnemonic": "无围放坡；有围“板桩、喷砼、砼围圈”。"}, {"id": "s04", "ch": "ch2", "star": 2, "page": "p.27–28", "q": "基坑排水有哪两种常用方法？各自适用条件及优点是什么？", "points": ["表面排水法：开挖集水沟和集水坑抽水；设备简单、费用低，但饱和粉细砂易产生流砂不宜使用", "井点法降低地下水位：预先在基坑四周打入井管抽水，使水位呈漏斗状降低至基底以下", "井点法适用渗透系数 0.1~80 m/d 砂土，能避免流砂和坍塌并对土层有一定压密作用"], "mnemonic": "表面排水（简单怕流砂）；井点降水（避流砂+压密，0.1~80m/d）。"}, {"id": "s05", "ch": "ch2", "star": 2, "page": "p.44", "q": "确定地基承载力一般有哪三种方法？", "points": ["根据现场荷载试验的 p-s 曲线确定", "按地基承载力理论公式计算", "按现行规范（如 JTG 3363—2019）提供的经验公式计算"], "mnemonic": "试验 p-s、理论公式、规范经验公式。"}, {"id": "s06", "ch": "ch2", "star": 3, "page": "p.48–50", "q": "确定浅基础（刚性扩大基础）埋置深度时，应综合考虑哪些因素？（6 点）", "points": ["地基的地质条件（优先良好持力层，避开斜坡岩土交界）", "河流的冲刷深度（一般冲刷 + 局部冲刷）", "当地的冻结深度（冻胀土层超静定埋于冻结线以下≥0.25m）", "上部结构形式（超静定对不均匀沉降敏感）", "当地的地形条件（陡坡台阶形与安全距离）", "保证持力层稳定所需的最小埋置深度（除岩石外 ≥1m）"], "mnemonic": "地质、冲刷、冻深、上部结构、地形、最小埋深。"}, {"id": "s07", "ch": "ch2", "star": 2, "page": "p.59", "q": "在什么情况下必须对天然地基上的浅基础进行沉降验算？", "points": ["修建在地质复杂、地层分布不均或强度小的软黏土、湿陷性黄土地基上的基础", "修建在非岩石地基上的拱桥、连续梁桥等超静定结构的基础", "相邻基础下地基土强度显著不同或相邻跨度悬殊需考虑沉降差时", "跨线桥、跨线渡槽需要保证桥（槽）下净空高度时"], "mnemonic": "软黄复杂、非岩超静、相邻悬殊、保证净空。"}, {"id": "s08", "ch": "ch3", "star": 3, "page": "p.77", "q": "桩基础有哪些主要适用条件？（答全 6 条）", "points": ["荷载较大，地基上部土层软弱，适宜持力层较深，浅基础不合理", "河床冲刷较大、河道不稳定，浅基础不能保证安全", "地基沉降过大或建筑物对不均匀沉降敏感，需将荷载传至低压缩性土层", "建筑物承受较大水平荷载，需减少水平位移和倾斜", "施工水位或地下水位较高，其他深基础施工不便", "地震区可液化地基中穿越液化层伸入深部密实稳定土层以抗震"], "mnemonic": "载大土软、冲刷大、控沉降、抗水平、高水位、防液化。"}, {"id": "s09", "ch": "ch3", "star": 3, "page": "p.78–80", "q": "桩与桩基础通常按哪几种方式分类？各自包含哪些类型？", "points": ["按承台位置：高桩承台、低桩承台", "按施工方法：沉桩（打入桩/锤击、振动下沉、静力压桩）、灌注桩（钻/挖孔灌注桩、沉管灌注桩）、钻埋空心桩", "按桩的设置效应：挤土型桩、部分挤土型桩、非挤土型桩"], "mnemonic": "位置（高低）、施工（沉/灌/钻埋）、挤土效应（挤/半/非）。"}, {"id": "s10", "ch": "ch3", "star": 3, "page": "p.89", "q": "简述钻孔灌注桩施工中护筒的作用及其埋设主要要求。", "points": ["作用①：固定桩位，并作钻孔导向", "作用②：保护孔口，防止孔口土层坍塌", "作用③：隔离孔内孔外表层水，并保持钻孔内水位高出施工水位以稳固孔壁", "埋设要点：平面偏差 ≤50mm；顶面高出地下/施工最高水位 1.5~2.0m（无水高出地面 0.2~0.3m）；内径比钻头大 0.1~0.3m"], "mnemonic": "三作用：定位导向、护口防塌、隔水稳壁。"}, {"id": "s11", "ch": "ch3", "star": 3, "page": "p.89–90", "q": "简述泥浆在钻孔灌注桩成孔中的作用及主要控制指标。", "points": ["在孔内产生较大静水压力，防止塌孔", "向孔外渗漏并在孔壁形成胶泥（泥皮）护壁，切断内外水流、稳定水位", "悬浮和排出钻渣，有利钻进", "冷却钻头与润滑钻具，降低磨损发热", "指标：相对密度 1.1~1.3（卵石层可>1.4），相对黏度 10~25s，含砂率 ≤6%"], "mnemonic": "静压、护壁、排渣、冷润 + 密度1.1~1.3/黏度10~25/砂≤6%。"}, {"id": "s12", "ch": "ch3", "star": 3, "page": "p.90", "q": "简述正循环旋转钻孔成孔的泥浆循环工艺流程及其优缺点。", "points": ["泥浆泵将泥浆压进泥浆笼头 → 通过钻杆中心从钻头喷入孔内", "泥浆挟带钻渣沿钻杆与孔壁之间的环形空间上升", "从护筒顶部排浆孔排至沉淀池，钻渣沉淀后泥浆回泥浆池循环使用", "优点：设备简单、操作方便、工艺成熟", "缺点：孔深较大或孔径 >800mm 时环形断面大、返流速度低、排渣能力弱"], "mnemonic": "杆心下、环隙上，大孔深孔排渣弱。"}, {"id": "s13", "ch": "ch3", "star": 3, "page": "p.95", "q": "钻孔灌注桩清孔的目的是什么？有哪三种清孔方法及其适用范围？", "points": ["目的：除去孔底沉淀的钻渣和泥浆，保证灌注混凝土质量、确保桩的承载力", "抽浆清孔：利用空气吸泥机排出泥浆与沉渣，最彻底；适用于孔壁不易坍塌的端承型和摩擦型桩", "掏渣清孔：利用掏渣筒掏出粗粒钻渣；适用于冲抓、冲击成孔的摩擦型桩", "换浆清孔：正/反循环钻机完成后不停钻、不进尺，继续循环换浆"], "mnemonic": "抽浆、掏渣、换浆。"}, {"id": "s14", "ch": "ch3", "star": 3, "page": "p.95", "q": "钻孔过程中常见的三种质量问题是什么？说明各自原因及处理措施。", "points": ["塌孔（冒气泡、水位突降）：土松散、泥浆护壁不良、水头不够等；回填砂与黏土至塌孔以上 1~2m 沉密重钻", "缩孔（孔径小于设计值）：塑性土膨胀引起；反复扫孔以扩大孔径", "斜孔（垂直偏差大）：护筒倾斜、钻杆不直、土软硬不一或遇孤石；扫孔校直或回填砂黏土重钻"], "mnemonic": "塌（回填重钻）、缩（反复扫孔）、斜（扫孔/回填重钻）。"}, {"id": "s15", "ch": "ch3", "star": 2, "page": "p.94", "q": "简述旋挖钻进成孔的主要优点与缺点（各答 3~4 点）。", "points": ["优点：成孔快（3~5倍）、孔径孔深满足要求、地层适应性广、泥浆少环保噪声低、不需大泥浆池、智能化高可扩底", "缺点①：不能在淤泥、大漂石、抗压强度 >60MPa 硬岩及富自由水厚松散层施工", "缺点②：在黏土层小直径成孔时易糊钻、难卸渣", "缺点③：提放钻杆排液导致液面波动大，易引起塌孔"], "mnemonic": "快准广环扩；怕淤漂硬水、怕糊钻、怕塌孔。"}, {"id": "s16", "ch": "ch4", "star": 3, "page": "p.120–121", "q": "简述桩侧摩阻力与桩端阻力的主要影响因素（各答出关键点）。", "points": ["桩侧摩阻力因素：桩土相对位移、土的性质（抗剪强度与状态）、桩的刚度、时间因素（休止固结恢复）、土中应力状态、施工方法", "桩端阻力因素：持力层土的性质（刚度与抗剪强度）、持力层上覆荷载、桩径、作用时间、进入持力层深度（深度效应）", "发挥顺序：侧阻先发挥（黏 4~6mm、砂 6~10mm），端阻后发挥（黏 25%D、砂 8%~10%D）"], "mnemonic": "侧阻看位移土刚时应施工；端阻看土覆径时入深。"}, {"id": "s17", "ch": "ch4", "star": 3, "page": "p.122", "q": "简述单桩在轴向受压荷载作用下的三种破坏模式及特征。", "points": ["桩身挠曲破坏：硬持力层+极软侧土，受压失稳弯曲，P-S 曲线有明显破坏荷载，取决于桩身材料强度", "桩底土剪切破坏：持力层强+上部土无法阻止滑裂楔形成，整体剪切破坏，P-S 曲线有明显拐点，取决于桩底土支承力", "刺入式破坏：入土较深或土较均匀，P-S 曲线无明显转折点，承载力由桩顶容许沉降量控制（常见摩擦型桩）"], "mnemonic": "挠曲（材料）、剪切（底土）、刺入（沉降控制无拐点）。"}, {"id": "s18", "ch": "ch4", "star": 3, "page": "p.123–127", "q": "按土的支承力确定单桩轴向承载力特征值有哪三种方法？简述自平衡法突出优势。", "points": ["静载（锚桩或堆载）试验法：直观可靠，分堆载与锚桩两类", "自平衡法：荷载箱置于平衡点上下互相反力加载，Qᵤ=(Qᵤ上−Gₚ)/γ+Qᵤ下", "经验公式法：无条件做原位试验时按 JTG 3363—2019 计算（Rₐ=½u∑qᵢₖlᵢ+Aₚqᵣ）", "自平衡法优势：不占场地、无需笨重反力架、安全无污染、可直接测侧阻与端阻、省时省力节约费用 30%~40%、试桩仍可作工程桩"], "mnemonic": "静载、自平衡、经验公式。"}, {"id": "s19", "ch": "ch4", "star": 3, "page": "p.145", "q": "国内常用的横向地基系数 C 随深度的分布规律有哪几类？写出表达式。", "points": ["m 法：C = mz（随深度线性成比例增长，铁路公路最常用）", "K 法：C = K（沿深度保持常数）", "C 法：C = cz⁰·⁵（按抛物线规律随深度增长）", "常数法（K₀）：在深度 4.0/α 以上按规律增长，以下保持常数 K₀"], "mnemonic": "m(mz)、K(K)、C(cz⁰·⁵)、常数法(4.0/α)。"}, {"id": "s20", "ch": "ch4", "star": 3, "page": "p.151", "q": "写出“m”法计算弹性单排桩基桩内力和位移的五个基本假定。（★★★ 必背）", "points": ["将土视作弹性变形介质，具有随深度成比例增长的地基系数（C = mz）", "土的应力应变关系符合文克尔假定（p_zx = C x_z）", "计算公式推导时不考虑桩与土之间的摩擦力和黏结力", "桩与桩侧土在受力前后始终密贴", "桩为弹性构件"], "mnemonic": "弹土C=mz、符文克尔、无摩无黏、始终密贴、桩是弹性。"}, {"id": "s21", "ch": "ch4", "star": 3, "page": "p.183", "q": "什么是群桩效应？比较端承型群桩与摩擦型群桩的工作性状差异，并说明影响因素。", "points": ["定义：摩擦型群桩受竖向荷载后，因承台、桩、土相互作用使侧阻、端阻、沉降等明显不同于单桩的效应", "端承型群桩：应力叠加小，承载力 ≈ 各单桩之和，沉降 ≈ 单桩沉降", "摩擦型群桩：应力强烈叠加，承载力不等于（常小于）各单桩之和，沉降及影响深度均大于单桩", "影响因素：土的性质、桩长、桩距（最主要）、桩数（其次）、群桩平面排列、承台尺寸大小"], "mnemonic": "桩距第一、桩数第二！"}, {"id": "s22", "ch": "ch5", "star": 3, "page": "p.201", "q": "什么情况下会选择采用沉井基础？（黑笔手写提问，3 条）", "points": ["上部荷载较大，表层承载力不足或水平承载力要求高，扩大基础开挖量大且支护困难，一定深度下有较好持力层", "山区河流中虽土质较好，但冲刷大，或河中有较大卵石不便桩基础施工", "岩层表面较平坦且覆盖层薄，但河水较深，扩大基础施工围堰困难"], "mnemonic": "荷大支护难、山区冲大卵石多、水深覆薄岩平坦。"}, {"id": "s23", "ch": "ch5", "star": 3, "page": "p.212", "q": "沉井下沉偏斜的原因有哪些？倾斜时和中心偏移时各应如何纠偏？（★ 很关键）", "points": ["6大原因：土软硬不均/不平；刃脚制作差中线不重合；抽垫欠妥回填不及时；除土不对称；遇障碍物；排土不当或单侧水流掏空", "倾斜纠偏：偏高侧集中除土、加重物或高压射水松土；偏低侧回填砂石；必要时井顶施水平力", "中心偏移纠偏：先除土使井底中心向设计中心倾斜，再在对侧除土扶直，反复逼近", "遇障碍物：先清除（必要时 <200g 少量炸药）再下沉"], "mnemonic": "高除低填施水平力；偏移先偏后扶。"}, {"id": "s24", "ch": "ch5", "star": 2, "page": "p.212", "q": "沉井下沉困难的原因有哪些？可采取哪些助沉措施？", "points": ["原因：开挖深度不够正面阻力大；偏斜或遇障碍/硬岩层；井壁摩阻力大于自重；减阻装置失效", "增加压重：提前接高、井顶压砂袋钢轨、不排水时井内抽水减浮力（防流砂）", "减小摩阻力：设阶梯/钟形或光滑外壁、高压射水管组、泥浆套或空气幕、扩大开挖（或 0.1~0.2kg 少量炸药）"], "mnemonic": "两条主线：增加压重 + 减小摩阻！"}, {"id": "s25", "ch": "ch6", "star": 3, "page": "p.258–259", "q": "简述软土的六大工程特性及主要指标。（★★★ 必背）", "points": ["含水率较高（35%~80%），孔隙比较大（1.0~2.0）", "抗剪强度低（不排水 c_u = 5~25 kPa，随深度增）", "压缩性较高（a₀.₁₋₀.₂ = 0.5~1.5 MPa⁻¹，C_c = 0.35~0.75）", "渗透性很小（k = 10⁻⁶~10⁻⁸ cm/s，水平 kₕ > 垂直 k_v）", "结构性明显（高灵敏度 S_t = 4~8，扰动骤降难恢复）", "流变性显著（次固结蠕变明显，表层常有硬壳层）"], "mnemonic": "高水大孔、低强高压缩、小渗、强结构、显流变。"}, {"id": "s26", "ch": "ch6", "star": 2, "page": "p.296", "q": "简述复合地基的五大作用机理。", "points": ["桩体作用：桩体刚度大产生应力集中，承担较大荷载并传至深层", "排水作用：散体材料桩作排水通道加速桩间土固结", "挤密作用：振冲/生石灰膨胀等对桩间土产生挤密加固", "加筋作用：水平土工合成材料提高土体抗拉强度、改善破坏方式", "垫层作用：加固区宏观作复合土体，提高整体承载力与刚度"], "mnemonic": "桩、排、挤、筋、垫。"}, {"id": "s27", "ch": "ch7", "star": 2, "page": "p.308", "q": "影响膨胀土胀缩特性的主要因素有哪些？（内在机制与外界因素）", "points": ["内在机制—矿物成分：含大量亲水性黏土矿物（蒙脱石、伊利石），蒙脱石含量直接决定胀缩性大小", "内在机制—微观结构：面-面联结的叠聚体结构比团粒结构吸水膨胀与失水收缩能力更大", "外界因素—水的作用：水分迁移梯度和进出途径是控制关键（含水率变化 1%~2% 即足以引发有害膨胀）"], "mnemonic": "内因“蒙脱石+叠聚体”，外因“水迁移/含水率”。"}], "calcs": [{"id": "calc-a1", "type": "A", "typeName": "类型一：桩基弹性/刚性判断 + 轴向承载力验算", "title": "【长安大学PPT原题复刻】河中钻孔灌注桩判别与承载力验算", "badge": "原题难度基准", "stem": "如图所示，某桥墩一根钻孔灌注桩设计直径 <b>D = 1.20 m</b>，混凝土受压弹性模量 <b>E_h = 2.85×10⁷ kPa</b>。已知：桩间相互影响系数 <b>k = 1.0</b>，桩形状换算系数 <b>k_f = 0.9</b>，<b>m₀ = 0.8</b>，<b>λ = 0.8</b>，钢筋混凝土重度 <b>γ_h = 26 kN/m³</b>，水重度 <b>γ_w = 9.8 kN/m³</b>。桩顶标高 <b>+1.00 m</b>（最低水位 +2.00 m，整桩淹没于水中），竖向荷载 <b>P = 1400 kN</b>；一般冲刷线 <b>−3.00 m</b>，最大冲刷线 <b>−5.00 m</b>，桩底标高 <b>−16.00 m</b>。土层为<b>中砂（透水）</b>：fₐ₀ = 550 kPa，γ_sat = 19.6 kN/m³，k₂ = 6，q_ik = 50 kPa，m = 20×10³ kN/m⁴。<br>① 判断该桩是弹性桩还是刚性桩；② 按《JTG 3363—2019》验算单桩轴向受压承载力（h 按一般冲刷线起算 13 m，l_i 按最大冲刷线起算 11 m）。", "steps": [{"key": "b1", "label": "桩的计算宽度 b₁", "unit": "m", "ans": 1.98, "tol": 0.02, "formula": "b₁ = k·k_f(d+1) = 1.0 × 0.9 × (1.2+1) = 1.98 m"}, {"key": "I", "label": "截面惯性矩 I", "unit": "m⁴", "ans": 0.1018, "tol": 0.002, "formula": "I = πD⁴/64 = π × 1.2⁴ / 64 = 0.1018 m⁴"}, {"key": "alpha", "label": "桩的变形系数 α（注意五次方根！）", "unit": "m⁻¹", "ans": 0.443, "tol": 0.01, "formula": "α = ⁵√[m·b₁/(0.8E_h·I)] = ⁵√[20000×1.98 / (0.8×2.85×10⁷×0.1018)] = 0.443 m⁻¹"}, {"key": "ah", "label": "无量纲换算深度 αh", "unit": "", "ans": 4.87, "tol": 0.1, "formula": "αh = 0.443 × (16.00 − 5.00) = 4.87 > 2.5 → 弹性桩！"}, {"key": "qr", "label": "修正桩端土承载力 qᵣ（中砂上限1450）", "unit": "kPa", "ans": 728.32, "tol": 5.0, "formula": "γ₂ = 19.6 − 9.8 = 9.8 kN/m³；qᵣ = 0.8×0.8×[550 + 6×9.8×(13−3)] = 728.32 kPa ≤ 1450"}, {"key": "Ra", "label": "单桩轴向受压承载力特征值 Rₐ", "unit": "kN", "ans": 1860.44, "tol": 15.0, "formula": "Rₐ = ½·(π×1.2)×(50×11) + (π×1.2²/4)×728.32 = 1036.73 + 823.71 = 1860.44 kN"}, {"key": "Peff", "label": "计入桩重-置换土重差值后的外荷载 P_eff", "unit": "kN", "ans": 1589.55, "tol": 15.0, "formula": "ΔG = A_p×[17×(26−9.8) − 11×(19.6−9.8)] = 189.55 kN → P_eff = 1400 + 189.55 = 1589.55 kN < Rₐ（满足！）"}], "note": "考试必防 3 坑：① α 是五次方根且 E = 0.8E_h；② 若按最大冲刷线起算 h=11m，得 qᵣ=653.06 kPa、Rₐ=1775.31 kN，依然满足！考场上建议注明起算基准；③ 桩顶+1m 低于最低水位+2m，整桩受水浮力。"}, {"id": "calc-a2", "type": "A", "typeName": "类型一：桩基弹性/刚性判断 + 轴向承载力验算", "title": "【变式强化 1】旱地细砂层钻孔灌注桩（d = 1.00 m）", "badge": "考场变式", "stem": "某旱地桥墩钻孔灌注桩直径 <b>D = 1.00 m</b>，<b>E_h = 3.0×10⁷ kPa</b>，<b>k = 1.0</b>，<b>k_f = 0.9</b>，<b>m₀ = 0.8</b>，<b>λ = 0.85</b>，<b>γ_h = 25 kN/m³</b>，<b>γ_w = 9.8 kN/m³</b>。地下水位与地面平齐（标高 0.00 m），桩底标高 <b>−12.00 m</b>，无冲刷。桩顶轴向荷载 <b>P = 1100 kN</b>。土层为<b>细砂</b>：fₐ₀ = 320 kPa，γ_sat = 19.0 kN/m³，k₂ = 4.5，q_ik = 45 kPa，m = 15×10³ kN/m⁴。判断桩型并验算承载力。", "steps": [{"key": "b1", "label": "桩的计算宽度 b₁", "unit": "m", "ans": 1.8, "tol": 0.02, "formula": "d=1.00m ≥ 1.0m → b₁ = 1.0×0.9×(1.0+1) = 1.80 m"}, {"key": "I", "label": "截面惯性矩 I", "unit": "m⁴", "ans": 0.0491, "tol": 0.002, "formula": "I = π×1.0⁴/64 = 0.0491 m⁴"}, {"key": "alpha", "label": "变形系数 α", "unit": "m⁻¹", "ans": 0.47, "tol": 0.01, "formula": "α = ⁵√[15000×1.80/(0.8×3.0×10⁷×0.0491)] = 0.47 m⁻¹"}, {"key": "ah", "label": "αh 判定（>2.5 为弹性桩）", "unit": "", "ans": 5.64, "tol": 0.1, "formula": "αh = 0.47 × 12 = 5.64 > 2.5 → 弹性桩"}, {"key": "qr", "label": "修正桩端承载力 qᵣ（细砂上限1150）", "unit": "kPa", "ans": 470.97, "tol": 5.0, "formula": "γ₂ = 19.0−9.8 = 9.2；qᵣ = 0.8×0.85×[320 + 4.5×9.2×(12−3)] = 470.97 kPa ≤ 1150"}, {"key": "Ra", "label": "单桩轴向受压承载力 Rₐ", "unit": "kN", "ans": 1218.13, "tol": 15.0, "formula": "Rₐ = 848.23 + 369.9 = 1218.13 kN"}, {"key": "Peff", "label": "计入浮重差值后的 P_eff", "unit": "kN", "ans": 1156.55, "tol": 15.0, "formula": "ΔG = 56.55 kN → P_eff = 1100 + 56.55 = 1156.55 kN"}], "note": "结论：Rₐ = 1218.13 kN ≥ P_eff = 1156.55 kN，满足要求！"}, {"id": "calc-a3", "type": "A", "typeName": "类型一：桩基弹性/刚性判断 + 轴向承载力验算", "title": "【变式强化 2 · 封顶陷阱】深长大直径粗砂桩（qᵣ 超 1450 kPa！）", "badge": "防坑必练", "stem": "某桥梁粗砂层钻孔灌注桩 <b>D = 1.50 m</b>，<b>E_h = 3.15×10⁷ kPa</b>，<b>k = 1.0</b>，<b>k_f = 0.9</b>，<b>m₀ = 0.85</b>，<b>λ = 0.9</b>，<b>γ_h = 26 kN/m³</b>，<b>γ_w = 9.8 kN/m³</b>。桩顶标高 <b>0.00 m</b>（水位在 0.00m 以上），一般冲刷线 <b>−2.00 m</b>，最大冲刷线 <b>−4.00 m</b>，桩底 <b>−28.00 m</b>，荷载 <b>P = 3200 kN</b>。粗砂参数：fₐ₀ = 650 kPa，γ_sat = 20.0 kN/m³，k₂ = 6，q_ik = 60 kPa，m = 25×10³ kN/m⁴。<br>⚠ 特别提示：检查 qᵣ 是否超过粗砂封顶值！", "steps": [{"key": "b1", "label": "桩的计算宽度 b₁", "unit": "m", "ans": 2.25, "tol": 0.02, "formula": "b₁ = 1.0×0.9×(1.5+1) = 2.25 m ≤ 2d = 3.0 m"}, {"key": "alpha", "label": "变形系数 α", "unit": "m⁻¹", "ans": 0.39, "tol": 0.01, "formula": "I = 0.2485 m⁴ → α = 0.39 m⁻¹"}, {"key": "ah", "label": "αh 判定", "unit": "", "ans": 9.35, "tol": 0.1, "formula": "αh = 0.39 × 24 = 9.35 > 2.5 → 弹性桩"}, {"key": "qr", "label": "最终采用 qᵣ（注意封顶！）", "unit": "kPa", "ans": 1450.0, "tol": 5.0, "formula": "公式算出 qᵣ = 1574.06 kPa > 粗砂上限 1450 kPa → 必须取 1450 kPa！"}, {"key": "Ra", "label": "单桩轴向受压承载力 Rₐ", "unit": "kN", "ans": 5955.28, "tol": 20.0, "formula": "Rₐ = ½·(π×1.5)×(60×24) + (π×1.5²/4)×1450 = 3392.92 + 2562.36 = 5955.28 kN"}, {"key": "Peff", "label": "计入净重差值后的 P_eff", "unit": "kN", "ans": 3568.98, "tol": 20.0, "formula": "ΔG = 368.98 kN → P_eff = 3200 + 368.98 = 3568.98 kN"}], "note": "这是期末最容易丢 5 分的陷阱：公式直接算出 qᵣ = 1574.06 kPa > 1450 kPa，如果不背【粉1000 / 细1150 / 中粗砾1450 / 碎石2750】截断就会直接算错 Rₐ！"}, {"id": "calc-b1", "type": "B", "typeName": "类型二：分层总和法计算基础最终沉降量", "title": "【核心标准题】均质粉质黏土地基三层总和沉降计算", "badge": "式 2-22 必练", "stem": "某桥梁墩台基础埋深 <b>h = 2.0 m</b>，基底以上土重度 <b>γ = 18.5 kN/m³</b>（无地下水）。准永久组合作用下基底压力 <b>p = 180 kPa</b>，沉降计算经验系数 <b>ψₛ = 0.8</b>。基底以下 6 m 压缩层均匀分为 3 层（每层 2 m），压缩模量均为 <b>Eₛ = 6.0 MPa</b>。已知基底至各层底面平均附加应力系数为：z₀=0 时 ᾱ₀=1.000；z₁=2m 时 ᾱ₁=0.910；z₂=4m 时 ᾱ₂=0.720；z₃=6m 时 ᾱ₃=0.540。<br>按式 (2-22) 与式 (2-23) 计算基底附加压力 p₀、分层沉降 s₀ 与最终沉降量 s。", "steps": [{"key": "p0", "label": "基底附加压力 p₀ = p − γh", "unit": "kPa", "ans": 143.0, "tol": 1.0, "formula": "p₀ = 180 − 18.5 × 2.0 = 143.0 kPa"}, {"key": "s1", "label": "第 1 层沉降 Δs₁", "unit": "mm", "ans": 43.38, "tol": 0.5, "formula": "Δs₁ = (143/6.0)×(2×0.910 − 0×1.000) = 43.38 mm"}, {"key": "s2", "label": "第 2 层沉降 Δs₂", "unit": "mm", "ans": 25.26, "tol": 0.5, "formula": "Δs₂ = (143/6.0)×(4×0.720 − 2×0.910) = 25.26 mm"}, {"key": "s3", "label": "第 3 层沉降 Δs₃", "unit": "mm", "ans": 8.58, "tol": 0.5, "formula": "Δs₃ = (143/6.0)×(6×0.540 − 4×0.720) = 8.58 mm"}, {"key": "s0", "label": "总分层沉降 s₀ = ∑Δsᵢ", "unit": "mm", "ans": 77.22, "tol": 1.0, "formula": "s₀ = 43.38 + 25.26 + 8.58 = 77.22 mm"}, {"key": "s", "label": "基础最终沉降量 s = ψₛ·s₀", "unit": "mm", "ans": 61.78, "tol": 1.0, "formula": "s = 0.8 × 77.22 = 61.78 mm"}], "note": "单位黄金口诀：p₀(kPa) ÷ Eₛᵢ(MPa) × z(m) 算出来的数字天然就是 mm！千万别再乘 1000 或除以 1000。"}, {"id": "calc-b2", "type": "B", "typeName": "类型二：分层总和法计算基础最终沉降量", "title": "【变式强化】含地下水位浮重度与双土层压缩模量沉降计算", "badge": "水位防坑", "stem": "某基础埋深 <b>h = 2.5 m</b>，地下水位在地面以下 <b>1.0 m</b> 处。水位以上土重度 <b>γ = 18.0 kN/m³</b>，水位以下饱和重度 <b>γ_sat = 20.0 kN/m³</b>（γ_w = 9.8 kN/m³）。基底压力 <b>p = 220 kPa</b>，<b>ψₛ = 0.75</b>。基底下第 1 层（0~3m）黏土 Eₛ₁ = 5.5 MPa，z₁=3m 时 ᾱ₁=0.840；第 2 层（3~6m）中砂 Eₛ₂ = 14.0 MPa，z₂=6m 时 ᾱ₂=0.580。<br>计算 p₀ 与最终沉降量 s。", "steps": [{"key": "p0", "label": "基底附加压力 p₀（扣水位浮重度！）", "unit": "kPa", "ans": 186.7, "tol": 1.0, "formula": "γh = 18.0×1.0 + (20.0−9.8)×1.5 = 33.3 kPa → p₀ = 220 − 33.3 = 186.7 kPa"}, {"key": "s1", "label": "第 1 层沉降 Δs₁", "unit": "mm", "ans": 85.54, "tol": 1.0, "formula": "Δs₁ = (186.7/5.5)×(3×0.840 − 0) = 85.54 mm"}, {"key": "s2", "label": "第 2 层沉降 Δs₂", "unit": "mm", "ans": 12.8, "tol": 1.0, "formula": "Δs₂ = (186.7/14.0)×(6×0.580 − 3×0.840) = 12.8 mm"}, {"key": "s0", "label": "总分层沉降 s₀", "unit": "mm", "ans": 98.34, "tol": 1.0, "formula": "s₀ = 85.54 + 12.8 = 98.34 mm"}, {"key": "s", "label": "最终沉降量 s = ψₛ·s₀", "unit": "mm", "ans": 73.76, "tol": 1.0, "formula": "s = 0.75 × 98.34 = 73.76 mm"}], "note": "地下水位在基底以上时，水位以下土的自重应力必须用浮重度 γ' = γ_sat − γ_w！这是最常见扣分点。"}, {"id": "calc-c1", "type": "C", "typeName": "类型三：悬臂式板桩墙入土深度与最大弯矩", "title": "【教材例题 2-1 复刻】砂砾土悬臂式板桩墙计算", "badge": "课本原题", "stem": "已知桩周土为砂砾，<b>γ = 19 kN/m³</b>，<b>φ = 30°</b>，<b>c = 0</b>；基坑开挖深度 <b>h = 1.8 m</b>；被动土压力安全系数 <b>K = 2</b>。计算悬臂式板桩墙所需的理论入土深度 <b>t</b>、实际总长度 <b>L</b>（按增加 20% 计），以及零剪力截面深度 <b>t₀</b> 与桩身最大弯矩 <b>Mₘₐₓ</b>（每延米）。", "steps": [{"key": "Ka", "label": "主动土压力系数 Kₐ", "unit": "", "ans": 0.333, "tol": 0.01, "formula": "Kₐ = tan²(45° − 30°/2) = tan²(30°) = 0.333"}, {"key": "Kp", "label": "被动土压力系数 Kₚ", "unit": "", "ans": 3.0, "tol": 0.02, "formula": "Kₚ = tan²(45° + 30°/2) = tan²(60°) = 3.0"}, {"key": "t", "label": "理论入土深度 t（由 ∑M_b=0）", "unit": "m", "ans": 2.77, "tol": 0.05, "formula": "⅓·t³·(Kₚ/K) = ⅓·(h+t)³·Kₐ → 精确值 t = 2.77 m（教材取 Kₐ=0.333 得 2.76 m）"}, {"key": "L", "label": "板桩实际总长度 L = h + 1.2t", "unit": "m", "ans": 5.12, "tol": 0.05, "formula": "L = 1.8 + 1.2 × 2.765 = 5.12 m（与教材完全一致）"}, {"key": "t0", "label": "最大弯矩位置（零剪力面深度 t₀）", "unit": "m", "ans": 1.61, "tol": 0.05, "formula": "½γ(Kₚ/K)t₀² = ½γKₐ(h+t₀)² → 精确值 t₀ = 1.61 m（教材取 Kₐ=0.333 得 1.60 m）"}, {"key": "Mmax", "label": "每延米最大弯矩 Mₘₐₓ", "unit": "kN·m", "ans": 22.03, "tol": 0.5, "formula": "Mₘₐₓ = ⅙×19×(1/3)×(1.8+1.605)³ − ⅙×19×1.5×1.605³ = 22.03 kN·m（教材取 Kₐ=0.333 得 21.99 kN·m）"}], "note": "妙招：方程 (Kp/(K·Ka))^(1/3)·t = h + t 直接开立方根一次解出 t，不用试算！同理开平方根一次解出 t₀！"}, {"id": "calc-c2", "type": "C", "typeName": "类型三：悬臂式板桩墙入土深度与最大弯矩", "title": "【变式强化】很湿黏性土悬臂式板桩墙（等代内摩擦角 φₑ = 32°）", "badge": "考场变式", "stem": "某临时基坑采用悬臂式板桩墙支护，开挖深度 <b>h = 2.4 m</b>。土层为很湿黏性土，<b>γ = 18.5 kN/m³</b>，查表 2-2 取等代内摩擦角 <b>φₑ = 32°</b>，安全系数 <b>K = 2</b>。计算 Kₐ、Kₚ、t、L（增加20%）、t₀ 与 Mₘₐₓ。", "steps": [{"key": "Ka", "label": "主动土压力系数 Kₐ", "unit": "", "ans": 0.307, "tol": 0.01, "formula": "Kₐ = tan²(45° − 16°) = tan²(29°) = 0.307"}, {"key": "Kp", "label": "被动土压力系数 Kₚ", "unit": "", "ans": 3.255, "tol": 0.03, "formula": "Kₚ = tan²(45° + 16°) = tan²(61°) = 3.255"}, {"key": "t", "label": "理论入土深度 t", "unit": "m", "ans": 3.23, "tol": 0.06, "formula": "t = h / [(Kₚ/(K·Kₐ))^(1/3) − 1] = 3.23 m"}, {"key": "L", "label": "实际总长度 L = h + 1.2t", "unit": "m", "ans": 6.28, "tol": 0.08, "formula": "L = 2.4 + 1.2×3.23 = 6.28 m"}, {"key": "t0", "label": "零剪力面深度 t₀", "unit": "m", "ans": 1.84, "tol": 0.05, "formula": "t₀ = h / [(Kₚ/(K·Kₐ))^(1/2) − 1] = 1.84 m"}, {"key": "Mmax", "label": "每延米最大弯矩 Mₘₐₓ", "unit": "kN·m", "ans": 40.96, "tol": 0.8, "formula": "Mₘₐₓ = 40.96 kN·m"}], "note": "提示：表 2-2 黏性土等代内摩擦角：稍湿 40°~45°、很湿 30°~35°、饱和 20°~25°。"}]};
+const SVGS = {"ch2_rigid_angle": "\n<svg viewBox=\"0 0 560 220\" class=\"eng-svg\" role=\"img\" aria-label=\"刚性扩大基础与刚性角示意\">\n  <defs>\n    <pattern id=\"hatchSoil\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"currentColor\" stroke-opacity=\"0.22\" stroke-width=\"1\"/>\n    </pattern>\n  </defs>\n  <!-- 地面 -->\n  <line x1=\"25\" y1=\"68\" x2=\"535\" y2=\"68\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <rect x=\"25\" y=\"68\" width=\"510\" height=\"132\" fill=\"url(#hatchSoil)\" opacity=\"0.55\"/>\n  <!-- 墩身 -->\n  <rect x=\"220\" y=\"20\" width=\"120\" height=\"72\" fill=\"var(--svg-fill)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"280\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" font-weight=\"600\">墩 / 台身</text>\n  <!-- 台阶1 -->\n  <rect x=\"175\" y=\"92\" width=\"210\" height=\"38\" fill=\"var(--svg-fill-2)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <!-- 台阶2 -->\n  <rect x=\"125\" y=\"130\" width=\"310\" height=\"42\" fill=\"var(--svg-fill-2)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <!-- 刚性角连线 -->\n  <line x1=\"220\" y1=\"92\" x2=\"220\" y2=\"178\" stroke=\"var(--accent)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"220\" y1=\"92\" x2=\"125\" y2=\"172\" stroke=\"var(--danger)\" stroke-width=\"2\"/>\n  <path d=\"M 220 124 A 32 32 0 0 1 196 113\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"1.8\"/>\n  <text x=\"193\" y=\"138\" font-size=\"13\" fill=\"var(--danger)\" font-weight=\"700\">α ≤ αmax</text>\n  <!-- 埋深标注 -->\n  <line x1=\"78\" y1=\"68\" x2=\"78\" y2=\"172\" stroke=\"var(--accent-2)\" stroke-width=\"1.6\"/>\n  <line x1=\"72\" y1=\"68\" x2=\"84\" y2=\"68\" stroke=\"var(--accent-2)\" stroke-width=\"1.6\"/>\n  <line x1=\"72\" y1=\"172\" x2=\"84\" y2=\"172\" stroke=\"var(--accent-2)\" stroke-width=\"1.6\"/>\n  <text x=\"68\" y=\"124\" text-anchor=\"end\" font-size=\"12\" fill=\"var(--accent-2)\" font-weight=\"600\">埋深 h</text>\n  <!-- 襟边标注 -->\n  <line x1=\"175\" y1=\"84\" x2=\"220\" y2=\"84\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <text x=\"197\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">襟边 c₁≥20cm</text>\n  <!-- 基底宽度与反力箭头 -->\n  <line x1=\"125\" y1=\"194\" x2=\"435\" y2=\"194\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <text x=\"280\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">基底宽 b（M5以下≤30°；M5以上≤35°；混凝土≤40°）</text>\n  <text x=\"448\" y=\"114\" font-size=\"11\" fill=\"currentColor\">t₁</text>\n  <text x=\"448\" y=\"155\" font-size=\"11\" fill=\"currentColor\">t₂</text>\n  <text x=\"458\" y=\"138\" font-size=\"11\" fill=\"var(--muted)\">悬出长 cᵢ/tᵢ ≤ tan αmax</text>\n  <text x=\"530\" y=\"61\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">地面 / 冲刷线</text>\n</svg>\n", "ch2_soft_layer": "\n<svg viewBox=\"0 0 560 225\" class=\"eng-svg\" role=\"img\" aria-label=\"软弱下卧层承载力验算示意图\">\n  <!-- 地面 -->\n  <line x1=\"30\" y1=\"40\" x2=\"530\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <!-- 持力层与软弱下卧层分界 -->\n  <rect x=\"30\" y=\"40\" width=\"500\" height=\"105\" fill=\"var(--svg-fill)\" opacity=\"0.22\"/>\n  <rect x=\"30\" y=\"145\" width=\"500\" height=\"65\" fill=\"var(--danger)\" opacity=\"0.12\"/>\n  <line x1=\"30\" y1=\"145\" x2=\"530\" y2=\"145\" stroke=\"var(--danger)\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n  <text x=\"42\" y=\"136\" font-size=\"12\" fill=\"currentColor\" font-weight=\"600\">持力层（重度 γ₁ / 基底上 γ₂）</text>\n  <text x=\"42\" y=\"168\" font-size=\"12\" fill=\"var(--danger)\" font-weight=\"700\">软弱下卧层（顶面 A 点：pz = γ₁(h+z) + α(p − γ₂h) ≤ γR fa）</text>\n  <!-- 基础 -->\n  <rect x=\"200\" y=\"14\" width=\"160\" height=\"68\" fill=\"var(--svg-fill-2)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"280\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" font-weight=\"600\">基础（宽 b）</text>\n  <!-- 扩散线 -->\n  <line x1=\"200\" y1=\"82\" x2=\"145\" y2=\"145\" stroke=\"var(--accent)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"360\" y1=\"82\" x2=\"415\" y2=\"145\" stroke=\"var(--accent)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"280\" cy=\"145\" r=\"4.5\" fill=\"var(--danger)\"/>\n  <text x=\"280\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--accent)\" font-weight=\"700\">A（软弱层顶面中心）</text>\n  <!-- 标注 h, z -->\n  <line x1=\"115\" y1=\"40\" x2=\"115\" y2=\"82\" stroke=\"var(--accent-2)\" stroke-width=\"1.5\"/>\n  <text x=\"108\" y=\"66\" text-anchor=\"end\" font-size=\"12\" fill=\"var(--accent-2)\" font-weight=\"600\">h</text>\n  <line x1=\"115\" y1=\"82\" x2=\"115\" y2=\"145\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <text x=\"108\" y=\"118\" text-anchor=\"end\" font-size=\"12\" fill=\"var(--accent)\" font-weight=\"600\">z</text>\n  <!-- 基底压力 p -->\n  <line x1=\"200\" y1=\"95\" x2=\"360\" y2=\"95\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <text x=\"280\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">p₀ = p − γ₂h（基底附加压力）</text>\n  <text x=\"520\" y=\"34\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">天然地面</text>\n</svg>\n", "ch2_settlement": "\n<svg viewBox=\"0 0 560 225\" class=\"eng-svg\" role=\"img\" aria-label=\"分层总和法沉降计算示意图\">\n  <!-- 地面 -->\n  <line x1=\"30\" y1=\"45\" x2=\"530\" y2=\"45\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <rect x=\"190\" y=\"16\" width=\"120\" height=\"58\" fill=\"var(--svg-fill-2)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"250\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"currentColor\" font-weight=\"600\">基础（宽 b）</text>\n  <!-- 分层 -->\n  <line x1=\"100\" y1=\"74\" x2=\"490\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <line x1=\"100\" y1=\"112\" x2=\"395\" y2=\"112\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 3\"/>\n  <line x1=\"100\" y1=\"150\" x2=\"360\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 3\"/>\n  <line x1=\"100\" y1=\"188\" x2=\"330\" y2=\"188\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 3\"/>\n  <!-- 中轴线 -->\n  <line x1=\"250\" y1=\"74\" x2=\"250\" y2=\"205\" stroke=\"var(--accent-2)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/>\n  <!-- alpha 曲线 -->\n  <path d=\"M 430 74 C 425 110, 390 140, 320 188\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.5\"/>\n  <line x1=\"250\" y1=\"74\" x2=\"430\" y2=\"74\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <line x1=\"250\" y1=\"112\" x2=\"408\" y2=\"112\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <line x1=\"250\" y1=\"150\" x2=\"371\" y2=\"150\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <line x1=\"250\" y1=\"188\" x2=\"320\" y2=\"188\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <!-- 文字 -->\n  <text x=\"165\" y=\"96\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\">第 1 层 (Eₛ₁)</text>\n  <text x=\"165\" y=\"135\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\">第 i−1 层</text>\n  <text x=\"165\" y=\"173\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\">第 i 层 (Eₛᵢ)</text>\n  <text x=\"86\" y=\"64\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--accent-2)\">h</text>\n  <text x=\"86\" y=\"150\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">zᵢ₋₁</text>\n  <text x=\"86\" y=\"188\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">zᵢ</text>\n  <text x=\"435\" y=\"130\" font-size=\"12\" fill=\"var(--accent)\" font-weight=\"700\">平均附加应力系数 ᾱ 曲线</text>\n  <text x=\"435\" y=\"149\" font-size=\"11\" fill=\"var(--muted)\">Δsᵢ = (p₀ / Eₛᵢ)(zᵢᾱᵢ − zᵢ₋₁ᾱᵢ₋₁)</text>\n  <text x=\"435\" y=\"168\" font-size=\"11\" fill=\"var(--muted)\">单位陷阱：p₀(kPa) ÷ Eₛᵢ(MPa) → mm</text>\n</svg>\n", "ch2_sheet_pile": "\n<svg viewBox=\"0 0 560 245\" class=\"eng-svg\" role=\"img\" aria-label=\"悬臂式板桩墙土压力分布与计算简图\">\n  <!-- 墙后土面 -->\n  <line x1=\"25\" y1=\"36\" x2=\"265\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"42\" y=\"28\" font-size=\"11.5\" fill=\"currentColor\">墙后土面（a 点）</text>\n  <!-- 开挖面 -->\n  <line x1=\"275\" y1=\"104\" x2=\"520\" y2=\"104\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"450\" y=\"96\" font-size=\"11.5\" fill=\"currentColor\">基坑底面（c 点）</text>\n  <!-- 板桩墙 -->\n  <rect x=\"265\" y=\"36\" width=\"10\" height=\"175\" fill=\"var(--accent-2)\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <!-- 主动土压力三角形（墙后左） -->\n  <polygon points=\"265,36 265,211 118,211\" fill=\"var(--danger)\" fill-opacity=\"0.2\" stroke=\"var(--danger)\" stroke-width=\"2\"/>\n  <text x=\"195\" y=\"162\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"var(--danger)\" font-weight=\"700\">主动土压力 Eₐ</text>\n  <text x=\"195\" y=\"180\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--danger)\">½ γ(h+t)² Kₐ</text>\n  <!-- 被动土压力三角形（墙前右） -->\n  <polygon points=\"275,104 275,211 452,211\" fill=\"var(--accent)\" fill-opacity=\"0.2\" stroke=\"var(--accent)\" stroke-width=\"2\"/>\n  <text x=\"348\" y=\"176\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"var(--accent)\" font-weight=\"700\">Eₚ₁ / K</text>\n  <text x=\"348\" y=\"194\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">½ γt² Kₚ / K</text>\n  <!-- 底部简化被动反力 Ep2 -->\n  <line x1=\"210\" y1=\"211\" x2=\"262\" y2=\"211\" stroke=\"var(--accent-2)\" stroke-width=\"2.5\"/>\n  <polygon points=\"210,211 222,206 222,216\" fill=\"var(--accent-2)\"/>\n  <text x=\"198\" y=\"215\" text-anchor=\"end\" font-size=\"11.5\" fill=\"var(--accent-2)\" font-weight=\"700\">Eₚ₂（作用于 b 点）</text>\n  <!-- O 点与 b 点 -->\n  <circle cx=\"270\" cy=\"182\" r=\"3.5\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n  <text x=\"285\" y=\"185\" font-size=\"10.5\" fill=\"currentColor\">O</text>\n  <circle cx=\"270\" cy=\"211\" r=\"3.5\" fill=\"currentColor\"/>\n  <text x=\"270\" y=\"232\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" font-weight=\"600\">桩端 b（∑Mb=0 求 t；实际总长 L = h + 1.2t）</text>\n  <!-- 高度 h 与 t -->\n  <line x1=\"485\" y1=\"36\" x2=\"485\" y2=\"104\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <text x=\"494\" y=\"75\" font-size=\"12\" fill=\"currentColor\" font-weight=\"600\">h</text>\n  <line x1=\"485\" y1=\"104\" x2=\"485\" y2=\"211\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <text x=\"494\" y=\"160\" font-size=\"12\" fill=\"currentColor\" font-weight=\"600\">t</text>\n  <!-- t0 零剪力面 -->\n  <line x1=\"242\" y1=\"158\" x2=\"310\" y2=\"158\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n  <text x=\"315\" y=\"156\" font-size=\"10.5\" fill=\"var(--muted)\">t₀ 处 Q=0 → Mmax</text>\n</svg>\n", "ch4_failure_modes": "\n<svg viewBox=\"0 0 560 205\" class=\"eng-svg\" role=\"img\" aria-label=\"单桩轴向受压破坏三种模式\">\n  <!-- a 桩身挠曲破坏 -->\n  <g transform=\"translate(20,10)\">\n    <line x1=\"20\" y1=\"38\" x2=\"145\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <rect x=\"30\" y=\"38\" width=\"105\" height=\"90\" fill=\"var(--svg-fill)\" opacity=\"0.2\"/>\n    <rect x=\"30\" y=\"128\" width=\"105\" height=\"22\" fill=\"var(--accent-2)\" opacity=\"0.25\"/>\n    <path d=\"M 80 18 L 80 38 C 68 70, 96 95, 80 128\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"8\"/>\n    <line x1=\"80\" y1=\"4\" x2=\"80\" y2=\"22\" stroke=\"currentColor\" stroke-width=\"2\"/>\n    <polygon points=\"80,24 75,15 85,15\" fill=\"currentColor\"/>\n    <text x=\"82\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" font-weight=\"700\">a) 桩身挠曲破坏</text>\n    <text x=\"82\" y=\"185\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">硬持力层+软弱侧土(材料控制)</text>\n  </g>\n  <!-- b 桩底土剪切破坏 -->\n  <g transform=\"translate(200,10)\">\n    <line x1=\"20\" y1=\"38\" x2=\"145\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <rect x=\"30\" y=\"38\" width=\"105\" height=\"65\" fill=\"var(--svg-fill)\" opacity=\"0.2\"/>\n    <rect x=\"30\" y=\"103\" width=\"105\" height=\"47\" fill=\"var(--accent-2)\" opacity=\"0.22\"/>\n    <rect x=\"75\" y=\"20\" width=\"12\" height=\"106\" fill=\"var(--accent-2)\"/>\n    <!-- 滑动楔面 -->\n    <path d=\"M 75 126 Q 52 138 48 112\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n    <path d=\"M 87 126 Q 110 138 114 112\" fill=\"none\" stroke=\"var(--danger)\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n    <line x1=\"81\" y1=\"4\" x2=\"81\" y2=\"20\" stroke=\"currentColor\" stroke-width=\"2\"/>\n    <polygon points=\"81,22 76,13 86,13\" fill=\"currentColor\"/>\n    <text x=\"82\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" font-weight=\"700\">b) 桩底土剪切破坏</text>\n    <text x=\"82\" y=\"185\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">整体剪切滑裂(有明显拐点)</text>\n  </g>\n  <!-- c 刺入式破坏 -->\n  <g transform=\"translate(380,10)\">\n    <line x1=\"20\" y1=\"38\" x2=\"145\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <rect x=\"30\" y=\"38\" width=\"105\" height=\"112\" fill=\"var(--svg-fill)\" opacity=\"0.24\"/>\n    <rect x=\"75\" y=\"20\" width=\"12\" height=\"100\" fill=\"var(--accent-2)\"/>\n    <line x1=\"75\" y1=\"120\" x2=\"75\" y2=\"142\" stroke=\"var(--danger)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/>\n    <line x1=\"87\" y1=\"120\" x2=\"87\" y2=\"142\" stroke=\"var(--danger)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/>\n    <line x1=\"81\" y1=\"4\" x2=\"81\" y2=\"20\" stroke=\"currentColor\" stroke-width=\"2\"/>\n    <polygon points=\"81,22 76,13 86,13\" fill=\"currentColor\"/>\n    <text x=\"82\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" font-weight=\"700\">c) 刺入式破坏</text>\n    <text x=\"82\" y=\"185\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">无明显拐点(容许沉降量控制)</text>\n  </g>\n</svg>\n", "ch4_coeff_dist": "\n<svg viewBox=\"0 0 560 190\" class=\"eng-svg\" role=\"img\" aria-label=\"四类地基系数随深度变化规律图\">\n  <!-- a) C = mz -->\n  <g transform=\"translate(15,20)\">\n    <line x1=\"15\" y1=\"18\" x2=\"112\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <line x1=\"15\" y1=\"18\" x2=\"15\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <polygon points=\"15,18 92,122 15,122\" fill=\"var(--danger)\" fill-opacity=\"0.22\" stroke=\"var(--danger)\" stroke-width=\"2\"/>\n    <text x=\"64\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--danger)\" font-weight=\"700\">a) C = mz (m法)</text>\n    <text x=\"64\" y=\"163\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">随深度线性增长</text>\n  </g>\n  <!-- b) C = K -->\n  <g transform=\"translate(150,20)\">\n    <line x1=\"15\" y1=\"18\" x2=\"112\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <line x1=\"15\" y1=\"18\" x2=\"15\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <rect x=\"15\" y=\"18\" width=\"66\" height=\"104\" fill=\"var(--accent-2)\" fill-opacity=\"0.2\" stroke=\"var(--accent-2)\" stroke-width=\"2\"/>\n    <text x=\"64\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--accent-2)\" font-weight=\"700\">b) C = K (K法)</text>\n    <text x=\"64\" y=\"163\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">沿深度保持常数</text>\n  </g>\n  <!-- c) C = c*z^0.5 -->\n  <g transform=\"translate(285,20)\">\n    <line x1=\"15\" y1=\"18\" x2=\"112\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <line x1=\"15\" y1=\"18\" x2=\"15\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <path d=\"M 15 18 Q 72 45 90 122 L 15 122 Z\" fill=\"var(--accent)\" fill-opacity=\"0.22\" stroke=\"var(--accent)\" stroke-width=\"2\"/>\n    <text x=\"64\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--accent)\" font-weight=\"700\">c) C = cz⁰·⁵ (C法)</text>\n    <text x=\"64\" y=\"163\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">抛物线型增长</text>\n  </g>\n  <!-- d) C = K0 (4.0/α) -->\n  <g transform=\"translate(420,20)\">\n    <line x1=\"15\" y1=\"18\" x2=\"112\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <line x1=\"15\" y1=\"18\" x2=\"15\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <path d=\"M 15 18 Q 62 32 76 70 L 76 122 L 15 122 Z\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"2\"/>\n    <line x1=\"76\" y1=\"70\" x2=\"108\" y2=\"70\" stroke=\"var(--muted)\" stroke-dasharray=\"3 2\"/>\n    <text x=\"95\" y=\"65\" font-size=\"9.5\" fill=\"var(--muted)\">4.0/α</text>\n    <text x=\"64\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" font-weight=\"700\">d) 常数法 (K₀)</text>\n    <text x=\"64\" y=\"163\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">上段增、下段常数</text>\n  </g>\n  <text x=\"280\" y=\"16\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" font-weight=\"600\">横轴：横向地基系数 C（kN/m³） · 纵轴：入土深度 z（m）</text>\n</svg>\n", "ch4_group_pile": "\n<svg viewBox=\"0 0 560 195\" class=\"eng-svg\" role=\"img\" aria-label=\"摩擦型群桩应力叠加效应示意图\">\n  <!-- 左侧：单桩 -->\n  <g transform=\"translate(20,18)\">\n    <line x1=\"25\" y1=\"22\" x2=\"195\" y2=\"22\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <rect x=\"102\" y=\"16\" width=\"16\" height=\"90\" fill=\"var(--accent-2)\"/>\n    <!-- 应力泡 -->\n    <polygon points=\"102,22 118,22 145,106 75,106\" fill=\"var(--accent)\" fill-opacity=\"0.18\" stroke=\"var(--accent)\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n    <ellipse cx=\"110\" cy=\"128\" rx=\"34\" ry=\"22\" fill=\"var(--danger)\" fill-opacity=\"0.15\" stroke=\"var(--danger)\" stroke-width=\"1.4\"/>\n    <text x=\"110\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" font-weight=\"700\">独立单桩（影响浅、小）</text>\n  </g>\n  <!-- 右侧：摩擦群桩 -->\n  <g transform=\"translate(250,18)\">\n    <line x1=\"25\" y1=\"22\" x2=\"275\" y2=\"22\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n    <rect x=\"75\" y=\"6\" width=\"150\" height=\"18\" fill=\"var(--svg-fill-2)\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n    <rect x=\"92\" y=\"24\" width=\"14\" height=\"82\" fill=\"var(--accent-2)\"/>\n    <rect x=\"143\" y=\"24\" width=\"14\" height=\"82\" fill=\"var(--accent-2)\"/>\n    <rect x=\"194\" y=\"24\" width=\"14\" height=\"82\" fill=\"var(--accent-2)\"/>\n    <!-- 叠加应力区 -->\n    <ellipse cx=\"150\" cy=\"122\" rx=\"92\" ry=\"30\" fill=\"var(--danger)\" fill-opacity=\"0.22\" stroke=\"var(--danger)\" stroke-width=\"1.8\"/>\n    <text x=\"150\" y=\"126\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--danger)\" font-weight=\"700\">附加应力强烈叠加！</text>\n    <text x=\"150\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--danger)\" font-weight=\"700\">摩擦型群桩（沉降更大、深度更深）</text>\n  </g>\n</svg>\n", "ch5_caisson": "\n<svg viewBox=\"0 0 560 220\" class=\"eng-svg\" role=\"img\" aria-label=\"一般沉井基本构造与刃脚剖面图\">\n  <!-- 井壁左/右 -->\n  <rect x=\"145\" y=\"26\" width=\"28\" height=\"135\" fill=\"var(--svg-fill-2)\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <rect x=\"387\" y=\"26\" width=\"28\" height=\"135\" fill=\"var(--svg-fill-2)\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <!-- 刃脚 -->\n  <polygon points=\"145,161 173,161 173,180 156,198 145,198\" fill=\"var(--danger)\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <polygon points=\"387,161 415,161 415,198 404,198 387,180\" fill=\"var(--danger)\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <!-- 凹槽 -->\n  <rect x=\"163\" y=\"122\" width=\"10\" height=\"22\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <rect x=\"387\" y=\"122\" width=\"10\" height=\"22\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <!-- 内隔墙 -->\n  <rect x=\"272\" y=\"42\" width=\"16\" height=\"114\" fill=\"var(--svg-fill)\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <!-- 封底 -->\n  <rect x=\"173\" y=\"156\" width=\"214\" height=\"36\" fill=\"var(--accent-2)\" fill-opacity=\"0.28\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/>\n  <!-- 顶板 -->\n  <rect x=\"140\" y=\"16\" width=\"280\" height=\"14\" fill=\"var(--svg-fill-2)\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <!-- 标注 -->\n  <text x=\"280\" y=\"11\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"currentColor\" font-weight=\"600\">顶（盖）板</text>\n  <text x=\"223\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--muted)\">井孔(取土)</text>\n  <text x=\"335\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--muted)\">井孔(取土)</text>\n  <text x=\"280\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">内隔墙</text>\n  <text x=\"122\" y=\"75\" text-anchor=\"end\" font-size=\"12\" fill=\"currentColor\" font-weight=\"600\">井壁</text>\n  <line x1=\"126\" y1=\"72\" x2=\"145\" y2=\"72\" stroke=\"currentColor\" stroke-width=\"1.1\"/>\n  <text x=\"122\" y=\"135\" text-anchor=\"end\" font-size=\"12\" fill=\"var(--accent)\" font-weight=\"600\">凹槽</text>\n  <line x1=\"126\" y1=\"132\" x2=\"162\" y2=\"132\" stroke=\"var(--accent)\" stroke-width=\"1.1\"/>\n  <text x=\"122\" y=\"186\" text-anchor=\"end\" font-size=\"12\" fill=\"var(--danger)\" font-weight=\"700\">刃脚（减小下沉阻力！）</text>\n  <text x=\"122\" y=\"201\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--danger)\">踏面10~20cm，角45°~60°</text>\n  <text x=\"425\" y=\"176\" font-size=\"12\" fill=\"var(--accent-2)\" font-weight=\"600\">封底混凝土</text>\n  <text x=\"425\" y=\"191\" font-size=\"10.5\" fill=\"var(--muted)\">(≥C15；排水渗速≤6mm/min)</text>\n</svg>\n", "ch6_soft_settlement": "\n<svg viewBox=\"0 0 560 190\" class=\"eng-svg\" role=\"img\" aria-label=\"软土地基沉降三大组成 s-t 曲线\">\n  <line x1=\"55\" y1=\"22\" x2=\"505\" y2=\"22\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <line x1=\"55\" y1=\"22\" x2=\"55\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <text x=\"512\" y=\"26\" font-size=\"12\" fill=\"currentColor\" font-weight=\"700\">时间 t</text>\n  <text x=\"48\" y=\"176\" text-anchor=\"end\" font-size=\"12\" fill=\"currentColor\" font-weight=\"700\">沉降 s</text>\n  <!-- 瞬时沉降段 sd -->\n  <line x1=\"55\" y1=\"22\" x2=\"55\" y2=\"54\" stroke=\"var(--accent)\" stroke-width=\"3.5\"/>\n  <!-- 主固结段 sc -->\n  <path d=\"M 55 54 Q 145 128 320 138\" fill=\"none\" stroke=\"var(--accent-2)\" stroke-width=\"3\"/>\n  <!-- 次固结段 ss -->\n  <line x1=\"320\" y1=\"138\" x2=\"480\" y2=\"156\" stroke=\"var(--danger)\" stroke-width=\"3\" stroke-dasharray=\"6 3\"/>\n  <!-- 竖线 t100 -->\n  <line x1=\"320\" y1=\"22\" x2=\"320\" y2=\"160\" stroke=\"var(--muted)\" stroke-dasharray=\"3 3\"/>\n  <text x=\"320\" y=\"15\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">t₁₀₀（主固结基本完成）</text>\n  <!-- 标注 -->\n  <text x=\"68\" y=\"46\" font-size=\"12\" fill=\"var(--accent)\" font-weight=\"700\">s_d 瞬时沉降（剪切变形）</text>\n  <text x=\"192\" y=\"114\" font-size=\"12\" fill=\"var(--accent-2)\" font-weight=\"700\">s_c 主固结沉降（主要部分！渗透固结）</text>\n  <text x=\"398\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--danger)\" font-weight=\"700\">s_s 次固结沉降（蠕变）</text>\n  <text x=\"280\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" font-weight=\"600\">总沉降 s = s_d + s_c + s_s</text>\n</svg>\n"};
+
+const STORE_KEY = "fe5_exam_state_v1";
+let state = {
+  theme: "sepia",
+  fs: 15,
+  mask: false,
+  stars: {},       // id -> true
+  doneSec: {},     // sectionId -> true
+  termStatus: {},  // id -> 'ok'|'fuzzy'|'no'
+  fillRes: {},     // id -> {ok:bool, vals:[]}
+  judgeRes: {},    // id -> {ok:bool, pick:bool}
+  shortStatus: {}, // id -> {status:'ok'|'fuzzy'|'no', checks:{}}
+  calcRes: {},     // id -> {vals:{}, okSteps:{}, done:bool}
+  wrong: {},       // id -> {type, ch, ts}
+};
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) state = Object.assign(state, saved);
+} catch (e) {}
+
+function saveState(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  updateBadges();
+}
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>el.classList.remove("show"), 1800);
+}
+function esc(s){
+  return String(s||"").replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function hlText(html, q){
+  if (!q) return html;
+  const parts = html.split(/(<[^>]+>)/g);
+  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+  return parts.map((p,i)=> i%2===1 ? p : p.replace(re, '<mark class="hl">$1</mark>')).join("");
+}
+
+const CH_MAP = {};
+DATA.chapters.forEach(c => CH_MAP[c.id] = c);
+
+let curView = "home";
+let curChapter = null;
+let curFilter = "all"; // all | star3 | ch34 | undone | wrong
+let quizMode = "quiz"; // quiz | memo
+let searchQ = "";
+let examData = null;
+let examTimerId = null;
+let examSecondsLeft = 120 * 60;
+let labTab = "pile";
+
+function applyPrefs(){
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.style.setProperty("--fs", state.fs + "px");
+  document.body.classList.toggle("mask-on", !!state.mask);
+  const btnT = document.getElementById("btn-theme");
+  btnT.textContent = state.theme === "sepia" ? "📜 纸感" : state.theme === "dark" ? "🌙 夜间" : "☀️ 日间";
+  document.getElementById("btn-mask").classList.toggle("on", !!state.mask);
+}
+
+function getAllCounts(){
+  const totalSec = DATA.chapters.reduce((a,c)=>a+c.sections.length,0);
+  const doneSec = Object.keys(state.doneSec).length;
+  const okTerms = DATA.terms.filter(t=>state.termStatus[t.id]==="ok").length;
+  const okFills = DATA.fills.filter(f=>state.fillRes[f.id]?.ok).length;
+  const okJudges = DATA.judges.filter(j=>state.judgeRes[j.id]?.ok).length;
+  const okShorts = DATA.shorts.filter(s=>state.shortStatus[s.id]?.status==="ok").length;
+  const okCalcs = DATA.calcs.filter(c=>state.calcRes[c.id]?.done).length;
+  const totalAll = totalSec + DATA.terms.length + DATA.fills.length + DATA.judges.length + DATA.shorts.length + DATA.calcs.length;
+  const doneAll = doneSec + okTerms + okFills + okJudges + okShorts + okCalcs;
+  const pct = totalAll ? Math.round(doneAll * 100 / totalAll) : 0;
+  return {totalSec, doneSec, okTerms, okFills, okJudges, okShorts, okCalcs, totalAll, doneAll, pct};
+}
+
+function updateBadges(){
+  const c = getAllCounts();
+  document.getElementById("nb-terms").textContent = `${c.okTerms}/${DATA.terms.length}`;
+  document.getElementById("nb-fills").textContent = `${c.okFills}/${DATA.fills.length}`;
+  document.getElementById("nb-judges").textContent = `${c.okJudges}/${DATA.judges.length}`;
+  document.getElementById("nb-shorts").textContent = `${c.okShorts}/${DATA.shorts.length}`;
+  document.getElementById("nb-calc").textContent = `${c.okCalcs}/${DATA.calcs.length}`;
+  document.getElementById("nb-wrong").textContent = Object.keys(state.wrong).length;
+  document.getElementById("prog-pct").textContent = c.pct + "%";
+  document.getElementById("prog-bar").style.width = c.pct + "%";
+  document.getElementById("nb-home").textContent = c.pct + "%";
+  document.getElementById("prog-desc").textContent = `已完成 ${c.doneAll} / ${c.totalAll} 项任务`;
+}
+
+function toggleStar(id){
+  if (state.stars[id]) delete state.stars[id]; else state.stars[id] = true;
+  saveState();
+  render();
+}
+function markWrong(id, type, ch, isWrong){
+  if (isWrong) state.wrong[id] = {type, ch, ts: Date.now()};
+  else delete state.wrong[id];
+  saveState();
+}
+
+function navTo(view, opt){
+  curView = view;
+  if (opt && opt.chapter !== undefined) curChapter = opt.chapter;
+  else if (view !== "know") curChapter = null;
+  if (opt && opt.filter) curFilter = opt.filter;
+  else curFilter = "all";
+  document.querySelectorAll(".nav-item, .bnav-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.view === view);
+  });
+  window.scrollTo({top:0, behavior:"instant"});
+  render();
+}
+
+function normAns(s){
+  return String(s||"").trim().toLowerCase()
+    .replace(/[\s　]+/g,"")
+    .replace(/[～—–−]/g,"-")
+    .replace(/~/g,"-")
+    .replace(/°/g,"")
+    .replace(/％/g,"%")
+    .replace(/粘/g,"黏")
+    .replace(/[，,、;；。]/g,"");
+}
+function checkBlank(input, acceptedList){
+  const u = normAns(input);
+  if (!u) return false;
+  return acceptedList.some(a => normAns(a) === u);
+}
+
+function filterItems(list, statusFn){
+  return list.filter(it=>{
+    if (curFilter === "star3" && it.star !== 3) return false;
+    if (curFilter === "ch34" && it.ch !== "ch3" && it.ch !== "ch4") return false;
+    if (curFilter === "undone" && statusFn(it)) return false;
+    if (curFilter === "wrong" && !state.wrong[it.id]) return false;
+    if (searchQ){
+      const blob = JSON.stringify(it).toLowerCase();
+      if (!blob.includes(searchQ.toLowerCase())) return false;
+    }
+    return true;
+  });
+}
+
+function renderFilterBar(extra){
+  const chips = [
+    ["all", "全部"],
+    ["ch34", "⭐ 第3/4章高频"],
+    ["star3", "🔥 黑笔必考"],
+    ["undone", "未掌握"],
+    ["wrong", "错题本"],
+  ];
+  return `<div class="filter-bar">
+    ${chips.map(([k,lbl])=>`<button class="fbtn ${curFilter===k?'active':''}" onclick="curFilter='${k}';render()">${lbl}</button>`).join("")}
+    ${extra || ""}
+  </div>`;
+}
+
+function renderHome(){
+  const c = getAllCounts();
+  const chWeights = [
+    ["第三章 桩基施工", 22, true, "p.76–95 · 护筒/泥浆/正循环/清孔"],
+    ["第四章 桩基设计", 34, true, "p.119–183 · m法/αh/群桩/计算题A"],
+    ["第二章 浅基础", 20, false, "p.22–59 · 埋深/刚性角/计算题B&C"],
+    ["第五章 沉井基础", 11, false, "p.201–212 · 刃脚/浮运/偏斜纠偏"],
+    ["第六章 地基处理", 8, false, "p.258–296 · 软土6点/复合地基"],
+    ["第一/七章 绪论·膨胀土", 5, false, "p.2–13 / p.307–308"],
+  ];
+  return `
+  <div class="hero">
+    <h1>《基础工程（第5版）》期末冲刺复习站</h1>
+    <p>已依据你上传的 <b>6 份 PDF（共 75 页，含长安大学 PPT 算例）</b> 全部黑笔标注整理！<b>已自动降权/剔除二手书蓝笔笔记</b>，重点加权 <b>第三章、第四章</b> 与 <b>三大计算题范围</b>。</p>
+    <div class="chip-row">
+      <span class="chip hot">名词解释 5~7 道</span>
+      <span class="chip ch34">填空 + 判断</span>
+      <span class="chip ch34">简答 5~6 道</span>
+      <span class="chip calc">计算题 1 道（3选1范围）</span>
+      <span class="chip ok">总掌握 ${c.pct}%</span>
+    </div>
+    <div class="chip-row" style="margin-top:14px">
+      <button class="btn btn-primary" onclick="navTo('calc')">🧮 直奔三大计算题</button>
+      <button class="btn btn-2" onclick="navTo('know',{filter:'ch34'})">⭐ 主攻第3/4章重点</button>
+      <button class="btn" onclick="navTo('exam')">🎯 立刻抽一套模拟卷</button>
+      <button class="btn" onclick="navTo('sheet')">🖨️ 考前速查打印卡</button>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:16px">
+    <button class="stat-card" onclick="navTo('terms')">
+      <div class="stat-num">${c.okTerms}/${DATA.terms.length}</div>
+      <div class="stat-label">🧠 名词解释</div>
+      <div class="stat-sub">默写关键词命中检测</div>
+    </button>
+    <button class="stat-card" onclick="navTo('fills')">
+      <div class="stat-num">${c.okFills}/${DATA.fills.length}</div>
+      <div class="stat-label">✏️ 填空刷题</div>
+      <div class="stat-sub">多空规范数字容错判分</div>
+    </button>
+    <button class="stat-card" onclick="navTo('judges')">
+      <div class="stat-num">${c.okJudges}/${DATA.judges.length}</div>
+      <div class="stat-label">✅ 判断题库</div>
+      <div class="stat-sub">易混概念即点即判</div>
+    </button>
+    <button class="stat-card" onclick="navTo('shorts')">
+      <div class="stat-num">${c.okShorts}/${DATA.shorts.length}</div>
+      <div class="stat-label">💬 简答背诵</div>
+      <div class="stat-sub">逐条采分点勾选+口诀</div>
+    </button>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>📊 考点权重分布（黑笔 + 考情加权）</h3>
+      ${chWeights.map(([name,val,hot,sub])=>`
+        <div class="w-row">
+          <div class="w-name">${name}</div>
+          <div class="w-track"><div class="w-fill ${hot?'hot':''}" style="width:${val*2.6}%"></div></div>
+          <div class="w-val">约 ${val}%</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin:-4px 0 8px 0">${sub}</div>
+      `).join("")}
+    </div>
+    <div class="card">
+      <h3>🧮 计算题 1 道（锁定 3 大范围）</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <div style="padding:10px;border-radius:10px;background:var(--accent-soft);cursor:pointer" onclick="navTo('calc')">
+          <b>类型一 ★ 长安大学 PPT 基准题</b>
+          <div style="font-size:12.5px;color:var(--muted)">弹性桩/刚性桩判断（α 五次方根，αh &gt; 2.5）+ 单桩轴向受压承载力 Rₐ 验算（qᵣ 封顶 1000/1150/1450/2750）</div>
+        </div>
+        <div style="padding:10px;border-radius:10px;background:var(--accent-2-soft);cursor:pointer" onclick="navTo('calc')">
+          <b>类型二 · 分层总和法计算基础沉降量</b>
+          <div style="font-size:12.5px;color:var(--muted)">式 (2-22)/(2-23)：p₀ = p − γh（注意水位浮重度），kPa÷MPa×m 直接出 mm！</div>
+        </div>
+        <div style="padding:10px;border-radius:10px;background:var(--bg-2);cursor:pointer" onclick="navTo('calc')">
+          <b>类型三 · 悬臂式板桩墙（例题 2-1）</b>
+          <div style="font-size:12.5px;color:var(--muted)">∑M_b=0 求 t → 总长 L = h + 1.2t → Q=0 求 t₀ → 最大弯矩 Mₘₐₓ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <b>ℹ️ 蓝笔（二手书）降权与画 × 略过说明：</b>
+    你特别提醒蓝笔是二手书原主划的、不是很重要。本站已严格按<b>黑色笔迹</b>提取全部主考点，并将以下内容明确标注为「略过/补充」避免浪费时间：
+    <br>• <b>p.151 挠曲微分方程建立及其解</b>（黑笔大 ×，只需背 m 法 5 个假定）；
+    • <b>p.192–196 桩径/桩长拟定、嵌岩深度公式</b>（以二手蓝笔为主，仅保留 1 道桩距补充填空）；
+    • <b>p.262 软土沉降 e-p / e-lg p 推导</b>（黑笔小 ×，只需背瞬时 s_d、主固结 s_c、次固结 s_s 三大组成）；
+    • <b>p.201/204/208/212 边沿零星蓝字</b>（忽略，保留黑笔「适用条件 / 刃脚作用 / 浮运两种 / 水中施工两法 / 偏斜很关键」）。
+  </div>
+
+  <div class="card">
+    <h3>🚀 熬夜冲刺 3 小时高效顺序建议</h3>
+    <ol style="margin:6px 0 0;padding-left:20px;font-size:13.8px;line-height:1.85">
+      <li><b>前 45 分钟</b>：打开顶部「👁 背诵」，先刷完 <b>计算题三大专攻</b>（把长安大学 PPT 原题、例题 2-1、分层总和法各亲手算一遍）。</li>
+      <li><b>中间 60 分钟</b>：点「知识点速记 → 第3、4章」，再刷 <b>第3、4章 名词解释 + 简答</b>（尤其 m 法 5 假定、αh 判别、群桩效应、护筒/泥浆/清孔、破坏 3 模式）。</li>
+      <li><b>后 45 分钟</b>：快速过一遍 <b>软土 6 大特性 + 沉井偏斜/刃脚/水中两法 + 埋深 6 因素 + 刚性角</b>，再做完填空 &amp; 判断。</li>
+      <li><b>最后 30 分钟</b>：去「🎯 全真模拟考」抽 1 套限时自测，把错题本里红项清空！</li>
+    </ol>
+  </div>
+  `;
+}
+
+function renderKnow(){
+  if (searchQ){
+    let hits = [];
+    DATA.chapters.forEach(ch => ch.sections.forEach(sec => {
+      if (JSON.stringify(sec).toLowerCase().includes(searchQ.toLowerCase())) hits.push({ch, sec});
+    }));
+    return `<div class="sec-head"><h2>🔍 知识点搜索结果（${hits.length}）</h2>
+      <button class="btn btn-sm" onclick="clearSearch()">清除搜索</button></div>`
+      + (hits.length ? hits.map(({ch,sec})=>renderSectionCard(ch, sec)).join("") : `<div class="card">未找到匹配的知识点，试试搜「m法」「刚性角」「软土」「护筒」。</div>`);
+  }
+  if (!curChapter){
+    const chList = DATA.chapters.filter(c => {
+      if (curFilter === "ch34") return c.id === "ch3" || c.id === "ch4";
+      return true;
+    });
+    return `
+      <div class="sec-head">
+        <h2>📚 知识点速记（分章独立浏览）</h2>
+        <div class="filter-bar" style="margin:0">
+          <button class="fbtn ${curFilter==='all'?'active':''}" onclick="curFilter='all';render()">全部 7 章</button>
+          <button class="fbtn ${curFilter==='ch34'?'active':''}" onclick="curFilter='ch34';render()">⭐ 只看第3/4章</button>
+        </div>
+      </div>
+      <div class="notice">💡 开启顶部 <b>「👁 背诵」</b> 后，所有黑笔关键词都会变成遮挡条，<b>点哪个掀开哪个</b>，边看边背效率翻倍！</div>
+      ${chList.map(ch=>{
+        const done = ch.sections.filter(s=>state.doneSec[s.id]).length;
+        return `<button class="ch-row ${ch.weight===3?'w3':''}" onclick="curChapter='${ch.id}';render()">
+          <div class="ch-num">${ch.num.replace("第","").replace("章","")}</div>
+          <div class="ch-meta">
+            <div class="ch-title">${ch.num} ${ch.title}
+              <span class="chip ${ch.weight===3?'hot':ch.weight===2?'ch34':'skip'}" style="padding:1px 8px;font-size:11px">${ch.weight_label}</span>
+              <span class="pg">${ch.pages}</span>
+            </div>
+            <div class="ch-desc">${ch.summary}</div>
+          </div>
+          <div style="text-align:right;font-size:12px;font-weight:700;color:var(--muted)">${done}/${ch.sections.length}<div style="font-size:18px">›</div></div>
+        </button>`;
+      }).join("")}
+    `;
+  }
+  const ch = CH_MAP[curChapter];
+  const idx = DATA.chapters.findIndex(c=>c.id===curChapter);
+  const prev = DATA.chapters[idx-1], next = DATA.chapters[idx+1];
+  return `
+    <div class="sec-head">
+      <button class="btn btn-sm" onclick="curChapter=null;render()">← 返回章目录</button>
+      <div style="font-size:12.5px;color:var(--muted)">${ch.pages}</div>
+    </div>
+    <div class="hero" style="padding:16px 20px">
+      <h1 style="font-size:19px">${ch.num} ${ch.title} <span class="chip ${ch.weight===3?'hot':'ch34'}">${ch.weight_label}</span></h1>
+      <p>${ch.summary}</p>
+    </div>
+    ${ch.sections.map(sec => renderSectionCard(ch, sec)).join("")}
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px">
+      ${prev ? `<button class="btn" onclick="curChapter='${prev.id}';window.scrollTo(0,0);render()">← ${prev.num}</button>` : `<span></span>`}
+      ${next ? `<button class="btn btn-primary" onclick="curChapter='${next.id}';window.scrollTo(0,0);render()">${next.num} →</button>` : `<button class="btn btn-primary" onclick="navTo('terms')">去刷名词解释 →</button>`}
+    </div>
+  `;
+}
+
+function renderSectionCard(ch, sec){
+  const done = !!state.doneSec[sec.id];
+  const tagMap = {
+    black: '<span class="chip hot" style="padding:1px 7px;font-size:11px">🔥 黑笔必考</span>',
+    ch34: '<span class="chip ch34" style="padding:1px 7px;font-size:11px">⭐ 第3/4章高频</span>',
+    calc: '<span class="chip calc" style="padding:1px 7px;font-size:11px">🧮 计算考点</span>',
+  };
+  return `<div class="k-sec">
+    <div class="k-sec-head">
+      <div class="k-sec-title">${hlText(sec.title, searchQ)} ${tagMap[sec.tag]||""} <span class="pg">${sec.page}</span></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="star-btn ${state.stars[sec.id]?'on':''}" onclick="toggleStar('${sec.id}')">★</button>
+        <button class="btn btn-sm ${done?'btn-ok':''}" onclick="toggleSec('${sec.id}')">${done?'✓ 已掌握':'打卡掌握'}</button>
+      </div>
+    </div>
+    <ul class="k-list">${sec.items.map(it=>`<li>${hlText(it, searchQ)}</li>`).join("")}</ul>
+    ${sec.svg && SVGS[sec.svg] ? `<div class="svg-box">${SVGS[sec.svg]}</div>` : ""}
+    ${sec.svg2 && SVGS[sec.svg2] ? `<div class="svg-box">${SVGS[sec.svg2]}</div>` : ""}
+    ${sec.mnemonic ? `<div class="mnem">💡 ${hlText(sec.mnemonic, searchQ)}</div>` : ""}
+  </div>`;
+}
+function toggleSec(id){
+  if (state.doneSec[id]) delete state.doneSec[id]; else state.doneSec[id] = true;
+  saveState(); render();
+}
+
+function renderTerms(){
+  const list = filterItems(DATA.terms, t => state.termStatus[t.id]==="ok");
+  return `
+    <div class="sec-head"><h2>🧠 名词解释特训（${list.length} / ${DATA.terms.length}）</h2>
+      <div class="chip calc">期末考 5~7 道</div></div>
+    ${renderFilterBar(`<button class="btn btn-sm" onclick="shuffleTerms()">随机乱序</button>`)}
+    <div class="notice">先试着在输入框默写核心意思（也可跳过直接掀答案），点「核对答案」后会自动标绿命中的踩分关键词！自评「模糊 / 不会」自动收入错题本。</div>
+    ${list.map((t,i)=>{
+      const st = state.termStatus[t.id];
+      return `<div class="q-card" id="tc-${t.id}">
+        <div class="q-head">
+          <div><b>${i+1}. ${hlText(t.term, searchQ)}</b>
+            <span class="chip ${t.star===3?'hot':'skip'}" style="padding:1px 7px;font-size:11px;margin-left:5px">${CH_MAP[t.ch].num}</span>
+            <span class="pg">${t.page}</span>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center">
+            ${st==='ok'?'<span class="chip ok" style="padding:1px 7px;font-size:11px">已掌握</span>':st==='fuzzy'?'<span class="chip" style="padding:1px 7px;font-size:11px;background:var(--warn-soft);color:var(--warn)">模糊</span>':st==='no'?'<span class="chip hot" style="padding:1px 7px;font-size:11px">不会</span>':''}
+            <button class="star-btn ${state.stars[t.id]?'on':''}" onclick="toggleStar('${t.id}')">★</button>
+          </div>
+        </div>
+        <textarea class="ta" id="tinp-${t.id}" placeholder="可选：默写定义关键词，再点下方核对答案…"></textarea>
+        <div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-2" onclick="checkTerm('${t.id}')">核对答案 &amp; 命中词</button>
+          <button class="btn btn-sm btn-ok" onclick="gradeTerm('${t.id}','ok')">会了 ✓</button>
+          <button class="btn btn-sm btn-warn" onclick="gradeTerm('${t.id}','fuzzy')">模糊</button>
+          <button class="btn btn-sm btn-bad" onclick="gradeTerm('${t.id}','no')">不会</button>
+        </div>
+        <div class="ans-box hidden" id="tans-${t.id}"></div>
+      </div>`;
+    }).join("") || `<div class="card">当前筛选下没有题目。</div>`}
+  `;
+}
+function shuffleTerms(){ DATA.terms.sort(()=>Math.random()-0.5); render(); toast("已打乱顺序"); }
+function checkTerm(id){
+  const t = DATA.terms.find(x=>x.id===id);
+  const user = (document.getElementById("tinp-"+id)?.value || "").trim();
+  const box = document.getElementById("tans-"+id);
+  let defHtml = t.def;
+  let hit = 0;
+  const badges = t.kws.map(kw=>{
+    const ok = user && normAns(user).includes(normAns(kw));
+    if (ok) hit++;
+    return `<span class="${user ? (ok?'hit-kw':'miss-kw') : 'chip'} " style="margin-right:5px;font-size:12px">${user ? (ok?'✓ ':'× ') : '· '}${esc(kw)}</span>`;
+  }).join("");
+  box.innerHTML = `<div><b>标准参考：</b>${esc(defHtml)}</div>
+    <div style="margin-top:7px"><b>踩分关键词${user?`（命中 ${hit}/${t.kws.length}）`:''}：</b>${badges}</div>`;
+  box.classList.remove("hidden");
+}
+function gradeTerm(id, st){
+  const t = DATA.terms.find(x=>x.id===id);
+  state.termStatus[id] = st;
+  markWrong(id, "term", t.ch, st !== "ok");
+  saveState(); render();
+}
+
+function renderFills(){
+  const list = filterItems(DATA.fills, f => state.fillRes[f.id]?.ok);
+  return `
+    <div class="sec-head">
+      <h2>✏️ 填空刷题（${list.length} / ${DATA.fills.length}）</h2>
+      <div style="display:flex;gap:6px">
+        <button class="fbtn ${quizMode==='quiz'?'active':''}" onclick="quizMode='quiz';render()">做题模式</button>
+        <button class="fbtn ${quizMode==='memo'?'active':''}" onclick="quizMode='memo';render()">背题模式</button>
+      </div>
+    </div>
+    ${renderFilterBar(`<button class="btn btn-sm" onclick="DATA.fills.sort(()=>Math.random()-0.5);render()">随机乱序</button>`)}
+    ${list.map((f,i)=>{
+      const res = state.fillRes[f.id];
+      const parts = f.q.split("____");
+      let stemHtml = "";
+      parts.forEach((p,pi)=>{
+        stemHtml += hlText(esc(p), searchQ);
+        if (pi < parts.length - 1){
+          if (quizMode === "memo"){
+            stemHtml += `<span class="kw" style="background:var(--accent-soft);padding:1px 7px;border-radius:5px">${esc(f.ans[pi][0])}</span>`;
+          } else {
+            const val = res?.vals?.[pi] || "";
+            const cls = res ? (res.okArr?.[pi] ? "good" : "bad") : "";
+            stemHtml += `<input class="blank-inp ${cls}" data-fid="${f.id}" data-idx="${pi}" value="${esc(val)}" placeholder="空${pi+1}" onkeydown="if(event.key==='Enter')submitFill('${f.id}')" />`;
+          }
+        }
+      });
+      return `<div class="q-card">
+        <div class="q-head">
+          <div><span class="chip ${f.star===3?'hot':'skip'}" style="padding:1px 7px;font-size:11px">${CH_MAP[f.ch].num}</span>
+            <span class="pg">${f.page}</span> ${f.unordered?'<span style="font-size:11.5px;color:var(--muted)">（顺序可换）</span>':''}</div>
+          <button class="star-btn ${state.stars[f.id]?'on':''}" onclick="toggleStar('${f.id}')">★</button>
+        </div>
+        <div class="q-stem">${i+1}. ${stemHtml}</div>
+        ${quizMode === "quiz" ? `
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-primary" onclick="submitFill('${f.id}')">提交判分</button>
+            <button class="btn btn-sm" onclick="revealFill('${f.id}')">直接看答案</button>
+          </div>
+          ${res ? `<div class="ans-box ${res.ok?'good':'bad'}">
+            <b>${res.ok?'✓ 全部答对！':'× 存在错误，正确参考：'}</b> ${f.ans.map(a=>esc(a[0])).join("；")}
+            <div style="margin-top:4px">${esc(f.exp)}</div>
+          </div>` : `<div class="ans-box hidden" id="fans-${f.id}"></div>`}
+        ` : `<div class="ans-box"><b>解析：</b>${esc(f.exp)}</div>`}
+      </div>`;
+    }).join("") || `<div class="card">当前筛选下没有题目。</div>`}
+  `;
+}
+function submitFill(id){
+  const f = DATA.fills.find(x=>x.id===id);
+  const inps = [...document.querySelectorAll(`input[data-fid="${id}"]`)];
+  const vals = inps.map(el=>el.value);
+  let okArr = [];
+  if (f.unordered){
+    const used = new Set();
+    okArr = vals.map(v=>{
+      const idx = f.ans.findIndex((acc,ai)=>!used.has(ai) && checkBlank(v, acc));
+      if (idx>=0){ used.add(idx); return true; }
+      return false;
+    });
+  } else {
+    okArr = vals.map((v,i)=>checkBlank(v, f.ans[i]));
+  }
+  const ok = okArr.every(Boolean);
+  state.fillRes[id] = {ok, okArr, vals};
+  markWrong(id, "fill", f.ch, !ok);
+  saveState(); render();
+}
+function revealFill(id){
+  const f = DATA.fills.find(x=>x.id===id);
+  const box = document.getElementById("fans-"+id);
+  if (!box) return;
+  box.innerHTML = `<b>参考答案：</b>${f.ans.map(a=>esc(a[0])).join("；")}<div style="margin-top:4px">${esc(f.exp)}</div>`;
+  box.classList.remove("hidden");
+}
+
+function renderJudges(){
+  const list = filterItems(DATA.judges, j => state.judgeRes[j.id]?.ok);
+  return `
+    <div class="sec-head">
+      <h2>✅ 判断刷题（${list.length} / ${DATA.judges.length}）</h2>
+      <div style="display:flex;gap:6px">
+        <button class="fbtn ${quizMode==='quiz'?'active':''}" onclick="quizMode='quiz';render()">做题模式</button>
+        <button class="fbtn ${quizMode==='memo'?'active':''}" onclick="quizMode='memo';render()">背题模式</button>
+      </div>
+    </div>
+    ${renderFilterBar(`<button class="btn btn-sm" onclick="DATA.judges.sort(()=>Math.random()-0.5);render()">随机乱序</button>`)}
+    ${list.map((j,i)=>{
+      const res = state.judgeRes[j.id];
+      return `<div class="q-card">
+        <div class="q-head">
+          <div><span class="chip ${j.star===3?'hot':'skip'}" style="padding:1px 7px;font-size:11px">${CH_MAP[j.ch].num}</span>
+            <span class="pg">${j.page}</span></div>
+          <button class="star-btn ${state.stars[j.id]?'on':''}" onclick="toggleStar('${j.id}')">★</button>
+        </div>
+        <div class="q-stem">${i+1}. ${hlText(esc(j.q), searchQ)}</div>
+        ${quizMode === "quiz" ? `
+          <div style="display:flex;gap:9px">
+            <button class="btn btn-sm ${res&&res.pick===true?(res.ok?'btn-ok':'btn-bad'):''}" onclick="pickJudge('${j.id}',true)">✓ 正确</button>
+            <button class="btn btn-sm ${res&&res.pick===false?(res.ok?'btn-ok':'btn-bad'):''}" onclick="pickJudge('${j.id}',false)">× 错误</button>
+          </div>
+          ${res ? `<div class="ans-box ${res.ok?'good':'bad'}">
+            <b>${res.ok?'✓ 回答正确！':'× 答错了！'} 正确答案：${j.ans?'对（√）':'错（×）'}</b>
+            <div style="margin-top:3px">${esc(j.exp)}</div>
+          </div>` : ""}
+        ` : `<div class="ans-box ${j.ans?'good':'bad'}"><b>答案：${j.ans?'对（√）':'错（×）'}</b> — ${esc(j.exp)}</div>`}
+      </div>`;
+    }).join("") || `<div class="card">当前筛选下没有题目。</div>`}
+  `;
+}
+function pickJudge(id, pick){
+  const j = DATA.judges.find(x=>x.id===id);
+  const ok = (pick === j.ans);
+  state.judgeRes[id] = {ok, pick};
+  markWrong(id, "judge", j.ch, !ok);
+  saveState(); render();
+}
+
+function renderShorts(){
+  const list = filterItems(DATA.shorts, s => state.shortStatus[s.id]?.status==="ok");
+  return `
+    <div class="sec-head"><h2>💬 简答题采分背诵（${list.length} / ${DATA.shorts.length}）</h2>
+      <div class="chip calc">期末考 5~6 道</div></div>
+    ${renderFilterBar(`<button class="btn btn-sm" onclick="DATA.shorts.sort(()=>Math.random()-0.5);render()">随机乱序</button>`)}
+    <div class="notice">先自己口头复述要点，再点「展开采分点」逐条勾选检查漏点！漏掉任何关键点可以标「模糊」进错题本。</div>
+    ${list.map((s,i)=>{
+      const ss = state.shortStatus[s.id] || {status:"", checks:{}};
+      const showInit = quizMode === "memo";
+      return `<div class="q-card">
+        <div class="q-head">
+          <div><span class="chip ${s.star===3?'hot':'skip'}" style="padding:1px 7px;font-size:11px">${CH_MAP[s.ch].num}</span>
+            <span class="pg">${s.page}</span></div>
+          <div style="display:flex;gap:5px;align-items:center">
+            ${ss.status==='ok'?'<span class="chip ok" style="padding:1px 7px;font-size:11px">已背牢</span>':ss.status==='fuzzy'?'<span class="chip" style="padding:1px 7px;font-size:11px;background:var(--warn-soft);color:var(--warn)">模糊</span>':ss.status==='no'?'<span class="chip hot" style="padding:1px 7px;font-size:11px">未背出</span>':''}
+            <button class="star-btn ${state.stars[s.id]?'on':''}" onclick="toggleStar('${s.id}')">★</button>
+          </div>
+        </div>
+        <div class="q-stem">${i+1}. ${hlText(esc(s.q), searchQ)}</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-2" onclick="document.getElementById('sp-${s.id}').classList.toggle('hidden')">展开 / 收起采分点</button>
+          <button class="btn btn-sm btn-ok" onclick="gradeShort('${s.id}','ok')">全背出 ✓</button>
+          <button class="btn btn-sm btn-warn" onclick="gradeShort('${s.id}','fuzzy')">漏点模糊</button>
+          <button class="btn btn-sm btn-bad" onclick="gradeShort('${s.id}','no')">不会</button>
+        </div>
+        <div id="sp-${s.id}" class="${showInit?'':'hidden'}" style="margin-top:10px">
+          ${s.points.map((pt,pi)=>`
+            <label class="chk-pt">
+              <input type="checkbox" ${ss.checks?.[pi]?'checked':''} onchange="toggleShortPt('${s.id}',${pi},this.checked)" />
+              <span><b>(${pi+1})</b> ${hlText(esc(pt), searchQ)}</span>
+            </label>
+          `).join("")}
+          ${s.mnemonic ? `<div class="mnem">💡 记忆口诀：${esc(s.mnemonic)}</div>` : ""}
+        </div>
+      </div>`;
+    }).join("") || `<div class="card">当前筛选下没有题目。</div>`}
+  `;
+}
+function toggleShortPt(id, pi, chk){
+  if (!state.shortStatus[id]) state.shortStatus[id] = {status:"", checks:{}};
+  state.shortStatus[id].checks[pi] = chk;
+  saveState();
+}
+function gradeShort(id, st){
+  const s = DATA.shorts.find(x=>x.id===id);
+  if (!state.shortStatus[id]) state.shortStatus[id] = {status:"", checks:{}};
+  state.shortStatus[id].status = st;
+  markWrong(id, "short", s.ch, st !== "ok");
+  saveState(); render();
+}
+
+function renderCalc(){
+  return `
+    <div class="sec-head">
+      <h2>🧮 计算题三大专攻（7 道精解 + 实时验算实验室）</h2>
+      <span class="chip hot">期末必考 1 道</span>
+    </div>
+    <div class="notice">严格锁定你上传的 <b>计算题.pdf</b> 三大范围：<b>① 桩基弹性/刚性判别 + 轴向承载力验算（长安大学PPT原题难度）</b>；<b>② 分层总和法基础沉降（式 2-22/2-23）</b>；<b>③ 悬臂式板桩墙入土深度与最大弯矩（例题 2-1）</b>。先动手算填数字判分，再展开完整步骤核对！</div>
+
+    <div class="card">
+      <h3>⚡ 实时参数验算实验室（自己改题目数字秒算每一步）</h3>
+      <div class="filter-bar" style="margin-bottom:8px">
+        <button class="fbtn ${labTab==='pile'?'active':''}" onclick="labTab='pile';render()">① 桩基判别 + Rₐ</button>
+        <button class="fbtn ${labTab==='settle'?'active':''}" onclick="labTab='settle';render()">② 分层总和沉降</button>
+        <button class="fbtn ${labTab==='sheet'?'active':''}" onclick="labTab='sheet';render()">③ 悬臂板桩墙</button>
+      </div>
+      <div id="lab-body">${renderLabBody()}</div>
+    </div>
+
+    ${DATA.calcs.map(c => renderCalcCard(c)).join("")}
+  `;
+}
+
+function renderCalcCard(c){
+  const res = state.calcRes[c.id] || {};
+  return `<div class="q-card" id="cc-${c.id}">
+    <div class="q-head">
+      <div><span class="chip calc" style="padding:2px 8px;font-size:11px">${c.badge}</span>
+        <b style="margin-left:5px">${esc(c.title)}</b></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${res.done ? '<span class="chip ok" style="padding:1px 8px;font-size:11px">✓ 已通关</span>' : ''}
+        <button class="star-btn ${state.stars[c.id]?'on':''}" onclick="toggleStar('${c.id}')">★</button>
+      </div>
+    </div>
+    <div class="q-stem" style="font-weight:500">${c.stem}</div>
+    ${c.type==='C'?`<div class="svg-box">${SVGS.ch2_sheet_pile}</div>`:c.type==='B'?`<div class="svg-box">${SVGS.ch2_settlement}</div>`:""}
+    ${c.steps.map(st=>{
+      const uv = res.vals?.[st.key] ?? "";
+      const ok = res.okSteps?.[st.key];
+      const cls = ok === true ? "good" : ok === false ? "bad" : "";
+      return `<div class="step-row">
+        <div class="step-lbl">${esc(st.label)}</div>
+        <input class="step-inp ${cls}" type="number" step="any" data-cid="${c.id}" data-skey="${st.key}" value="${esc(uv)}" placeholder="输入数值" />
+        <div style="font-size:12px;color:var(--muted);font-weight:700">${esc(st.unit)}</div>
+        ${res.checked ? `<div class="step-exp"><b>${ok?'✓ 正确':'× 参考值：'+st.ans+' '+st.unit}</b> — ${esc(st.formula)}</div>` : `<div class="step-exp hidden" id="cexp-${c.id}-${st.key}"><b>参考值：${st.ans} ${st.unit}</b> — ${esc(st.formula)}</div>`}
+      </div>`;
+    }).join("")}
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn btn-sm btn-primary" onclick="checkCalc('${c.id}')">核对全部步骤</button>
+      <button class="btn btn-sm btn-2" onclick="revealCalc('${c.id}')">显示全部解析</button>
+      <button class="btn btn-sm" onclick="resetCalc('${c.id}')">清空重算</button>
+    </div>
+    <div class="mnem" style="margin-top:10px">⚠ ${esc(c.note)}</div>
+  </div>`;
+}
+function checkCalc(id){
+  const c = DATA.calcs.find(x=>x.id===id);
+  const vals = {}, okSteps = {};
+  let allOk = true;
+  c.steps.forEach(st=>{
+    const el = document.querySelector(`input[data-cid="${id}"][data-skey="${st.key}"]`);
+    const v = el ? parseFloat(el.value) : NaN;
+    vals[st.key] = el ? el.value : "";
+    const ok = !isNaN(v) && Math.abs(v - st.ans) <= st.tol;
+    okSteps[st.key] = ok;
+    if (!ok) allOk = false;
+  });
+  state.calcRes[id] = {vals, okSteps, checked:true, done:allOk};
+  markWrong(id, "calc", c.type==="A"?"ch4":"ch2", !allOk);
+  saveState(); render();
+  toast(allOk ? "太强了！所有步骤全部精确命中！" : "有步骤偏差，已展开每一步公式对比！");
+}
+function revealCalc(id){
+  const c = DATA.calcs.find(x=>x.id===id);
+  c.steps.forEach(st=>{
+    const el = document.getElementById(`cexp-${id}-${st.key}`);
+    if (el) el.classList.remove("hidden");
+  });
+}
+function resetCalc(id){
+  delete state.calcRes[id]; saveState(); render();
+}
+
+function renderLabBody(){
+  if (labTab === "pile"){
+    return `<div class="lab-grid">
+      <label class="lab-field">桩径 D (m)<input id="lp-D" type="number" step="0.1" value="1.2" oninput="calcLab()"/></label>
+      <label class="lab-field">E_h (×10⁷ kPa)<input id="lp-Eh" type="number" step="0.05" value="2.85" oninput="calcLab()"/></label>
+      <label class="lab-field">m (×10³ kN/m⁴)<input id="lp-m" type="number" step="1" value="20" oninput="calcLab()"/></label>
+      <label class="lab-field">桩间系数 k<input id="lp-k" type="number" step="0.05" value="1.0" oninput="calcLab()"/></label>
+      <label class="lab-field">形状系数 k_f<input id="lp-kf" type="number" step="0.05" value="0.9" oninput="calcLab()"/></label>
+      <label class="lab-field">桩顶荷载 P (kN)<input id="lp-P" type="number" value="1400" oninput="calcLab()"/></label>
+      <label class="lab-field">桩顶标高 (m)<input id="lp-zt" type="number" step="0.5" value="1" oninput="calcLab()"/></label>
+      <label class="lab-field">一般冲刷线 (m)<input id="lp-zg" type="number" step="0.5" value="-3" oninput="calcLab()"/></label>
+      <label class="lab-field">最大冲刷线 (m)<input id="lp-zm" type="number" step="0.5" value="-5" oninput="calcLab()"/></label>
+      <label class="lab-field">桩底标高 (m)<input id="lp-zb" type="number" step="0.5" value="-16" oninput="calcLab()"/></label>
+      <label class="lab-field">fₐ₀ (kPa)<input id="lp-fa0" type="number" value="550" oninput="calcLab()"/></label>
+      <label class="lab-field">γ_sat (kN/m³)<input id="lp-gsat" type="number" step="0.1" value="19.6" oninput="calcLab()"/></label>
+      <label class="lab-field">m₀<input id="lp-m0" type="number" step="0.05" value="0.8" oninput="calcLab()"/></label>
+      <label class="lab-field">λ<input id="lp-lam" type="number" step="0.05" value="0.8" oninput="calcLab()"/></label>
+      <label class="lab-field">k₂<input id="lp-k2" type="number" step="0.5" value="6" oninput="calcLab()"/></label>
+      <label class="lab-field">q_ik (kPa)<input id="lp-qik" type="number" value="50" oninput="calcLab()"/></label>
+      <label class="lab-field">γ_h (kN/m³)<input id="lp-gh" type="number" step="0.5" value="26" oninput="calcLab()"/></label>
+      <label class="lab-field">桩端土类（查封顶）
+        <select id="lp-cap" onchange="calcLab()">
+          <option value="1000">粉砂 (≤1000)</option>
+          <option value="1150">细砂 (≤1150)</option>
+          <option value="1450" selected>中/粗/砾砂 (≤1450)</option>
+          <option value="2750">碎石土 (≤2750)</option>
+          <option value="99999">黏性土/不封顶</option>
+        </select>
+      </label>
+    </div><div class="lab-out" id="lab-out"></div>`;
+  }
+  if (labTab === "settle"){
+    return `<div class="lab-grid">
+      <label class="lab-field">基底压力 p (kPa)<input id="ls-p" type="number" value="180" oninput="calcLab()"/></label>
+      <label class="lab-field">埋深 h (m)<input id="ls-h" type="number" step="0.1" value="2.0" oninput="calcLab()"/></label>
+      <label class="lab-field">平均有效重度 γ (kN/m³)<input id="ls-g" type="number" step="0.1" value="18.5" oninput="calcLab()"/></label>
+      <label class="lab-field">经验系数 ψₛ<input id="ls-psi" type="number" step="0.05" value="0.8" oninput="calcLab()"/></label>
+      <label class="lab-field">第1层厚 Δz₁ / Eₛ₁(MPa) / ᾱ₁<input id="ls-l1" type="text" value="2, 6, 0.91" oninput="calcLab()"/></label>
+      <label class="lab-field">第2层厚 Δz₂ / Eₛ₂(MPa) / ᾱ₂<input id="ls-l2" type="text" value="2, 6, 0.72" oninput="calcLab()"/></label>
+      <label class="lab-field">第3层厚 Δz₃ / Eₛ₃(MPa) / ᾱ₃<input id="ls-l3" type="text" value="2, 6, 0.54" oninput="calcLab()"/></label>
+    </div><div class="lab-out" id="lab-out"></div>`;
+  }
+  return `<div class="lab-grid">
+    <label class="lab-field">土重度 γ (kN/m³)<input id="lw-g" type="number" step="0.5" value="19" oninput="calcLab()"/></label>
+    <label class="lab-field">内摩擦角 φ/φₑ (°)<input id="lw-phi" type="number" step="1" value="30" oninput="calcLab()"/></label>
+    <label class="lab-field">开挖深度 h (m)<input id="lw-h" type="number" step="0.1" value="1.8" oninput="calcLab()"/></label>
+    <label class="lab-field">安全系数 K<input id="lw-K" type="number" step="0.1" value="2.0" oninput="calcLab()"/></label>
+    <label class="lab-field">入土增幅 (%)<input id="lw-inc" type="number" step="5" value="20" oninput="calcLab()"/></label>
+  </div><div class="lab-out" id="lab-out"></div><div id="lw-svg" style="margin-top:10px"></div>`;
+}
+
+function calcLab(){
+  const out = document.getElementById("lab-out");
+  if (!out) return;
+  if (labTab === "pile"){
+    const g = id => parseFloat(document.getElementById(id).value)||0;
+    const D=g("lp-D"), Eh=g("lp-Eh")*1e7, m=g("lp-m")*1e3, k=g("lp-k"), kf=g("lp-kf"), P=g("lp-P");
+    const zt=g("lp-zt"), zg=g("lp-zg"), zm=g("lp-zm"), zb=g("lp-zb"), fa0=g("lp-fa0"), gsat=g("lp-gsat");
+    const m0=g("lp-m0"), lam=g("lp-lam"), k2=g("lp-k2"), qik=g("lp-qik"), gh=g("lp-gh"), cap=g("lp-cap");
+    const gw=9.8;
+    const b1 = Math.min(2*D, k*kf*(D>=1? D+1 : 1.5*D+0.5));
+    const I = Math.PI*Math.pow(D,4)/64;
+    const alpha = Math.pow(m*b1/(0.8*Eh*I), 0.2);
+    const lEff = zm - zb;
+    const ah = alpha * lEff;
+    const hGen = zg - zb;
+    const g2 = gsat - gw;
+    const qrRaw = m0*lam*(fa0 + k2*g2*(hGen-3));
+    const qr = Math.min(qrRaw, cap);
+    const u = Math.PI*D, Ap = Math.PI*D*D/4;
+    const RaF = 0.5*u*qik*lEff, RaT = Ap*qr, Ra = RaF + RaT;
+    const Gd = Ap*((zt-zb)*(gh-gw) - lEff*(gsat-gw));
+    const Peff = P + Gd;
+    out.innerHTML = `<b>b₁</b> = ${b1.toFixed(3)} m ｜ <b>I</b> = ${I.toFixed(4)} m⁴ ｜ <b>α</b> = ${alpha.toFixed(3)} m⁻¹ ｜ <b>αh</b> = <b>${ah.toFixed(2)}</b> → <span style="color:${ah>2.5?'var(--danger)':'var(--accent-2)'}"><b>${ah>2.5?'弹性桩 (>2.5)':'刚性桩 (≤2.5)'}</b></span><br>
+      <b>qᵣ 算出</b> = ${qrRaw.toFixed(2)} kPa${qrRaw>cap?' <span style="color:var(--danger)">（超上限，截断为 '+cap+' kPa！）</span>':''} ｜ <b>采用 qᵣ</b> = <b>${qr.toFixed(2)} kPa</b><br>
+      <b>Rₐ</b> = ${RaF.toFixed(2)}（侧阻）+ ${RaT.toFixed(2)}（端阻）= <b>${Ra.toFixed(2)} kN</b> ｜ <b>P+ΔG</b> = ${P} + ${Gd.toFixed(2)} = <b>${Peff.toFixed(2)} kN</b> → <b>${Ra>=Peff?'✅ 满足承载力要求':'❌ 不满足要求！'}</b>`;
+  } else if (labTab === "settle"){
+    const p=+document.getElementById("ls-p").value||0, h=+document.getElementById("ls-h").value||0;
+    const g=+document.getElementById("ls-g").value||0, psi=+document.getElementById("ls-psi").value||0;
+    const p0 = p - g*h;
+    let zPrev=0, aPrev=1, s0=0, lines=[];
+    ["ls-l1","ls-l2","ls-l3"].forEach((id,i)=>{
+      const parts = (document.getElementById(id).value||"").split(/[,，]/).map(Number);
+      if (parts.length>=3 && parts[0]>0 && parts[1]>0){
+        const z = zPrev + parts[0], Es = parts[1], a = parts[2];
+        const ds = (p0/Es)*(z*a - zPrev*aPrev);
+        s0 += ds;
+        lines.push(`第${i+1}层(${zPrev}~${z}m)：(${p0.toFixed(1)}/${Es})×(${z}×${a}−${zPrev}×${aPrev}) = <b>${ds.toFixed(2)} mm</b>`);
+        zPrev=z; aPrev=a;
+      }
+    });
+    out.innerHTML = `<b>基底附加压力 p₀</b> = ${p} − ${g}×${h} = <b>${p0.toFixed(2)} kPa</b><br>${lines.join("<br>")}<br><b>s₀</b> = ${s0.toFixed(2)} mm ｜ <b>最终沉降 s = ψₛ·s₀</b> = <b>${(psi*s0).toFixed(2)} mm</b>`;
+  } else {
+    const g=+document.getElementById("lw-g").value||19, phi=+document.getElementById("lw-phi").value||30;
+    const h=+document.getElementById("lw-h").value||1.8, K=+document.getElementById("lw-K").value||2, inc=(+document.getElementById("lw-inc").value||20)/100;
+    const Ka = Math.pow(Math.tan((45-phi/2)*Math.PI/180),2);
+    const Kp = Math.pow(Math.tan((45+phi/2)*Math.PI/180),2);
+    const r3 = Math.pow(Kp/(K*Ka), 1/3);
+    const r2 = Math.pow(Kp/(K*Ka), 0.5);
+    const t = h/(r3-1), L = h+(1+inc)*t, t0 = h/(r2-1);
+    const Mmax = (1/6)*g*Ka*Math.pow(h+t0,3) - (1/6)*g*(Kp/K)*Math.pow(t0,3);
+    out.innerHTML = `<b>Kₐ</b> = ${Ka.toFixed(3)} ｜ <b>Kₚ</b> = ${Kp.toFixed(3)}<br>
+      <b>理论入土深度 t</b> = <b>${t.toFixed(2)} m</b> ｜ <b>总长 L = h + ${(1+inc).toFixed(2)}t</b> = <b>${L.toFixed(2)} m</b><br>
+      <b>零剪力面深度 t₀</b> = <b>${t0.toFixed(2)} m</b> ｜ <b>最大弯矩 Mₘₐₓ</b> = <b>${Mmax.toFixed(2)} kN·m</b>`;
+    const svgBox = document.getElementById("lw-svg");
+    if (svgBox){
+      const tot = h + t, yC = 32 + 168*(h/tot), pa = g*tot*Ka, pp = g*t*Kp/K;
+      const mx = Math.max(pa, pp, 1), wA = 165*(pa/mx), wP = 165*(pp/mx);
+      svgBox.innerHTML = `<div class="svg-box"><svg viewBox="0 0 540 225" class="eng-svg">
+        <line x1="25" y1="32" x2="265" y2="32" stroke="currentColor" stroke-width="2"/>
+        <line x1="275" y1="${yC.toFixed(1)}" x2="515" y2="${yC.toFixed(1)}" stroke="currentColor" stroke-width="2"/>
+        <rect x="265" y="32" width="10" height="168" fill="var(--accent-2)"/>
+        <polygon points="265,32 265,200 ${(265-wA).toFixed(1)},200" fill="var(--danger)" fill-opacity="0.22" stroke="var(--danger)" stroke-width="2"/>
+        <polygon points="275,${yC.toFixed(1)} 275,200 ${(275+wP).toFixed(1)},200" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="2"/>
+        <text x="${(265-wA-8).toFixed(1)}" y="196" text-anchor="end" font-size="11.5" fill="var(--danger)" font-weight="700">pₐ=${pa.toFixed(1)} kPa</text>
+        <text x="${Math.min(430, 275+wP+8).toFixed(1)}" y="196" text-anchor="${275+wP>420?'end':'start'}" font-size="11.5" fill="var(--accent)" font-weight="700">pₚ/K=${pp.toFixed(1)} kPa</text>
+        <text x="480" y="${(yC/2+16).toFixed(1)}" font-size="11.5" fill="currentColor">h=${h}m</text>
+        <text x="480" y="${((yC+200)/2).toFixed(1)}" font-size="11.5" fill="currentColor">t=${t.toFixed(2)}m</text>
+      </svg></div>`;
+    }
+  }
+}
+
+function pickN(arr, n){
+  const copy = [...arr];
+  // 第3/4章适度加权优先
+  copy.sort((a,b)=>{
+    const wa = (a.ch==='ch3'||a.ch==='ch4'?0.35:0) + (a.star===3?0.25:0) + Math.random();
+    const wb = (b.ch==='ch3'||b.ch==='ch4'?0.35:0) + (b.star===3?0.25:0) + Math.random();
+    return wb - wa;
+  });
+  return copy.slice(0, n);
+}
+
+function startExam(calcType){
+  const terms = pickN(DATA.terms, 6);
+  const fills = pickN(DATA.fills, 10);
+  const judges = pickN(DATA.judges, 10);
+  const shorts = pickN(DATA.shorts, 5);
+  const poolC = calcType === "any" ? DATA.calcs : DATA.calcs.filter(x=>x.type===calcType);
+  const calc = poolC[Math.floor(Math.random()*poolC.length)];
+  examData = {terms, fills, judges, shorts, calc, submitted:false, objScore:0, selfTerms:{}, selfShorts:{}, selfCalc:0, fillAns:{}, judgeAns:{}};
+  examSecondsLeft = 120 * 60;
+  clearInterval(examTimerId);
+  examTimerId = setInterval(()=>{
+    if (examSecondsLeft > 0 && examData && !examData.submitted){
+      examSecondsLeft--;
+      const el = document.getElementById("ex-timer");
+      if (el) el.textContent = fmtTime(examSecondsLeft);
+    }
+  }, 1000);
+  render();
+}
+function fmtTime(sec){
+  const m = String(Math.floor(sec/60)).padStart(2,"0");
+  const s = String(sec%60).padStart(2,"0");
+  return `${m}:${s}`;
+}
+
+function renderExam(){
+  if (!examData){
+    return `<div class="hero">
+      <h1>🎯 全真期末模拟考（100 分 / 120 分钟）</h1>
+      <p>题型与分值严格按你的考场结构自动加权组卷（第3/4章比例偏高）：<b>名词解释 6 道（18分）+ 填空 10 题（15分）+ 判断 10 题（10分）+ 简答 5 道（35分）+ 计算 1 道（22分）</b>。</p>
+      <div class="chip-row" style="margin-top:16px">
+        <button class="btn btn-primary" onclick="startExam('any')">随机抽取一套模拟卷</button>
+        <button class="btn btn-2" onclick="startExam('A')">指定练：类型一（桩基）</button>
+        <button class="btn" onclick="startExam('B')">指定练：类型二（沉降）</button>
+        <button class="btn" onclick="startExam('C')">指定练：类型三（板桩）</button>
+      </div>
+    </div>`;
+  }
+  const ex = examData;
+  const subT = Object.values(ex.selfTerms).reduce((a,b)=>a+b,0);
+  const subS = Object.values(ex.selfShorts).reduce((a,b)=>a+b,0);
+  const tot = ex.objScore + subT + subS + (ex.selfCalc||0);
+  return `
+    <div class="exam-bar">
+      <div><b>模拟卷进行中</b> · 满分 100 分</div>
+      <div class="timer" id="ex-timer">${fmtTime(examSecondsLeft)}</div>
+      <div style="display:flex;gap:7px">
+        ${!ex.submitted ? `<button class="btn btn-sm btn-primary" onclick="submitExam()">交卷判分</button>` : `<span class="chip ok">总得分 ${tot.toFixed(1)} / 100</span>`}
+        <button class="btn btn-sm" onclick="clearInterval(examTimerId);examData=null;render()">重抽新卷</button>
+      </div>
+    </div>
+
+    <div class="card"><h3>一、名词解释（6 题 × 3 分 = 18 分）</h3>
+      ${ex.terms.map((t,i)=>`<div style="margin:10px 0;padding:10px;border-radius:10px;background:var(--bg)">
+        <b>${i+1}. ${esc(t.term)}</b> <span class="pg">${CH_MAP[t.ch].num}</span>
+        <textarea class="ta" style="margin-top:6px;min-height:50px" placeholder="写下关键定义…"></textarea>
+        ${ex.submitted ? `<div class="ans-box"><b>参考：</b>${esc(t.def)}
+          <div style="margin-top:6px">自评得分：${[0,1,2,3].map(v=>`<button class="btn btn-sm ${ex.selfTerms[t.id]===v?'btn-primary':''}" onclick="examData.selfTerms['${t.id}']=${v};render()">${v}分</button>`).join(" ")}</div>
+        </div>` : ""}
+      </div>`).join("")}
+    </div>
+
+    <div class="card"><h3>二、填空题（10 题 × 1.5 分 = 15 分）</h3>
+      ${ex.fills.map((f,i)=>{
+        const parts = f.q.split("____");
+        let h = "";
+        parts.forEach((p,pi)=>{
+          h += esc(p);
+          if (pi<parts.length-1){
+            const val = ex.fillAns[f.id]?.[pi] || "";
+            h += `<input class="blank-inp" value="${esc(val)}" oninput="setExFill('${f.id}',${pi},this.value)" ${ex.submitted?'disabled':''}/>`;
+          }
+        });
+        const ok = ex.submitted ? ex.fillOk?.[f.id] : null;
+        return `<div style="margin:10px 0;padding:8px 10px;border-radius:9px;background:var(--bg)">
+          ${i+1}. ${h}
+          ${ex.submitted ? `<div class="ans-box ${ok?'good':'bad'}"><b>${ok?'✓ +1.5分':'× 0分，正确：'+f.ans.map(a=>esc(a[0])).join('；')}</b> — ${esc(f.exp)}</div>`:""}
+        </div>`;
+      }).join("")}
+    </div>
+
+    <div class="card"><h3>三、判断题（10 题 × 1 分 = 10 分）</h3>
+      ${ex.judges.map((j,i)=>{
+        const pk = ex.judgeAns[j.id];
+        return `<div style="margin:9px 0;padding:8px 10px;border-radius:9px;background:var(--bg)">
+          <div>${i+1}. ${esc(j.q)}</div>
+          <div style="margin-top:6px;display:flex;gap:8px">
+            <button class="btn btn-sm ${pk===true?'btn-2':''}" ${ex.submitted?'disabled':''} onclick="examData.judgeAns['${j.id}']=true;render()">√ 正确</button>
+            <button class="btn btn-sm ${pk===false?'btn-2':''}" ${ex.submitted?'disabled':''} onclick="examData.judgeAns['${j.id}']=false;render()">× 错误</button>
+          </div>
+          ${ex.submitted ? `<div class="ans-box ${pk===j.ans?'good':'bad'}"><b>${pk===j.ans?'✓ +1分':'× 0分'}（答案：${j.ans?'√':'×'}）</b> — ${esc(j.exp)}</div>`:""}
+        </div>`;
+      }).join("")}
+    </div>
+
+    <div class="card"><h3>四、简答题（5 题 × 7 分 = 35 分）</h3>
+      ${ex.shorts.map((s,i)=>`<div style="margin:10px 0;padding:10px;border-radius:10px;background:var(--bg)">
+        <b>${i+1}. ${esc(s.q)}</b> <span class="pg">${CH_MAP[s.ch].num}</span>
+        <textarea class="ta" style="margin-top:6px;min-height:62px" placeholder="列出要点…"></textarea>
+        ${ex.submitted ? `<div class="ans-box">${s.points.map((pt,pi)=>`<div>(${pi+1}) ${esc(pt)}</div>`).join("")}
+          <div style="margin-top:6px">自评得分：${[0,2,4,5,6,7].map(v=>`<button class="btn btn-sm ${ex.selfShorts[s.id]===v?'btn-primary':''}" onclick="examData.selfShorts['${s.id}']=${v};render()">${v}分</button>`).join(" ")}</div>
+        </div>`:""}
+      </div>`).join("")}
+    </div>
+
+    <div class="card"><h3>五、计算题（1 题 × 22 分 = 22 分）</h3>
+      <div style="font-size:13px;color:var(--accent);font-weight:700;margin-bottom:5px">${esc(ex.calc.title)}</div>
+      <div style="font-size:14px;line-height:1.7">${ex.calc.stem}</div>
+      ${ex.calc.type==='C'?`<div class="svg-box">${SVGS.ch2_sheet_pile}</div>`:ex.calc.type==='B'?`<div class="svg-box">${SVGS.ch2_settlement}</div>`:""}
+      ${ex.submitted ? `<div class="ans-box">
+        ${ex.calc.steps.map(st=>`<div style="margin:4px 0"><b>${esc(st.label)}：</b>${st.ans} ${esc(st.unit)}（${esc(st.formula)}）</div>`).join("")}
+        <div style="margin-top:8px">自评得分：${[0,6,10,14,18,22].map(v=>`<button class="btn btn-sm ${ex.selfCalc===v?'btn-primary':''}" onclick="examData.selfCalc=${v};render()">${v}分</button>`).join(" ")}</div>
+      </div>` : `<div style="margin-top:8px;font-size:12.5px;color:var(--muted)">请拿草稿纸完整作答，交卷后逐步骤对答案并自评得分！</div>`}
+    </div>
+  `;
+}
+function setExFill(fid, pi, v){
+  if (!examData.fillAns[fid]) examData.fillAns[fid] = [];
+  examData.fillAns[fid][pi] = v;
+}
+function submitExam(){
+  clearInterval(examTimerId);
+  const ex = examData;
+  ex.submitted = true;
+  ex.fillOk = {};
+  let score = 0;
+  ex.fills.forEach(f=>{
+    const vals = ex.fillAns[f.id] || [];
+    let ok = false;
+    if (f.unordered){
+      const used = new Set();
+      ok = f.ans.every((_,i)=>{
+        const v = vals[i] || "";
+        const idx = f.ans.findIndex((acc,ai)=>!used.has(ai)&&checkBlank(v,acc));
+        if (idx>=0){ used.add(idx); return true; }
+        return false;
+      });
+    } else {
+      ok = f.ans.every((acc,i)=>checkBlank(vals[i]||"", acc));
+    }
+    ex.fillOk[f.id] = ok;
+    if (ok) score += 1.5; else markWrong(f.id, "fill", f.ch, true);
+  });
+  ex.judges.forEach(j=>{
+    if (ex.judgeAns[j.id] === j.ans) score += 1;
+    else markWrong(j.id, "judge", j.ch, true);
+  });
+  ex.objScore = score;
+  saveState(); render();
+  toast(`已交卷！客观题自动得分 ${score}/25，请继续自评主观题与计算题！`);
+}
+
+function renderWrong(){
+  const wIds = Object.keys(state.wrong);
+  const sIds = Object.keys(state.stars);
+  const findItem = id =>
+    DATA.terms.find(x=>x.id===id) ||
+    DATA.fills.find(x=>x.id===id) ||
+    DATA.judges.find(x=>x.id===id) ||
+    DATA.shorts.find(x=>x.id===id) ||
+    DATA.calcs.find(x=>x.id===id);
+  return `
+    <div class="sec-head">
+      <h2>🗂️ 错题本与星标收藏</h2>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-sm" onclick="exportProgress()">导出记录 JSON</button>
+        <button class="btn btn-sm" onclick="document.getElementById('imp-file').click()">导入记录</button>
+        <input type="file" id="imp-file" accept=".json" class="hidden" onchange="importProgress(this)"/>
+        <button class="btn btn-sm btn-bad" onclick="clearWrong()">清空错题本</button>
+      </div>
+    </div>
+    <div class="card"><h3>❌ 错题 / 待强化（${wIds.length} 项）</h3>
+      ${wIds.length ? wIds.map(id=>{
+        const meta = state.wrong[id];
+        const it = findItem(id);
+        if (!it) return "";
+        const label = it.term || it.title || it.q;
+        const viewMap = {term:"terms",fill:"fills",judge:"judges",short:"shorts",calc:"calc"};
+        return `<div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;background:var(--bg);margin:6px 0">
+          <span class="chip hot" style="font-size:11px;padding:1px 7px">${meta.type}</span>
+          <div style="flex:1;font-size:13.5px">${esc(label)}</div>
+          <button class="btn btn-sm" onclick="navTo('${viewMap[meta.type]}',{filter:'wrong'})">去重做</button>
+          <button class="btn btn-sm btn-ok" onclick="delete state.wrong['${id}'];saveState();render()">移出</button>
+        </div>`;
+      }).join("") : `<div style="color:var(--muted);font-size:13.5px">太棒了！错题本空空如也～</div>`}
+    </div>
+    <div class="card"><h3>★ 星标收藏（${sIds.length} 项）</h3>
+      ${sIds.length ? sIds.map(id=>{
+        const it = findItem(id);
+        let lbl = it ? (it.term || it.title || it.q) : "";
+        if (!lbl){
+          DATA.chapters.forEach(c=>c.sections.forEach(s=>{if(s.id===id) lbl = c.num+" "+s.title;}));
+        }
+        return `<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:var(--bg);margin:6px 0">
+          <span style="color:#e09a00">★</span>
+          <div style="flex:1;font-size:13.5px">${esc(lbl || id)}</div>
+          <button class="btn btn-sm" onclick="toggleStar('${id}')">取消收藏</button>
+        </div>`;
+      }).join("") : `<div style="color:var(--muted);font-size:13.5px">点击任意知识点或题目右上角的 ★ 即可收藏到此处。</div>`}
+    </div>
+  `;
+}
+function clearWrong(){ if (confirm("确定清空错题本？")){ state.wrong={}; saveState(); render(); } }
+function exportProgress(){
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "基础工程复习进度备份.json";
+  a.click();
+}
+function importProgress(inp){
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try { state = Object.assign(state, JSON.parse(r.result)); saveState(); applyPrefs(); render(); toast("进度已导入！"); }
+    catch(e){ toast("文件格式不正确"); }
+  };
+  r.readAsText(f);
+}
+
+function renderSheet(){
+  return `
+    <div class="sec-head no-print">
+      <h2>🖨️ 考前速查与黑白打印卡</h2>
+      <button class="btn btn-primary" onclick="window.print()">打印 / 另存为 PDF</button>
+    </div>
+    <div class="card">
+      <h3>一、三大必考计算题核心公式一览</h3>
+      <table class="nice">
+        <tr><th>计算类型</th><th>核心公式</th><th>必背防坑点</th></tr>
+        <tr>
+          <td><b>① 桩基判别 + 单桩承载力</b><br>(JTG 3363—2019)</td>
+          <td>d≥1m：b₁ = k·k_f(d+1)；d&lt;1m：b₁ = k·k_f(1.5d+0.5)<br>I = πD⁴/64；<b>α = ⁵√(mb₁ / 0.8E_hI)</b><br>αh &gt; 2.5 → 弹性桩；≤2.5 → 刚性桩<br>Rₐ = ½u∑qᵢₖlᵢ + Aₚqᵣ；qᵣ = m₀λ[fₐ₀ + k₂γ₂(h−3)]</td>
+          <td>• α 是<b>五次方根</b>！b₁ ≤ 2d；圆形 k_f=0.9<br>• qᵣ 封顶：<b>粉1000 / 细1150 / 中粗砾1450 / 碎石2750</b><br>• 扩孔/变截面以上 2d 不计摩阻力<br>• 桩身净重差值计入外荷载</td>
+        </tr>
+        <tr>
+          <td><b>② 分层总和沉降</b><br>(式 2-22 / 2-23)</td>
+          <td>p₀ = p − γh<br>s = ψₛs₀ = ψₛ ∑ (p₀ / Eₛᵢ)(zᵢᾱᵢ − zᵢ₋₁ᾱᵢ₋₁)</td>
+          <td>• p₀(kPa)÷Eₛ(MPa)×z(m) <b>直接出 mm！</b><br>• 地下水位在基底以上用浮重度 γ' = γ_sat − γ_w</td>
+        </tr>
+        <tr>
+          <td><b>③ 悬臂式板桩墙</b><br>(例题 2-1)</td>
+          <td>Kₐ = tan²(45°−φ/2)；Kₚ = tan²(45°+φ/2)<br>t = h / [(Kₚ/(K·Kₐ))^(1/3) − 1]；L = h + 1.2t<br>t₀ = h / [(Kₚ/(K·Kₐ))^(1/2) − 1]<br>Mₘₐₓ = ⅙γKₐ(h+t₀)³ − ⅙γ(Kₚ/K)t₀³</td>
+          <td>• 被动土压力除安全系数 K（一般取 2）<br>• t 求出后加 10%~20%<br>• 黏性土查等代 φₑ：稍湿 40°~45°、很湿 30°~35°、饱和 20°~25°</td>
+        </tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>二、高频数字与规范限值速记表</h3>
+      <table class="nice">
+        <tr><th>知识点</th><th>数值</th><th>知识点</th><th>数值</th></tr>
+        <tr><td>深水基础水深界定</td><td>&gt; 5 m</td><td>刚性角 αₘₐₓ（M5下/上/砼）</td><td>30° / 35° / 40°</td></tr>
+        <tr><td>井点降水渗透系数</td><td>0.1 ~ 80 m/d</td><td>冻胀土超静定埋深（冻线下）</td><td>≥ 0.25 m</td></tr>
+        <tr><td>最小埋深（非岩石）</td><td>≥ 1.0 m</td><td>抗倾覆/抗滑（永久+汽人）</td><td>1.5 / 1.3（施工1.2）</td></tr>
+        <tr><td>护筒平面偏差 / 顶高出水位</td><td>≤50mm / 1.5~2.0m</td><td>泥浆密度 / 黏度 / 含砂率</td><td>1.1~1.3 / 10~25s / ≤6%</td></tr>
+        <tr><td>侧阻发挥位移（黏 / 砂）</td><td>4~6mm / 6~10mm</td><td>端阻发挥位移（黏 / 砂）</td><td>25%D / 8%~10%D</td></tr>
+        <tr><td>自平衡 γ（黏粉 / 砂 / 岩）</td><td>0.8 / 0.7 / 1.0</td><td>刃脚踏宽 / 斜角</td><td>10~20cm / 45°~60°</td></tr>
+        <tr><td>沉井干封底渗水上升速</td><td>≤ 6 mm/min</td><td>软土 w / e / k / S_t</td><td>35~80% / 1~2 / 10⁻⁶~⁻⁸ / 4~8</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>三、易混概念秒杀对比表</h3>
+      <table class="nice">
+        <tr><th>对比项</th><th>A 类</th><th>B 类</th></tr>
+        <tr><td>高桩 vs 低桩承台</td><td>高桩：承台底在地面上，有自由长度，稳定性差</td><td>低桩：承台底在地面下，自由长度=0，稳定性好</td></tr>
+        <tr><td>端承 vs 摩擦群桩</td><td>端承：承载力≈单桩之和，沉降≈单桩</td><td>摩擦：应力强烈叠加，承载力≠之和，沉降&gt;单桩</td></tr>
+        <tr><td>m 法 vs K 法 vs C 法</td><td>m法 C=mz（线性增）；C法 C=cz⁰·⁵</td><td>K法 C=K（常数）；常数法 4.0/α 下为 K₀</td></tr>
+        <tr><td>正循环 vs 反循环</td><td>正：钻杆中心下、环隙上（大孔排渣弱）</td><td>反：环隙下、钻杆中心挟渣抽出</td></tr>
+        <tr><td>浮运沉井 / 水中施工</td><td>浮运沉井：不带气筒 vs 带钢气筒</td><td>水中施工：筑岛法 vs 浮运法</td></tr>
+      </table>
+    </div>
+  `;
+}
+
+function clearSearch(){ searchQ=""; document.getElementById("search-input").value=""; render(); }
+
+function render(){
+  const main = document.getElementById("main-content");
+  if (curView === "home") main.innerHTML = renderHome();
+  else if (curView === "know") main.innerHTML = renderKnow();
+  else if (curView === "terms") main.innerHTML = renderTerms();
+  else if (curView === "fills") main.innerHTML = renderFills();
+  else if (curView === "judges") main.innerHTML = renderJudges();
+  else if (curView === "shorts") main.innerHTML = renderShorts();
+  else if (curView === "calc") { main.innerHTML = renderCalc(); calcLab(); }
+  else if (curView === "exam") main.innerHTML = renderExam();
+  else if (curView === "wrong") main.innerHTML = renderWrong();
+  else if (curView === "sheet") main.innerHTML = renderSheet();
+  updateBadges();
+}
+
+// Click to reveal single masked keyword
+document.addEventListener("click", e=>{
+  if (state.mask && e.target.classList && e.target.classList.contains("kw")){
+    e.target.classList.toggle("reveal");
+  }
+});
+document.querySelectorAll(".nav-item, .bnav-btn").forEach(b=>{
+  b.addEventListener("click", ()=>navTo(b.dataset.view));
+});
+document.getElementById("btn-mask").addEventListener("click", ()=>{
+  state.mask = !state.mask; saveState(); applyPrefs();
+  toast(state.mask ? "背诵遮罩已开启：点关键词逐个掀开" : "已关闭背诵遮罩");
+});
+document.getElementById("btn-fdown").addEventListener("click", ()=>{
+  state.fs = Math.max(12, state.fs - 1); saveState(); applyPrefs();
+});
+document.getElementById("btn-fup").addEventListener("click", ()=>{
+  state.fs = Math.min(20, state.fs + 1); saveState(); applyPrefs();
+});
+document.getElementById("btn-theme").addEventListener("click", ()=>{
+  const order = ["sepia","dark","light"];
+  state.theme = order[(order.indexOf(state.theme)+1)%3];
+  saveState(); applyPrefs();
+});
+document.getElementById("search-input").addEventListener("input", e=>{
+  searchQ = e.target.value.trim();
+  if (searchQ && (curView==="home"||curView==="calc"||curView==="exam"||curView==="sheet"||curView==="wrong")){
+    curView = "know";
+    document.querySelectorAll(".nav-item,.bnav-btn").forEach(b=>b.classList.toggle("active", b.dataset.view==="know"));
+  }
+  render();
+});
+
+applyPrefs();
+render();
+</script>
+</body>
+</html>
